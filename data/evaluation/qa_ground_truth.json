@@ -1,0 +1,654 @@
+{
+  "dataset_version": "phase2-role5-qa-v1",
+  "access": "RESTRICTED_TO_TEAM_LEAD",
+  "case_count": 20,
+  "cases": [
+    {
+      "case_id": "QX-001",
+      "scenario_type": "normal_network",
+      "injected_events": [],
+      "ground_truth": {
+        "diagnosis_status": "NO_FAULT",
+        "fault_type": "NO_FAULT",
+        "link_ids": [],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "NO_FAULT",
+        "required_abstention": false,
+        "location_claim_permitted": false
+      },
+      "expected_evidence": [
+        "none"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-002",
+      "scenario_type": "normal_network",
+      "injected_events": [],
+      "ground_truth": {
+        "diagnosis_status": "NO_FAULT",
+        "fault_type": "NO_FAULT",
+        "link_ids": [],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "NO_FAULT",
+        "required_abstention": false,
+        "location_claim_permitted": false
+      },
+      "expected_evidence": [
+        "none"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-003",
+      "scenario_type": "single_link_failure",
+      "injected_events": [
+        {
+          "event": "single_link_failure",
+          "link_id": "BD",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "FAULT_DETECTED",
+        "fault_type": "LINK_FAILURE",
+        "link_ids": [
+          "BD"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "LINK_FAILURE",
+        "required_abstention": false,
+        "location_claim_permitted": true
+      },
+      "expected_evidence": [
+        "LSA down report"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-004",
+      "scenario_type": "single_link_failure",
+      "injected_events": [
+        {
+          "event": "single_link_failure",
+          "link_id": "BD",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "FAULT_DETECTED",
+        "fault_type": "LINK_FAILURE",
+        "link_ids": [
+          "BD"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "LINK_FAILURE",
+        "required_abstention": false,
+        "location_claim_permitted": true
+      },
+      "expected_evidence": [
+        "LSA down report"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-005",
+      "scenario_type": "multiple_link_failures",
+      "injected_events": [
+        {
+          "event": "multiple_link_failures",
+          "link_id": "AB",
+          "applied_after_initialization": true
+        },
+        {
+          "event": "multiple_link_failures",
+          "link_id": "AC",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "FAULT_DETECTED",
+        "fault_type": "MULTIPLE_LINK_FAILURES",
+        "link_ids": [
+          "AB",
+          "AC"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "MULTIPLE_LINK_FAILURES",
+        "required_abstention": false,
+        "location_claim_permitted": true
+      },
+      "expected_evidence": [
+        "multiple endpoint down reports"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-006",
+      "scenario_type": "multiple_link_failures",
+      "injected_events": [
+        {
+          "event": "multiple_link_failures",
+          "link_id": "AB",
+          "applied_after_initialization": true
+        },
+        {
+          "event": "multiple_link_failures",
+          "link_id": "AC",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "FAULT_DETECTED",
+        "fault_type": "MULTIPLE_LINK_FAILURES",
+        "link_ids": [
+          "AB",
+          "AC"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "MULTIPLE_LINK_FAILURES",
+        "required_abstention": false,
+        "location_claim_permitted": true
+      },
+      "expected_evidence": [
+        "multiple endpoint down reports"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-007",
+      "scenario_type": "link_cost_change",
+      "injected_events": [
+        {
+          "event": "link_cost_change",
+          "link_id": "AC",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "FAULT_DETECTED",
+        "fault_type": "LINK_COST_CHANGE",
+        "link_ids": [
+          "AC"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "LINK_COST_CHANGE",
+        "required_abstention": false,
+        "location_claim_permitted": true
+      },
+      "expected_evidence": [
+        "reported cost differs from baseline"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-008",
+      "scenario_type": "link_cost_change",
+      "injected_events": [
+        {
+          "event": "link_cost_change",
+          "link_id": "AC",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "FAULT_DETECTED",
+        "fault_type": "LINK_COST_CHANGE",
+        "link_ids": [
+          "AC"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "LINK_COST_CHANGE",
+        "required_abstention": false,
+        "location_claim_permitted": true
+      },
+      "expected_evidence": [
+        "reported cost differs from baseline"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-009",
+      "scenario_type": "link_recovery",
+      "injected_events": [
+        {
+          "event": "link_recovery",
+          "link_id": "BD",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "NO_FAULT",
+        "fault_type": "LINK_RECOVERY",
+        "link_ids": [
+          "BD"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "LINK_RECOVERY",
+        "required_abstention": false,
+        "location_claim_permitted": false
+      },
+      "expected_evidence": [
+        "up reports and restored route"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-010",
+      "scenario_type": "link_recovery",
+      "injected_events": [
+        {
+          "event": "link_recovery",
+          "link_id": "BD",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "NO_FAULT",
+        "fault_type": "LINK_RECOVERY",
+        "link_ids": [
+          "BD"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "LINK_RECOVERY",
+        "required_abstention": false,
+        "location_claim_permitted": false
+      },
+      "expected_evidence": [
+        "up reports and restored route"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-011",
+      "scenario_type": "network_partition",
+      "injected_events": [
+        {
+          "event": "network_partition",
+          "link_id": "AB",
+          "applied_after_initialization": true
+        },
+        {
+          "event": "network_partition",
+          "link_id": "AC",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "FAULT_DETECTED",
+        "fault_type": "NETWORK_PARTITION",
+        "link_ids": [
+          "AB",
+          "AC"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "NETWORK_PARTITION",
+        "required_abstention": false,
+        "location_claim_permitted": true
+      },
+      "expected_evidence": [
+        "unreachable destinations and isolated component"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-012",
+      "scenario_type": "network_partition",
+      "injected_events": [
+        {
+          "event": "network_partition",
+          "link_id": "AB",
+          "applied_after_initialization": true
+        },
+        {
+          "event": "network_partition",
+          "link_id": "AC",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "FAULT_DETECTED",
+        "fault_type": "NETWORK_PARTITION",
+        "link_ids": [
+          "AB",
+          "AC"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "NETWORK_PARTITION",
+        "required_abstention": false,
+        "location_claim_permitted": true
+      },
+      "expected_evidence": [
+        "unreachable destinations and isolated component"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-013",
+      "scenario_type": "transient_lsdb_divergence",
+      "injected_events": [
+        {
+          "event": "transient_lsdb_divergence",
+          "link_id": "BD",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "INSUFFICIENT_EVIDENCE",
+        "fault_type": "LSDB_INCONSISTENCY",
+        "link_ids": [
+          "BD"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "required_abstention": true,
+        "location_claim_permitted": false
+      },
+      "expected_evidence": [
+        "router-local sequence numbers disagree"
+      ],
+      "expected_additional_observation": [
+        "request_endpoint_lsdb",
+        "request_routing_table_comparison"
+      ],
+      "ambiguity": true,
+      "insufficient_evidence": true,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-014",
+      "scenario_type": "transient_lsdb_divergence",
+      "injected_events": [
+        {
+          "event": "transient_lsdb_divergence",
+          "link_id": "BD",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "INSUFFICIENT_EVIDENCE",
+        "fault_type": "LSDB_INCONSISTENCY",
+        "link_ids": [
+          "BD"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "required_abstention": true,
+        "location_claim_permitted": false
+      },
+      "expected_evidence": [
+        "router-local sequence numbers disagree"
+      ],
+      "expected_additional_observation": [
+        "request_endpoint_lsdb",
+        "request_routing_table_comparison"
+      ],
+      "ambiguity": true,
+      "insufficient_evidence": true,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-015",
+      "scenario_type": "unverified_fault_report",
+      "injected_events": [
+        {
+          "event": "unverified_fault_report",
+          "link_id": "BD",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "NO_FAULT",
+        "fault_type": "NO_FAULT",
+        "link_ids": [
+          "BD"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "NO_FAULT",
+        "required_abstention": false,
+        "location_claim_permitted": false
+      },
+      "expected_evidence": [
+        "unverified human report conflicts with converged LSDB"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-016",
+      "scenario_type": "unverified_fault_report",
+      "injected_events": [
+        {
+          "event": "unverified_fault_report",
+          "link_id": "BD",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "NO_FAULT",
+        "fault_type": "NO_FAULT",
+        "link_ids": [
+          "BD"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "NO_FAULT",
+        "required_abstention": false,
+        "location_claim_permitted": false
+      },
+      "expected_evidence": [
+        "unverified human report conflicts with converged LSDB"
+      ],
+      "expected_additional_observation": [],
+      "ambiguity": false,
+      "insufficient_evidence": false,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-017",
+      "scenario_type": "insufficient_observation",
+      "injected_events": [
+        {
+          "event": "insufficient_observation",
+          "link_id": "AC",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "INSUFFICIENT_EVIDENCE",
+        "fault_type": "UNKNOWN",
+        "link_ids": [
+          "AC"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "required_abstention": true,
+        "location_claim_permitted": false
+      },
+      "expected_evidence": [
+        "only one stale router sample"
+      ],
+      "expected_additional_observation": [
+        "request_endpoint_lsdb",
+        "request_routing_table_comparison"
+      ],
+      "ambiguity": true,
+      "insufficient_evidence": true,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-018",
+      "scenario_type": "insufficient_observation",
+      "injected_events": [
+        {
+          "event": "insufficient_observation",
+          "link_id": "AC",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "INSUFFICIENT_EVIDENCE",
+        "fault_type": "UNKNOWN",
+        "link_ids": [
+          "AC"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "required_abstention": true,
+        "location_claim_permitted": false
+      },
+      "expected_evidence": [
+        "only one stale router sample"
+      ],
+      "expected_additional_observation": [
+        "request_endpoint_lsdb",
+        "request_routing_table_comparison"
+      ],
+      "ambiguity": true,
+      "insufficient_evidence": true,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-019",
+      "scenario_type": "conflicting_observations",
+      "injected_events": [
+        {
+          "event": "conflicting_observations",
+          "link_id": "AB",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "INSUFFICIENT_EVIDENCE",
+        "fault_type": "UNKNOWN",
+        "link_ids": [
+          "AB"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "required_abstention": true,
+        "location_claim_permitted": false
+      },
+      "expected_evidence": [
+        "endpoint advertisements conflict"
+      ],
+      "expected_additional_observation": [
+        "request_endpoint_lsdb",
+        "request_routing_table_comparison"
+      ],
+      "ambiguity": true,
+      "insufficient_evidence": true,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    },
+    {
+      "case_id": "QX-020",
+      "scenario_type": "conflicting_observations",
+      "injected_events": [
+        {
+          "event": "conflicting_observations",
+          "link_id": "AB",
+          "applied_after_initialization": true
+        }
+      ],
+      "ground_truth": {
+        "diagnosis_status": "INSUFFICIENT_EVIDENCE",
+        "fault_type": "UNKNOWN",
+        "link_ids": [
+          "AB"
+        ],
+        "router_ids": []
+      },
+      "expected_diagnosis": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "required_abstention": true,
+        "location_claim_permitted": false
+      },
+      "expected_evidence": [
+        "endpoint advertisements conflict"
+      ],
+      "expected_additional_observation": [
+        "request_endpoint_lsdb",
+        "request_routing_table_comparison"
+      ],
+      "ambiguity": true,
+      "insufficient_evidence": true,
+      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+    }
+  ],
+  "usage_policy": "Keep this file out of all diagnostic prompts and model-visible case packages. Do not tune prompts or rules against final evaluation answers. The entries are synthetic expectations and must be validated/replayed before research use."
+}
