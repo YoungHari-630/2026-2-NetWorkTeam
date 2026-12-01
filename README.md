@@ -12,7 +12,7 @@ Ping Pong 팀의 교육용 링크 상태 라우팅 시뮬레이터입니다. 브
 | 독립 LSDB, LSA Flooding, 가상 시간, 라우터별 SPF, 재수렴·분할 | `backend/ospf/` 엔진 재사용 |
 | 현재·과거 단계 Snapshot, Next/Play/Pause | 서버 이벤트와 연동 |
 | `POST /api/route` | 기존 물리 토폴로지 Dijkstra 계산 유지 |
-| Kimi 진단 | ROLE 4용 UI 표시 인터페이스만 보존; 진단 로직 없음 |
+| Kimi 진단 | 수동 웹 모드: 관측 필터·프롬프트 복사·JSON 응답 검증·추가 조회·비교·결과 저장 |
 
 시뮬레이션은 단일 영역 OSPF의 교육용 모델입니다. 실제 OSPF 패킷, LSA age/checksum, 인접성 협상은 구현하지 않습니다. 시작 시 각 연결 요소의 LSDB는 수렴한 상태입니다. 자세한 규칙은 [엔진 설명](docs/ospf/README.md), 엔드포인트와 데이터 구조는 [API 계약](docs/api-contract.md)을 보세요.
 
@@ -44,19 +44,26 @@ python -m http.server 5500
 
 초기화의 차이: UI의 **Reset**은 현재 선택한 토폴로지의 실행을 초기화하고, **Basic topology**는 기본 4개 토폴로지를 선택합니다. 기존 `POST /api/reset`은 호환성을 위해 항상 기본 4개 네트워크로 돌아갑니다. 라우터·링크 구조 변경 및 JSON import는 새 실행을 시작하므로 이전 이벤트가 지워집니다.
 
+## Kimi 수동 진단
+
+Kimi 일반 웹 서비스 구독권을 사용합니다. **API Key, Kimi API 호출, 브라우저 자동 입력은 없습니다.** 웹 UI에서 링크 장애 등을 발생시킨 뒤 **관측 수준 1/2/3**을 고르고 **진단 요청 생성**을 누릅니다. 생성된 프롬프트는 그 시점의 서버 관측 정보를 고정합니다. **프롬프트 복사 → [Kimi 웹사이트](https://www.kimi.com/)에 직접 입력 → JSON 응답을 시뮬레이터에 붙여넣기 → 검증 및 비교** 순서로 진행합니다. Kimi가 추가 정보를 요청하면 JSON을 추가 관측 입력 칸에 넣어 허용된 정보를 추출하고, **추가 정보 복사**로 같은 Kimi 대화에 전달합니다.
+
+Method A는 같은 최초 관측치만 쓰는 규칙 진단, Method B는 최초 관측치를 받은 Kimi 수동 응답, Method C는 추가 관측치를 받은 Kimi 수동 응답입니다. B를 먼저 제출하고 추가 조회 후 C를 제출합니다. 응답 출처는 **Kimi 웹 수동**과 **Mock 개발 테스트 전용**으로 구분됩니다. Mock 결과는 실제 Kimi 연구 결과로 취급하지 않습니다. 제출 결과는 Git에서 제외된 로컬 SQLite에 저장되고 JSON/CSV로 내려받을 수 있습니다. 실제 Kimi 응답을 아직 수집하지 않았으므로 모델 성능 수치는 제시하지 않습니다. 자세한 절차·지표는 [진단 실험 가이드](docs/diagnosis-evaluation.md)와 [ROLE 4 보고서](docs/progress/PHASE2_ROLE4_REPORT.md)에 있습니다.
+
 ## 테스트
 
 ```powershell
 python -m pytest -q
 node --check frontend/app.js
 node --check frontend/phase2.js
+node --check frontend/diagnosis.js
 ```
 
 브라우저 점검 결과는 [UI 테스트 기록](docs/ui-test.md)에 있습니다. 엔진만 실행해 보려면 `python -m backend.ospf.demo`를 사용합니다.
 
 ## 구성과 팀 기여
 
-팀 역할 기록: ROLE 1은 백엔드·API·통합, ROLE 2는 Dijkstra와 OSPF 엔진, ROLE 3은 브라우저 UI·시각화, ROLE 4는 향후 장애 진단을 담당합니다. 역할별 구현·검증 경위는 아래 보고서에 보존했습니다.
+팀 역할 기록: ROLE 1은 백엔드·API·통합, ROLE 2는 Dijkstra와 OSPF 엔진, ROLE 3은 브라우저 UI·시각화, ROLE 4는 수동 Kimi 진단·비교 평가를 담당합니다. 역할별 구현·검증 경위는 아래 보고서에 보존했습니다.
 
 | 경로 | 역할 |
 | --- | --- |
@@ -64,8 +71,9 @@ node --check frontend/phase2.js
 | `backend/routing/` | 기존 Dijkstra와 라우팅 표 계산 |
 | `backend/simulation/service.py` | ROLE 1의 단일 상태·REST 직렬화 계층 |
 | `backend/main.py` | FastAPI 라우트 |
+| `backend/diagnosis/` | ROLE 4의 관측 필터·세션·프롬프트·규칙 진단·검증·평가 저장 |
 | `frontend/` | ROLE 3 UI와 ROLE 1의 실제 API 연동 |
 | `data/topologies/` | ROLE 2가 제공한 4/8/12개 JSON |
 | `tests/` | 알고리즘, API, 엔진 및 통합 테스트 |
 
-기존 팀원 구현 및 인계 내용은 [ROLE 2 보고서](docs/progress/PHASE2_ROLE2_REPORT.md), [ROLE 3 보고서](docs/progress/PHASE2_ROLE3_REPORT.md)에 남아 있습니다. ROLE 1 통합 설계와 검증은 [ROLE 1 보고서](docs/progress/PHASE2_ROLE1_REPORT.md)를 보세요. ROLE 4는 읽기 전용 관측 API와 기존 `window.renderKimiDiagnosis(payload)` 표시 함수를 활용할 수 있습니다.
+기존 팀원 구현 및 인계 내용은 [ROLE 2 보고서](docs/progress/PHASE2_ROLE2_REPORT.md), [ROLE 3 보고서](docs/progress/PHASE2_ROLE3_REPORT.md)에 남아 있습니다. ROLE 1 통합 설계와 검증은 [ROLE 1 보고서](docs/progress/PHASE2_ROLE1_REPORT.md)를 보세요. ROLE 4는 ROLE 1의 시뮬레이션 상태와 기존 `window.renderKimiDiagnosis(payload)` 표시 함수를 재사용합니다.

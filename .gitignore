@@ -21,3 +21,6 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local ROLE 4 experiment records (may contain pasted model responses)
+data/experiments/*.sqlite3*

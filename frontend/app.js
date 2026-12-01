@@ -311,6 +311,20 @@ function createGraph() {
         "border-color": "#0f654b", "border-width": 3, "shadow-color": "#177a5b",
         "shadow-opacity": 0.18, "shadow-blur": 4,
       } },
+      { selector: "edge.phase2-focus-link", style: {
+        "line-color": "#8054bd", "line-style": "dashed", width: 5, "z-index": 12,
+      } },
+      { selector: "node.phase2-focus-router", style: {
+        "border-color": "#8054bd", "border-width": 5, "shadow-color": "#8054bd",
+        "shadow-opacity": 0.4, "shadow-blur": 8,
+      } },
+      { selector: "edge.diagnosis-link", style: {
+        "line-color": "#c33f4c", "line-style": "solid", opacity: 1, width: 7, "z-index": 15,
+      } },
+      { selector: "node.diagnosis-router", style: {
+        "border-color": "#c33f4c", "border-width": 5, "shadow-color": "#c33f4c",
+        "shadow-opacity": 0.4, "shadow-blur": 8,
+      } },
     ],
   });
   state.cy.on("tap", "edge", (event) => selectLink(event.target.id()));

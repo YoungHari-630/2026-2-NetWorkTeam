@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f7f6">
   <title>라우팅 경로 시뮬레이터</title>
-  <link rel="stylesheet" href="./style.css?v=phase2-role1b">
+  <link rel="stylesheet" href="./style.css?v=phase2-role4a">
 </head>
 <body>
   <div class="app-shell">
@@ -129,18 +129,43 @@
           <p class="phase2-message" data-p2="lsdbLiveNote">The selected router's actual LSDB is read from the server.</p>
         </article>
         <article class="panel phase2-panel diagnostic-tools">
-          <div class="panel-heading compact"><div><h2 data-p2="diagnosticTitle">Kimi fault diagnosis</h2><span class="mode-badge mock-badge" data-p2="unconnected">API not connected</span></div></div>
-          <p class="diagnostic-note" data-p2="diagnosticNote">This area is ready to render a future diagnosis payload. No diagnosis is being generated.</p>
+          <div class="panel-heading compact"><div><h2 data-p2="diagnosticTitle">Kimi fault diagnosis</h2><p id="diagnosis-mode-note">Manual web mode · no API key</p></div><span class="mode-badge" id="diagnosis-mode">MANUAL</span></div>
+          <p class="diagnostic-note" id="diagnosis-help">Freeze the current state, copy the prompt into Kimi yourself, then paste its JSON reply here. No Kimi API is called.</p>
+          <div class="diagnosis-controls">
+            <label><span id="diagnosis-level-label">Observation level</span><select id="diagnosis-level"><option value="1">1 · Full</option><option value="2" selected>2 · Limited</option><option value="3">3 · Incomplete</option></select></label>
+            <label><span id="diagnosis-method-label">Method</span><select id="diagnosis-method"><option value="A">A · Rule-based</option><option value="B" selected>B · Kimi initial</option><option value="C">C · Kimi additional</option></select></label>
+            <button class="secondary-button compact-button" id="diagnosis-create" type="button">Create diagnosis</button>
+          </div>
+          <p class="diagnostic-note" id="diagnosis-session-state" role="status">No frozen diagnosis session.</p>
+          <div class="diagnosis-workflow">
+            <label><span id="diagnosis-prompt-label">Prompt for Kimi</span><textarea id="diagnosis-prompt" rows="7" readonly></textarea></label>
+            <div class="diagnosis-buttons"><button class="secondary-button compact-button" id="diagnosis-copy-prompt" type="button">Copy prompt</button><button class="secondary-button compact-button" id="diagnosis-export-prompt" type="button">Download prompt</button><a class="secondary-button compact-button" id="diagnosis-kimi-link" href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer">Open Kimi</a></div>
+            <label><span id="diagnosis-additional-label">Additional observation request JSON</span><textarea id="diagnosis-additional-request" rows="3" placeholder='{"requests":[{"kind":"lsdb","router_id":"A"}]}'></textarea></label>
+            <button class="secondary-button compact-button" id="diagnosis-additional-submit" type="button">Extract allowed observations</button>
+            <label><span id="diagnosis-followup-label">Follow-up information for the same Kimi chat</span><textarea id="diagnosis-followup" rows="4" readonly></textarea></label>
+            <button class="secondary-button compact-button" id="diagnosis-copy-followup" type="button">Copy follow-up</button>
+            <label><span id="diagnosis-response-label">Kimi JSON response</span><textarea id="diagnosis-response" rows="6"></textarea></label>
+            <div class="diagnosis-controls">
+              <label><span id="diagnosis-source-label">Response source</span><select id="diagnosis-source"><option value="manual_kimi">Kimi web · manual</option><option value="mock_test">Mock · development test only</option></select></label>
+              <label><span id="diagnosis-model-label">Model shown by Kimi</span><input id="diagnosis-model" type="text" placeholder="Kimi model name"></label>
+              <label><span id="diagnosis-response-time-label">Model response seconds (optional)</span><input id="diagnosis-response-time" type="number" min="0" step="0.1"></label>
+              <label><span id="diagnosis-total-time-label">Total manual seconds (optional)</span><input id="diagnosis-total-time" type="number" min="0" step="0.1"></label>
+            </div>
+            <div class="diagnosis-buttons"><label class="secondary-button compact-button" for="diagnosis-response-file" id="diagnosis-import-label">Import response JSON</label><input id="diagnosis-response-file" type="file" accept=".json,application/json" hidden><button class="secondary-button compact-button" id="diagnosis-validate" type="button">Validate and compare</button></div>
+          </div>
           <dl class="diagnostic-fields"><dt data-p2="faultType">Fault type</dt><dd id="diagnosis-type">—</dd><dt data-p2="faultLocation">Location</dt><dd id="diagnosis-location">—</dd><dt data-p2="evidence">Evidence</dt><dd id="diagnosis-evidence">—</dd><dt data-p2="moreInfo">More information needed</dt><dd id="diagnosis-more-info">—</dd><dt data-p2="uncertainty">Uncertainty</dt><dd id="diagnosis-uncertainty">—</dd><dt data-p2="recovery">Recovery suggestion</dt><dd id="diagnosis-recovery">—</dd></dl>
+          <pre class="diagnosis-comparison" id="diagnosis-comparison" aria-live="polite"></pre>
+          <div class="diagnosis-buttons"><button class="secondary-button compact-button" id="diagnosis-export-json" type="button">Export results JSON</button><button class="secondary-button compact-button" id="diagnosis-export-csv" type="button">Export results CSV</button></div>
         </article>
       </section>
     </main>
     <footer class="app-footer"><span data-i18n="footerTitle">OSPF 기반 라우팅 재수렴 시뮬레이터</span><span data-i18n="footerSubtitle">실습용 가상 네트워크</span></footer>
   </div>
   <script src="https://unpkg.com/cytoscape@3.35.0/dist/cytoscape.min.js"></script>
-  <script src="./api-adapter.js?v=phase2-role1b"></script>
+  <script src="./api-adapter.js?v=phase2-role4a"></script>
   <script src="./mock-adapter.js"></script>
-  <script src="./app.js?v=phase2-role1e"></script>
+  <script src="./app.js?v=phase2-role4a"></script>
   <script src="./phase2.js?v=phase2-role1d"></script>
+  <script src="./diagnosis.js?v=phase2-role4a"></script>
 </body>
 </html>

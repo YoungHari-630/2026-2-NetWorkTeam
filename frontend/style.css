@@ -166,6 +166,17 @@ select:focus, button:focus-visible { outline: 2px solid #26856655; outline-offse
 .diagnostic-note { margin: 0 16px 10px; color: var(--muted); font-size: 11px; line-height: 1.55; }
 .diagnostic-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 0 16px; font-size: 10px; }
 .diagnostic-fields dt { color: var(--muted); }.diagnostic-fields dd { margin: 0; font-weight: 600; }
+.diagnosis-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 8px 16px; }
+.diagnosis-controls label { flex: 1 1 120px; }
+.diagnosis-controls select, .diagnosis-controls input, .diagnosis-workflow textarea { width: 100%; box-sizing: border-box; padding: 7px; border: 1px solid var(--border); border-radius: 5px; font: inherit; background: #fff; color: var(--text); }
+.diagnosis-controls label span, .diagnosis-workflow label span { display: block; margin-bottom: 4px; color: var(--muted); font-size: 11px; }
+.diagnosis-workflow { display: grid; gap: 8px; margin: 10px 16px; }
+.diagnosis-workflow textarea { min-height: 70px; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 11px; }
+.diagnosis-workflow textarea[readonly] { background: #f8faf9; }
+.diagnosis-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 16px; }
+.diagnosis-workflow .diagnosis-buttons, .diagnosis-workflow .diagnosis-controls { margin: 0; }
+.diagnosis-buttons a { text-decoration: none; }
+.diagnosis-comparison { margin: 12px 16px; padding: 10px; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--border); border-radius: 5px; background: #f8faf9; font-size: 11px; }
 #cy .selected-router { border-color: #d78424; border-width: 4; shadow-color: #d78424; shadow-opacity: .35; }
 #cy .event-focus { line-color: #8054bd; width: 5; line-style: dashed; z-index: 12; }
 #cy .phase2-focus-link { line-color: #8054bd; width: 5; line-style: dashed; z-index: 12; }
