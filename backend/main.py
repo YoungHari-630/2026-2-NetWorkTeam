@@ -1,11 +1,18 @@
 """FastAPI application for the OSPF/Dijkstra simulator."""
 
 import importlib
+import csv
+import io
+import json
 import os
 from typing import Any, Callable
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
+
+from backend.diagnosis.models import AdditionalRequestBatch, ManualSubmission, SessionRequest
+from backend.diagnosis.service import DiagnosisError, DiagnosisService
 
 from backend.models import (
     LinkToggleRequest,
@@ -21,11 +28,12 @@ from backend.simulation.service import SimulationService
 
 
 simulation = SimulationService()
+diagnosis = DiagnosisService()
 
 app = FastAPI(
     title="OSPF/Dijkstra Routing Reconvergence Simulator",
     description="API for topology state, link events, and route calculation.",
-    version="0.2.0",
+    version="0.3.0",
 )
 app.add_middleware(
     CORSMiddleware,
@@ -233,3 +241,96 @@ def get_partition() -> dict[str, Any]:
 @app.get("/api/simulation/observations", tags=["simulation"])
 def get_observations() -> dict[str, Any]:
     return simulation.observations()
+
+
+def _diagnosis_error(error: DiagnosisError) -> HTTPException:
+    return HTTPException(status_code=422, detail={"category": error.category, "message": str(error)})
+
+
+@app.get("/api/diagnosis/config", tags=["diagnosis"])
+def get_diagnosis_config() -> dict[str, Any]:
+    return {"mode": "manual_web", "api_enabled": False, "max_additional_rounds": diagnosis.MAX_ROUNDS,
+            "max_additional_requests": diagnosis.MAX_REQUESTS}
+
+
+@app.post("/api/diagnosis/sessions", tags=["diagnosis"])
+def post_diagnosis_session(request: SessionRequest) -> dict[str, Any]:
+    try:
+        return diagnosis.create(simulation.diagnosis_capture(), request.level)
+    except DiagnosisError as error:
+        raise _diagnosis_error(error) from error
+
+
+@app.get("/api/diagnosis/sessions/{session_id}", tags=["diagnosis"])
+def get_diagnosis_session(session_id: str) -> dict[str, Any]:
+    try:
+        return diagnosis.get(session_id)
+    except KeyError as error:
+        raise HTTPException(status_code=404, detail="Diagnosis session not found.") from error
+
+
+@app.post("/api/diagnosis/sessions/{session_id}/additional", tags=["diagnosis"])
+def post_additional_observations(session_id: str, request: AdditionalRequestBatch) -> dict[str, Any]:
+    try:
+        return diagnosis.additional(session_id, request)
+    except KeyError as error:
+        raise HTTPException(status_code=404, detail="Diagnosis session not found.") from error
+    except DiagnosisError as error:
+        raise _diagnosis_error(error) from error
+
+
+@app.post("/api/diagnosis/sessions/{session_id}/responses", tags=["diagnosis"])
+def post_manual_diagnosis(session_id: str, request: ManualSubmission) -> dict[str, Any]:
+    try:
+        return diagnosis.submit(session_id, request)
+    except KeyError as error:
+        raise HTTPException(status_code=404, detail="Diagnosis session not found.") from error
+    except DiagnosisError as error:
+        raise _diagnosis_error(error) from error
+
+
+@app.get("/api/diagnosis/sessions/{session_id}/export", tags=["diagnosis"])
+def get_experiment_export(session_id: str, format: str = Query(default="json", pattern="^(json|csv)$")):
+    try:
+        rows = diagnosis.export(session_id)
+    except KeyError as error:
+        raise HTTPException(status_code=404, detail="Diagnosis session not found.") from error
+    except DiagnosisError as error:
+        raise _diagnosis_error(error) from error
+    if format == "json":
+        return {"experiments": rows}
+    return _experiment_csv(rows)
+
+
+def _experiment_csv(rows: list[dict]) -> Response:
+    output = io.StringIO()
+    fields = list(rows[0]) if rows else []
+    writer = csv.DictWriter(output, fieldnames=fields)
+    if fields:
+        writer.writeheader()
+    for row in rows:
+        writer.writerow({key: value if isinstance(value, (str, int, float, type(None)))
+                         else json.dumps(value, ensure_ascii=False)
+                         for key, value in row.items()})
+    return Response(output.getvalue(), media_type="text/csv; charset=utf-8")
+
+
+@app.get("/api/diagnosis/sessions/{session_id}/summary", tags=["diagnosis"])
+def get_diagnosis_summary(session_id: str) -> dict[str, Any]:
+    try:
+        return diagnosis.summary(session_id)
+    except KeyError as error:
+        raise HTTPException(status_code=404, detail="Diagnosis session not found.") from error
+    except DiagnosisError as error:
+        raise _diagnosis_error(error) from error
+
+
+@app.get("/api/diagnosis/experiments/summary", tags=["diagnosis"])
+def get_all_diagnosis_summary() -> dict[str, Any]:
+    return diagnosis.summary()
+
+
+@app.get("/api/diagnosis/experiments/export", tags=["diagnosis"])
+def get_all_experiment_export(format: str = Query(default="json", pattern="^(json|csv)$")):
+    rows = diagnosis.export_completed()
+    return {"experiments": rows} if format == "json" else _experiment_csv(rows)

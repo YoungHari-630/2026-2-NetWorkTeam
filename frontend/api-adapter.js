@@ -22,8 +22,9 @@ window.NetworkApi = Object.freeze({
       let body;
       try { body = await response.json(); } catch { body = {}; }
       if (!response.ok) {
-        const error = new Error(body.detail || `HTTP ${response.status}`);
+        const error = new Error(typeof body.detail === "string" ? body.detail : body.detail?.message || `HTTP ${response.status}`);
         error.status = response.status;
+        error.category = body.detail?.category;
         throw error;
       }
       return body;

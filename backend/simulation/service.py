@@ -12,6 +12,7 @@ from copy import deepcopy
 from pathlib import Path
 from threading import RLock
 from typing import Any
+from uuid import uuid4
 
 from backend.ospf import OSPFSimulator
 from backend.ospf.models import validate_cost, validate_topology
@@ -35,6 +36,7 @@ class SimulationService:
         self._install(self._presets["basic"], "basic")
 
     def _install(self, topology: dict[str, Any], preset: str) -> None:
+        self._run_id = uuid4().hex
         self._initial_topology = deepcopy(topology)
         self._preset = preset
         self._sim = OSPFSimulator(topology) if topology["routers"] else None
@@ -235,3 +237,36 @@ class SimulationService:
                 if record["event_type"] not in control_types
             ]
             return observed
+
+    def diagnosis_capture(self) -> dict[str, Any]:
+        """Freeze one run state and its baseline for the server-side evaluator.
+
+        The baseline and physical topology must never be returned to a prompt
+        or an additional-observation response.
+        """
+        with self._lock:
+            observed_transitions = []
+            prior: dict[tuple[str, str], tuple[bool, int]] = {}
+            for step, snapshot in sorted(self._snapshots.items()):
+                for router_id, lsdb in snapshot["lsdbs"].items():
+                    own = next((lsa for lsa in lsdb["lsas"] if lsa["origin_router_id"] == router_id), None)
+                    for link in (own or {}).get("links", []):
+                        key = (router_id, link["link_id"])
+                        current = (link["active"], link["cost"])
+                        if key in prior and prior[key] != current:
+                            observed_transitions.append({
+                                "step": step, "reporting_router": router_id,
+                                "link_id": link["link_id"],
+                                "previous_reported_active": prior[key][0],
+                                "reported_active": current[0],
+                                "previous_reported_cost": prior[key][1],
+                                "reported_cost": current[1],
+                            })
+                        prior[key] = current
+            return {
+                "run_id": self._run_id,
+                "snapshot": deepcopy(self._current_snapshot()),
+                "baseline": deepcopy(self._initial_topology),
+                "initial_snapshot": deepcopy(self._snapshots[0]),
+                "observed_transitions": observed_transitions,
+            }

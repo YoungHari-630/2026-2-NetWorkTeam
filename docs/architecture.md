@@ -1,7 +1,7 @@
 # Phase 2 통합 아키텍처
 
 ```text
-브라우저 (frontend/app.js + phase2.js, Cytoscape.js)
+브라우저 (frontend/app.js + phase2.js + diagnosis.js, Cytoscape.js)
               │ JSON / HTTP
               ▼
 FastAPI (backend/main.py)
@@ -17,6 +17,10 @@ ROLE 2 OSPFSimulator (backend/ospf/)
     └─ backend/routing/ Dijkstra 재사용
 ```
 
+ROLE 4 경로는 `SimulationService.diagnosis_capture()`가 하나의 잠금 안에서 실행 ID·현재 Snapshot·초기 기준 상태를 복사하는 데서 시작한다. `backend/diagnosis/observation.py`가 이 비공개 자료에서 관측 수준별 허용 필드만 생성한다. 진단 세션은 메모리에서 고정된 원본과 프롬프트를 유지한다. 추가 조회는 현재 UI 상태가 아니라 그 고정본을 읽는다. `rule_based.py`는 Kimi Method B와 동일한 최초 관측치를 사용한다. 물리 장애 정답은 `evaluation.py`에서만 사용하며 프롬프트·추가 조회에는 포함되지 않는다.
+
+`diagnosis.js`는 수동 복사·붙여넣기 흐름과 기존 `window.renderKimiDiagnosis` 표시 함수를 연결한다. Mock 테스트 입력은 `mock_test`, 사용자가 Kimi 웹 응답이라고 표시한 입력은 `manual_web_unverified`로 별도 기록한다. 실제 Kimi 출처는 프로그램이 인증할 수 없다. 실험 기록은 Git에서 제외된 `data/experiments/role4.sqlite3`에 보관한다. 세션은 서버 재시작 시 사라지지만, 완료된 실험은 전체 내보내기 API로 복구 가능하다. Kimi API Provider, 자동 호출, Tool Calling은 구현 범위 밖이다.
+
 `OSPFSimulator`가 현재 물리 링크와 프로토콜 상태의 단일 기준이다. 기존 `LinkManager`는 파일과 직접 테스트 호환성을 위해 남겨 두었으나 FastAPI 요청 처리에는 사용하지 않는다. 따라서 링크 토글을 별도 상태 관리기에 다시 적용하지 않는다. `SimulationService`는 단일 `RLock` 안에서 엔진의 상태 변이, 이벤트 처리, 응답용 직렬화를 수행한다. 응답용 이력과 시점별 Snapshot은 방어 복사한다.
 
 기존 `POST /api/links/toggle` 계약은 호출 직후 링크 상태가 바뀌어야 한다. 엔진의 `toggle_link()`는 이벤트 예약만 하므로 서비스는 예약 직후 **한 큐 이벤트**를 처리한다. 이후의 감지, LSA 생성·Flooding, SPF, 재수렴은 대기열에 남아 `POST /api/simulation/step` 또는 `/run`으로 처리한다. `POST /api/links/cost` 및 `/api/simulation/start`도 같은 규칙이다. 기존 `/api/simulation/events`는 물리 링크 장애·복구만 기록하는 호환 어댑터이고, 실제 OSPF 이력은 `/api/simulation/history`에서 읽는다.
@@ -27,7 +31,7 @@ ROLE 2 OSPFSimulator (backend/ospf/)
 
 기존 `/api/route`는 물리 토폴로지의 중앙 Dijkstra로 유지한다. 따라서 전파 도중 라우터별 OSPF 표와 다를 수 있다. REST 어댑터는 엔진 표의 `cost`를 `total_cost`로 바꾼다. 자세한 응답 형식은 [API 계약](api-contract.md)에 있다.
 
-ROLE 4에는 `GET /api/simulation/observations`가 물리 장애의 정답을 제외한 읽기 전용 LSDB, 표, 기록, 재수렴 및 분할 상태를 제공한다. 실험 제어자는 별도로 전체 Snapshot·토폴로지를 읽을 수 있다. 진단 결과 표시용 `window.renderKimiDiagnosis(payload)`는 기존 UI의 표시 인터페이스로 보존했다. 이 단계에서는 LLM 호출·진단·평가를 구현하지 않았다.
+기존 `GET /api/simulation/observations`는 원본 엔진 관측용으로 유지한다. 여기에 들어 있는 설명·LSA 상태 등이 실험 정답을 과도하게 드러낼 수 있으므로 ROLE 4 프롬프트의 직접 입력으로 쓰지 않는다. ROLE 4는 별도의 허용 목록 필터를 적용한다. 전체 Snapshot·물리 토폴로지는 평가 정답 생성에만 쓰인다.
 
 ## 운영 범위
 
