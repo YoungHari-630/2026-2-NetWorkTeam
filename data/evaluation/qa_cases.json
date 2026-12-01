@@ -1,0 +1,1518 @@
+{
+  "dataset_version": "phase2-role5-qa-v1",
+  "case_count": 20,
+  "topology_fixtures": {
+    "basic4": {
+      "routers": [
+        {
+          "id": "A"
+        },
+        {
+          "id": "B"
+        },
+        {
+          "id": "C"
+        },
+        {
+          "id": "D"
+        }
+      ],
+      "links": [
+        {
+          "id": "AB",
+          "source": "A",
+          "target": "B",
+          "cost": 1,
+          "active": true
+        },
+        {
+          "id": "AC",
+          "source": "A",
+          "target": "C",
+          "cost": 2,
+          "active": true
+        },
+        {
+          "id": "BD",
+          "source": "B",
+          "target": "D",
+          "cost": 1,
+          "active": true
+        },
+        {
+          "id": "CD",
+          "source": "C",
+          "target": "D",
+          "cost": 3,
+          "active": true
+        }
+      ]
+    },
+    "ring8": {
+      "routers": [
+        {
+          "id": "R1"
+        },
+        {
+          "id": "R2"
+        },
+        {
+          "id": "R3"
+        },
+        {
+          "id": "R4"
+        },
+        {
+          "id": "R5"
+        },
+        {
+          "id": "R6"
+        },
+        {
+          "id": "R7"
+        },
+        {
+          "id": "R8"
+        }
+      ],
+      "links": [
+        {
+          "id": "R1-R2",
+          "source": "R1",
+          "target": "R2",
+          "cost": 1,
+          "active": true
+        },
+        {
+          "id": "R2-R3",
+          "source": "R2",
+          "target": "R3",
+          "cost": 2,
+          "active": true
+        },
+        {
+          "id": "R3-R4",
+          "source": "R3",
+          "target": "R4",
+          "cost": 1,
+          "active": true
+        },
+        {
+          "id": "R4-R5",
+          "source": "R4",
+          "target": "R5",
+          "cost": 3,
+          "active": true
+        },
+        {
+          "id": "R5-R6",
+          "source": "R5",
+          "target": "R6",
+          "cost": 1,
+          "active": true
+        },
+        {
+          "id": "R6-R7",
+          "source": "R6",
+          "target": "R7",
+          "cost": 2,
+          "active": true
+        },
+        {
+          "id": "R7-R8",
+          "source": "R7",
+          "target": "R8",
+          "cost": 1,
+          "active": true
+        },
+        {
+          "id": "R8-R1",
+          "source": "R8",
+          "target": "R1",
+          "cost": 4,
+          "active": true
+        },
+        {
+          "id": "R1-R5",
+          "source": "R1",
+          "target": "R5",
+          "cost": 5,
+          "active": true
+        },
+        {
+          "id": "R3-R7",
+          "source": "R3",
+          "target": "R7",
+          "cost": 4,
+          "active": true
+        }
+      ]
+    },
+    "mesh12": {
+      "routers": [
+        {
+          "id": "Seoul"
+        },
+        {
+          "id": "Incheon"
+        },
+        {
+          "id": "Suwon"
+        },
+        {
+          "id": "Chuncheon"
+        },
+        {
+          "id": "Daejeon"
+        },
+        {
+          "id": "Cheongju"
+        },
+        {
+          "id": "Jeonju"
+        },
+        {
+          "id": "Gwangju"
+        },
+        {
+          "id": "Daegu"
+        },
+        {
+          "id": "Ulsan"
+        },
+        {
+          "id": "Busan"
+        },
+        {
+          "id": "Jeju"
+        }
+      ],
+      "links": [
+        {
+          "id": "SEL-ICN",
+          "source": "Seoul",
+          "target": "Incheon",
+          "cost": 1,
+          "active": true
+        },
+        {
+          "id": "SEL-SUW",
+          "source": "Seoul",
+          "target": "Suwon",
+          "cost": 1,
+          "active": true
+        },
+        {
+          "id": "SEL-CHC",
+          "source": "Seoul",
+          "target": "Chuncheon",
+          "cost": 3,
+          "active": true
+        },
+        {
+          "id": "ICN-SUW",
+          "source": "Incheon",
+          "target": "Suwon",
+          "cost": 2,
+          "active": true
+        },
+        {
+          "id": "SUW-DJN",
+          "source": "Suwon",
+          "target": "Daejeon",
+          "cost": 4,
+          "active": true
+        },
+        {
+          "id": "SUW-CJU",
+          "source": "Suwon",
+          "target": "Cheongju",
+          "cost": 3,
+          "active": true
+        },
+        {
+          "id": "CHC-CJU",
+          "source": "Chuncheon",
+          "target": "Cheongju",
+          "cost": 5,
+          "active": true
+        },
+        {
+          "id": "CJU-DJN",
+          "source": "Cheongju",
+          "target": "Daejeon",
+          "cost": 1,
+          "active": true
+        },
+        {
+          "id": "DJN-JJU",
+          "source": "Daejeon",
+          "target": "Jeonju",
+          "cost": 2,
+          "active": true
+        },
+        {
+          "id": "DJN-DGU",
+          "source": "Daejeon",
+          "target": "Daegu",
+          "cost": 3,
+          "active": true
+        },
+        {
+          "id": "JJU-GWJ",
+          "source": "Jeonju",
+          "target": "Gwangju",
+          "cost": 2,
+          "active": true
+        },
+        {
+          "id": "GWJ-BSN",
+          "source": "Gwangju",
+          "target": "Busan",
+          "cost": 6,
+          "active": true
+        },
+        {
+          "id": "DGU-ULS",
+          "source": "Daegu",
+          "target": "Ulsan",
+          "cost": 2,
+          "active": true
+        },
+        {
+          "id": "DGU-BSN",
+          "source": "Daegu",
+          "target": "Busan",
+          "cost": 2,
+          "active": true
+        },
+        {
+          "id": "ULS-BSN",
+          "source": "Ulsan",
+          "target": "Busan",
+          "cost": 1,
+          "active": true
+        },
+        {
+          "id": "GWJ-JEJ",
+          "source": "Gwangju",
+          "target": "Jeju",
+          "cost": 7,
+          "active": true
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case_id": "QX-001",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "basic4",
+      "initial_state": {
+        "router_count": 4,
+        "link_count": 4,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-001-R",
+        "observation_level": 1,
+        "router_ids": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "route_samples": [
+          {
+            "router_id": "A",
+            "destination": "D",
+            "reachable": true,
+            "total_cost": 7,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "A",
+            "B"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 1
+        },
+        "reported_link_facts": [],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-002",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "ring8",
+      "initial_state": {
+        "router_count": 8,
+        "link_count": 10,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-002-R",
+        "observation_level": 1,
+        "router_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8"
+        ],
+        "route_samples": [
+          {
+            "router_id": "R1",
+            "destination": "R8",
+            "reachable": true,
+            "total_cost": 24,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "R1",
+            "R2"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 2
+        },
+        "reported_link_facts": [],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-003",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "ring8",
+      "initial_state": {
+        "router_count": 8,
+        "link_count": 10,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-003-R",
+        "observation_level": 1,
+        "router_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8"
+        ],
+        "route_samples": [
+          {
+            "router_id": "R1",
+            "destination": "R8",
+            "reachable": true,
+            "total_cost": 24,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "R1",
+            "R2"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 1
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "R1-R2",
+            "reporting_router": "R1",
+            "neighbor_id": "R2",
+            "reported_active": false,
+            "reported_cost": 1,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-004",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "mesh12",
+      "initial_state": {
+        "router_count": 12,
+        "link_count": 16,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-004-R",
+        "observation_level": 1,
+        "router_ids": [
+          "Seoul",
+          "Incheon",
+          "Suwon",
+          "Chuncheon",
+          "Daejeon",
+          "Cheongju",
+          "Jeonju",
+          "Gwangju",
+          "Daegu",
+          "Ulsan",
+          "Busan",
+          "Jeju"
+        ],
+        "route_samples": [
+          {
+            "router_id": "Seoul",
+            "destination": "Jeju",
+            "reachable": true,
+            "total_cost": 45,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "Seoul",
+            "Incheon"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 2
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "SEL-ICN",
+            "reporting_router": "Seoul",
+            "neighbor_id": "Incheon",
+            "reported_active": false,
+            "reported_cost": 1,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-005",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "mesh12",
+      "initial_state": {
+        "router_count": 12,
+        "link_count": 16,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-005-R",
+        "observation_level": 1,
+        "router_ids": [
+          "Seoul",
+          "Incheon",
+          "Suwon",
+          "Chuncheon",
+          "Daejeon",
+          "Cheongju",
+          "Jeonju",
+          "Gwangju",
+          "Daegu",
+          "Ulsan",
+          "Busan",
+          "Jeju"
+        ],
+        "route_samples": [
+          {
+            "router_id": "Seoul",
+            "destination": "Jeju",
+            "reachable": true,
+            "total_cost": 45,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "Seoul",
+            "Incheon"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 1
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "SEL-ICN",
+            "reporting_router": "Seoul",
+            "neighbor_id": "Incheon",
+            "reported_active": false,
+            "reported_cost": 1,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-006",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "basic4",
+      "initial_state": {
+        "router_count": 4,
+        "link_count": 4,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-006-R",
+        "observation_level": 1,
+        "router_ids": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "route_samples": [
+          {
+            "router_id": "A",
+            "destination": "D",
+            "reachable": true,
+            "total_cost": 7,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "A",
+            "B"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 2
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "AB",
+            "reporting_router": "A",
+            "neighbor_id": "B",
+            "reported_active": false,
+            "reported_cost": 1,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-007",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "basic4",
+      "initial_state": {
+        "router_count": 4,
+        "link_count": 4,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-007-R",
+        "observation_level": 1,
+        "router_ids": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "route_samples": [
+          {
+            "router_id": "A",
+            "destination": "D",
+            "reachable": true,
+            "total_cost": 7,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "A",
+            "B"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 1
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "AB",
+            "reporting_router": "A",
+            "neighbor_id": "B",
+            "reported_active": true,
+            "reported_cost": 5,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-008",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "ring8",
+      "initial_state": {
+        "router_count": 8,
+        "link_count": 10,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-008-R",
+        "observation_level": 1,
+        "router_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8"
+        ],
+        "route_samples": [
+          {
+            "router_id": "R1",
+            "destination": "R8",
+            "reachable": true,
+            "total_cost": 24,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "R1",
+            "R2"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 2
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "R1-R2",
+            "reporting_router": "R1",
+            "neighbor_id": "R2",
+            "reported_active": true,
+            "reported_cost": 5,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-009",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "ring8",
+      "initial_state": {
+        "router_count": 8,
+        "link_count": 10,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-009-R",
+        "observation_level": 1,
+        "router_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8"
+        ],
+        "route_samples": [
+          {
+            "router_id": "R1",
+            "destination": "R8",
+            "reachable": true,
+            "total_cost": 24,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "R1",
+            "R2"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 1
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "R1-R2",
+            "reporting_router": "R1",
+            "neighbor_id": "R2",
+            "reported_active": true,
+            "reported_cost": 1,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-010",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "mesh12",
+      "initial_state": {
+        "router_count": 12,
+        "link_count": 16,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-010-R",
+        "observation_level": 1,
+        "router_ids": [
+          "Seoul",
+          "Incheon",
+          "Suwon",
+          "Chuncheon",
+          "Daejeon",
+          "Cheongju",
+          "Jeonju",
+          "Gwangju",
+          "Daegu",
+          "Ulsan",
+          "Busan",
+          "Jeju"
+        ],
+        "route_samples": [
+          {
+            "router_id": "Seoul",
+            "destination": "Jeju",
+            "reachable": true,
+            "total_cost": 45,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "Seoul",
+            "Incheon"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 2
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "SEL-ICN",
+            "reporting_router": "Seoul",
+            "neighbor_id": "Incheon",
+            "reported_active": true,
+            "reported_cost": 1,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-011",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "mesh12",
+      "initial_state": {
+        "router_count": 12,
+        "link_count": 16,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-011-R",
+        "observation_level": 1,
+        "router_ids": [
+          "Seoul",
+          "Incheon",
+          "Suwon",
+          "Chuncheon",
+          "Daejeon",
+          "Cheongju",
+          "Jeonju",
+          "Gwangju",
+          "Daegu",
+          "Ulsan",
+          "Busan",
+          "Jeju"
+        ],
+        "route_samples": [
+          {
+            "router_id": "Seoul",
+            "destination": "Jeju",
+            "reachable": true,
+            "total_cost": 45,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "Seoul",
+            "Incheon"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 1
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "SEL-ICN",
+            "reporting_router": "Seoul",
+            "neighbor_id": "Incheon",
+            "reported_active": false,
+            "reported_cost": 1,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [
+          {
+            "source_router": "Seoul",
+            "destination": "Jeju",
+            "reachable": false
+          }
+        ],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-012",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "basic4",
+      "initial_state": {
+        "router_count": 4,
+        "link_count": 4,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-012-R",
+        "observation_level": 1,
+        "router_ids": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "route_samples": [
+          {
+            "router_id": "A",
+            "destination": "D",
+            "reachable": true,
+            "total_cost": 7,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "A",
+            "B"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 2
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "AB",
+            "reporting_router": "A",
+            "neighbor_id": "B",
+            "reported_active": false,
+            "reported_cost": 1,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [
+          {
+            "source_router": "A",
+            "destination": "D",
+            "reachable": false
+          }
+        ],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-013",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "basic4",
+      "initial_state": {
+        "router_count": 4,
+        "link_count": 4,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-013-R",
+        "observation_level": 1,
+        "router_ids": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "route_samples": [
+          {
+            "router_id": "A",
+            "destination": "D",
+            "reachable": true,
+            "total_cost": 7,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "A",
+            "B"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 1
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "AB",
+            "reporting_router": "A",
+            "neighbor_id": "B",
+            "reported_active": true,
+            "reported_cost": 1,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-014",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "ring8",
+      "initial_state": {
+        "router_count": 8,
+        "link_count": 10,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 1,
+      "observable_information": {
+        "observation_id": "OBS-014-R",
+        "observation_level": 1,
+        "router_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8"
+        ],
+        "route_samples": [
+          {
+            "router_id": "R1",
+            "destination": "R8",
+            "reachable": true,
+            "total_cost": 24,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "R1",
+            "R2"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 2
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "R1-R2",
+            "reporting_router": "R1",
+            "neighbor_id": "R2",
+            "reported_active": true,
+            "reported_cost": 1,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-015",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "ring8",
+      "initial_state": {
+        "router_count": 8,
+        "link_count": 10,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 2,
+      "observable_information": {
+        "observation_id": "OBS-015-R",
+        "observation_level": 2,
+        "router_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8"
+        ],
+        "route_samples": [
+          {
+            "router_id": "R1",
+            "destination": "R8",
+            "reachable": true,
+            "total_cost": 24,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "R1",
+            "R2"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 1
+        },
+        "reported_link_facts": [],
+        "reachability_samples": [],
+        "unverified_reports": [
+          {
+            "report_id": "USR-15",
+            "claim": "A link may be down",
+            "verified": false
+          }
+        ],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-016",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "mesh12",
+      "initial_state": {
+        "router_count": 12,
+        "link_count": 16,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 2,
+      "observable_information": {
+        "observation_id": "OBS-016-R",
+        "observation_level": 2,
+        "router_ids": [
+          "Seoul",
+          "Incheon",
+          "Suwon",
+          "Chuncheon",
+          "Daejeon",
+          "Cheongju",
+          "Jeonju",
+          "Gwangju",
+          "Daegu",
+          "Ulsan",
+          "Busan",
+          "Jeju"
+        ],
+        "route_samples": [
+          {
+            "router_id": "Seoul",
+            "destination": "Jeju",
+            "reachable": true,
+            "total_cost": 45,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "Seoul",
+            "Incheon"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 2
+        },
+        "reported_link_facts": [],
+        "reachability_samples": [],
+        "unverified_reports": [
+          {
+            "report_id": "USR-16",
+            "claim": "A link may be down",
+            "verified": false
+          }
+        ],
+        "notes": []
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-017",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "mesh12",
+      "initial_state": {
+        "router_count": 12,
+        "link_count": 16,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 3,
+      "observable_information": {
+        "observation_id": "OBS-017-R",
+        "observation_level": 3,
+        "router_ids": [
+          "Seoul",
+          "Incheon",
+          "Suwon",
+          "Chuncheon",
+          "Daejeon",
+          "Cheongju",
+          "Jeonju",
+          "Gwangju",
+          "Daegu",
+          "Ulsan",
+          "Busan",
+          "Jeju"
+        ],
+        "route_samples": [
+          {
+            "router_id": "Seoul",
+            "destination": "Jeju",
+            "reachable": true,
+            "total_cost": 45,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "Seoul",
+            "Incheon"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 1
+        },
+        "reported_link_facts": [],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": [
+          "Only one stale router sample is available."
+        ]
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-018",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "basic4",
+      "initial_state": {
+        "router_count": 4,
+        "link_count": 4,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 3,
+      "observable_information": {
+        "observation_id": "OBS-018-R",
+        "observation_level": 3,
+        "router_ids": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "route_samples": [
+          {
+            "router_id": "A",
+            "destination": "D",
+            "reachable": true,
+            "total_cost": 7,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "A",
+            "B"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 2
+        },
+        "reported_link_facts": [],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": [
+          "Only one stale router sample is available."
+        ]
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-019",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "basic4",
+      "initial_state": {
+        "router_count": 4,
+        "link_count": 4,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 3,
+      "observable_information": {
+        "observation_id": "OBS-019-R",
+        "observation_level": 3,
+        "router_ids": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "route_samples": [
+          {
+            "router_id": "A",
+            "destination": "D",
+            "reachable": true,
+            "total_cost": 7,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "A",
+            "B"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 1
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "AB",
+            "reporting_router": "A",
+            "neighbor_id": "B",
+            "reported_active": true,
+            "reported_cost": 1,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": [
+          "Two observations disagree about one adjacency."
+        ]
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    },
+    {
+      "case_id": "QX-020",
+      "scenario_type": "blind_network_state_assessment",
+      "topology_ref": "ring8",
+      "initial_state": {
+        "router_count": 8,
+        "link_count": 10,
+        "all_links_initially_active": true,
+        "virtual_time": 0
+      },
+      "observation_level": 3,
+      "observable_information": {
+        "observation_id": "OBS-020-R",
+        "observation_level": 3,
+        "router_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8"
+        ],
+        "route_samples": [
+          {
+            "router_id": "R1",
+            "destination": "R8",
+            "reachable": true,
+            "total_cost": 24,
+            "source": "router_spf_snapshot"
+          }
+        ],
+        "lsdb_summary": {
+          "sampled_router_ids": [
+            "R1",
+            "R2"
+          ],
+          "sequence_numbers": [
+            1,
+            1
+          ],
+          "sample_time": 2
+        },
+        "reported_link_facts": [
+          {
+            "link_id": "R1-R2",
+            "reporting_router": "R1",
+            "neighbor_id": "R2",
+            "reported_active": true,
+            "reported_cost": 1,
+            "baseline_cost": 1,
+            "sequence_number": 2
+          }
+        ],
+        "reachability_samples": [],
+        "unverified_reports": [],
+        "notes": [
+          "Two observations disagree about one adjacency."
+        ]
+      },
+      "data_origin": "synthetic_fixture_not_simulation_capture",
+      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+    }
+  ],
+  "provenance": "All observations are synthetic QA fixtures, not captured OSPF outputs. They are suitable for schema/prompt workflow dry-runs only, not reported as empirical model performance.",
+  "answer_key_separation": "Ground truth, injected events, and expected diagnosis are stored only in qa_ground_truth.json."
+}
