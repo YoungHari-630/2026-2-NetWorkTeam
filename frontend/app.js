@@ -27,6 +27,7 @@ const I18N = {
     loadingStatus: "서버 확인 중", loadingMessage: "네트워크 상태를 불러오는 중입니다.",
     connectedStatus: "서버 연결됨", topologyLoaded: "서버에서 네트워크 상태를 불러왔습니다.",
     previewStatus: "예시 모드", topologyFromJson: "서버에 연결할 수 없어 공통 예시 네트워크를 표시합니다. {detail}",
+    apiErrorStatus: "서버 오류",
     topologySample: "서버와 예시 파일을 불러오지 못해 기본 네트워크를 표시합니다. {detail}",
     screenErrorStatus: "화면 오류", screenError: "화면을 표시하지 못했습니다. 그래프 파일과 연결 상태를 확인하세요. {detail}",
     graphErrorStatus: "그래프 오류", graphLibraryError: "그래프 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.",
@@ -80,6 +81,7 @@ const I18N = {
     loadingStatus: "Checking server", loadingMessage: "Loading network status…",
     connectedStatus: "Server connected", topologyLoaded: "Network status loaded from the server.",
     previewStatus: "Example mode", topologyFromJson: "Could not connect to the server. Showing the shared sample network. {detail}",
+    apiErrorStatus: "Server error",
     topologySample: "Could not load the server or sample file. Showing the built-in sample network. {detail}",
     screenErrorStatus: "Display error", screenError: "Could not display the graph. Check the graph file and connection. {detail}",
     graphErrorStatus: "Graph error", graphLibraryError: "Could not load the graph library. Check your internet connection.",
@@ -235,7 +237,7 @@ async function loadTopology() {
   try {
     render();
     $("graph-loading").hidden = true;
-    await calculateRoute();
+    if (state.connection.mode === "connected" && state.topology.routers.length) await calculateRoute();
   } catch (error) {
     const overlay = $("graph-loading");
     overlay.textContent = t("screenError", { detail: error.message });
@@ -466,14 +468,6 @@ function renderRoute() {
   applyRouteHighlight();
 }
 
-function demoRoute() {
-  const activeIds = new Set(state.topology.links.filter((link) => link.active).map((link) => link.id));
-  if (state.source === "A" && state.destination === "D" && activeIds.has("AB") && activeIds.has("BD")) {
-    return { source: "A", destination: "D", path: ["A", "B", "D"], total_cost: 2, reachable: true, preview: true, noteKey: "previewRouteNote" };
-  }
-  return null;
-}
-
 async function calculateRoute() {
   state.source = $("source-select").value;
   state.destination = $("destination-select").value;
@@ -489,12 +483,7 @@ async function calculateRoute() {
     });
     state.route = { ...route, preview: false, noteKey: route.reachable ? "backendRouteNote" : "noRouteNote" };
   } catch (error) {
-    const preview = demoRoute();
-    if (preview && (error.status === 501 || !error.status)) {
-      state.route = preview;
-    } else {
-      state.route = { error: true, errorDetail: friendlyNetworkError(error) };
-    }
+    state.route = { error: true, errorDetail: friendlyNetworkError(error), errorStatus: error?.status || null };
   } finally {
     $("calculate-button").disabled = false;
     renderRoute();

@@ -1,7 +1,12 @@
 /* Centralized HTTP adapter for the APIs currently implemented by FastAPI. */
 "use strict";
 window.NetworkApi = Object.freeze({
-  baseUrl: "http://127.0.0.1:8000",
+  // Same-origin deployments work without configuration; the local static
+  // server at :5500 uses the API on :8000. Override before this script loads.
+  baseUrl: window.ROUTE_LAB_API_BASE_URL ||
+    (/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
+      ? `${window.location.protocol}//${window.location.hostname}:8000`
+      : window.location.origin),
   async request(path, options = {}, timeoutMessage = () => "Network request failed") {
     const controller = new AbortController();
     const timeoutId = window.setTimeout(() => controller.abort(), 5000);

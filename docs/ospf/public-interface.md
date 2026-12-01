@@ -1,5 +1,7 @@
 # OSPF Engine Public Interface
 
+> 이 문서는 ROLE 2 엔진의 Python 공개 인터페이스다. ROLE 1에서 구현한 FastAPI 통합 및 직렬화 계약은 [Phase 2 REST API 계약](../api-contract.md)에 있다. 아래의 “Suggested REST integration”은 ROLE 2 작성 당시 제안으로 남겨 둔다.
+
 All names below can be imported from `backend.ospf`.
 
 ```python

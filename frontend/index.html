@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f7f6">
   <title>라우팅 경로 시뮬레이터</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=phase2-role1b">
 </head>
 <body>
   <div class="app-shell">
@@ -102,7 +102,7 @@
       <section class="phase2-grid" aria-label="Advanced network tools">
         <article class="panel phase2-panel topology-tools">
           <div class="panel-heading compact"><div><h2 data-p2="topologyTitle">Topology editor</h2><p data-p2="topologyHelp">Choose a preset or edit a local topology.</p></div><span class="mode-badge" id="data-mode">API</span></div>
-          <div class="editor-row"><label><span data-p2="preset">Topology</span><select id="topology-preset"><option value="basic">Basic · 4 routers</option><option value="medium">Medium · 8 routers</option><option value="large">Complex · 12 routers</option><option value="custom">Custom</option></select></label><button class="secondary-button compact-button" id="export-topology" type="button" data-p2="export">Export JSON</button></div>
+          <div class="editor-row"><label><span data-p2="preset">Topology</span><select id="topology-preset"><option value="basic">Basic · 4 routers</option><option value="ring8">Ring · 8 routers</option><option value="mesh12">Mesh · 12 routers</option><option value="custom">Custom</option></select></label><button class="secondary-button compact-button" id="export-topology" type="button" data-p2="export">Export JSON</button></div>
           <div class="editor-row"><label><span data-p2="routerId">Router ID</span><input id="router-id-input" maxlength="24" placeholder="R5"></label><button class="secondary-button compact-button" id="add-router" type="button" data-p2="addRouter">Add router</button><button class="secondary-button compact-button danger-text" id="delete-router" type="button" data-p2="deleteRouter">Delete selected</button></div>
           <div class="editor-row link-editor"><label><span data-p2="source">Source</span><select id="link-source"></select></label><label><span data-p2="target">Target</span><select id="link-target"></select></label><label><span data-p2="cost">Cost</span><input id="link-cost" type="number" min="1" step="1" value="1"></label></div>
           <div class="editor-row"><label><span data-p2="linkId">Link ID (delete)</span><select id="link-choice"></select></label><button class="secondary-button compact-button" id="add-link" type="button" data-p2="addLink">Add / update link</button><button class="secondary-button compact-button danger-text" id="delete-link" type="button" data-p2="deleteLink">Delete link</button></div>
@@ -119,14 +119,14 @@
           <div class="panel-heading compact"><div><h2 data-p2="eventsTitle">Event log</h2><p data-p2="eventsHelp">Backend recorded events; playback speed only affects display.</p></div><span class="mode-badge" id="event-mode">API</span></div>
           <div class="editor-row event-filters"><label><span data-p2="eventType">Event type</span><select id="event-filter"><option value="all">All</option></select></label><label><span data-p2="router">Router</span><select id="event-router-filter"><option value="all">All</option></select></label></div>
           <div class="simulation-controls"><button class="secondary-button compact-button" id="play-events" type="button" data-p2="play">Play</button><button class="secondary-button compact-button" id="pause-events" type="button" data-p2="pause">Pause</button><button class="secondary-button compact-button" id="next-event" type="button" data-p2="next">Next event</button><label><span data-p2="speed">Display speed</span><select id="play-speed"><option value="1500">0.5×</option><option value="750" selected>1×</option><option value="250">2×</option></select></label></div>
-          <div class="sim-status"><span id="sim-clock">t = 0 steps</span><strong id="convergence-state">—</strong><span id="current-event">—</span></div>
+          <div class="sim-status"><span id="sim-clock">t = 0 · #0</span><strong id="convergence-state">—</strong><strong id="partition-state">—</strong><span id="current-event">—</span></div>
           <ol class="event-list" id="event-list" aria-live="polite"></ol>
         </article>
         <article class="panel phase2-panel lsdb-tools">
-          <div class="panel-heading compact"><div><h2 data-p2="lsdbTitle">Router LSDB</h2><p data-p2="lsdbHelp">Physical links and router knowledge are shown separately.</p></div><span class="mode-badge mock-badge" data-p2="mock">Mock</span></div>
+          <div class="panel-heading compact"><div><h2 data-p2="lsdbTitle">Router LSDB</h2><p data-p2="lsdbHelp">Physical links and router knowledge are shown separately.</p></div><span class="mode-badge" id="lsdb-mode">API</span></div>
           <label class="inline-select"><span data-p2="router">Router</span><select id="lsdb-router"></select></label>
           <div class="table-scroll"><table><thead><tr><th data-p2="origin">LSA origin</th><th data-p2="sequence">Sequence</th><th data-p2="advertisedLinks">Advertised links</th><th data-p2="statusCost">Status / cost</th><th data-p2="updated">Last updated</th></tr></thead><tbody id="lsdb-rows"></tbody></table></div>
-          <p class="phase2-message" data-p2="lsdbMockNote">Mock projection from the local topology. Per-router LSDB API is not available.</p>
+          <p class="phase2-message" data-p2="lsdbLiveNote">The selected router's actual LSDB is read from the server.</p>
         </article>
         <article class="panel phase2-panel diagnostic-tools">
           <div class="panel-heading compact"><div><h2 data-p2="diagnosticTitle">Kimi fault diagnosis</h2><span class="mode-badge mock-badge" data-p2="unconnected">API not connected</span></div></div>
@@ -138,9 +138,9 @@
     <footer class="app-footer"><span data-i18n="footerTitle">OSPF 기반 라우팅 재수렴 시뮬레이터</span><span data-i18n="footerSubtitle">실습용 가상 네트워크</span></footer>
   </div>
   <script src="https://unpkg.com/cytoscape@3.35.0/dist/cytoscape.min.js"></script>
-  <script src="./api-adapter.js"></script>
+  <script src="./api-adapter.js?v=phase2-role1b"></script>
   <script src="./mock-adapter.js"></script>
-  <script src="./app.js"></script>
-  <script src="./phase2.js"></script>
+  <script src="./app.js?v=phase2-role1e"></script>
+  <script src="./phase2.js?v=phase2-role1d"></script>
 </body>
 </html>
