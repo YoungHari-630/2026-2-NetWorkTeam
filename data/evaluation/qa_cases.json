@@ -1,6 +1,7 @@
 {
   "dataset_version": "phase2-role5-qa-v1",
   "case_count": 20,
+  "evaluation_eligible": false,
   "topology_fixtures": {
     "basic4": {
       "routers": [
@@ -306,7 +307,7 @@
   "cases": [
     {
       "case_id": "QX-001",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "basic4",
       "initial_state": {
         "router_count": 4,
@@ -329,7 +330,7 @@
             "router_id": "A",
             "destination": "D",
             "reachable": true,
-            "total_cost": 7,
+            "total_cost": 2,
             "source": "router_spf_snapshot"
           }
         ],
@@ -342,7 +343,7 @@
             1,
             1
           ],
-          "sample_time": 1
+          "sample_time": 0
         },
         "reported_link_facts": [],
         "reachability_samples": [],
@@ -350,11 +351,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-002",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "ring8",
       "initial_state": {
         "router_count": 8,
@@ -381,7 +382,7 @@
             "router_id": "R1",
             "destination": "R8",
             "reachable": true,
-            "total_cost": 24,
+            "total_cost": 4,
             "source": "router_spf_snapshot"
           }
         ],
@@ -394,7 +395,7 @@
             1,
             1
           ],
-          "sample_time": 2
+          "sample_time": 0
         },
         "reported_link_facts": [],
         "reachability_samples": [],
@@ -402,11 +403,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-003",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "ring8",
       "initial_state": {
         "router_count": 8,
@@ -464,11 +465,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-004",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "mesh12",
       "initial_state": {
         "router_count": 12,
@@ -530,11 +531,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-005",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "mesh12",
       "initial_state": {
         "router_count": 12,
@@ -596,11 +597,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-006",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "basic4",
       "initial_state": {
         "router_count": 4,
@@ -654,11 +655,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-007",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "basic4",
       "initial_state": {
         "router_count": 4,
@@ -712,11 +713,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-008",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "ring8",
       "initial_state": {
         "router_count": 8,
@@ -774,11 +775,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-009",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "ring8",
       "initial_state": {
         "router_count": 8,
@@ -836,11 +837,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-010",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "mesh12",
       "initial_state": {
         "router_count": 12,
@@ -902,11 +903,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-011",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "mesh12",
       "initial_state": {
         "router_count": 12,
@@ -974,11 +975,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-012",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "basic4",
       "initial_state": {
         "router_count": 4,
@@ -1038,11 +1039,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-013",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "basic4",
       "initial_state": {
         "router_count": 4,
@@ -1096,11 +1097,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-014",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "ring8",
       "initial_state": {
         "router_count": 8,
@@ -1158,11 +1159,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-015",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "ring8",
       "initial_state": {
         "router_count": 8,
@@ -1216,11 +1217,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-016",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "mesh12",
       "initial_state": {
         "router_count": 12,
@@ -1278,11 +1279,11 @@
         "notes": []
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-017",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "mesh12",
       "initial_state": {
         "router_count": 12,
@@ -1336,11 +1337,11 @@
         ]
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-018",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "basic4",
       "initial_state": {
         "router_count": 4,
@@ -1386,11 +1387,11 @@
         ]
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-019",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "basic4",
       "initial_state": {
         "router_count": 4,
@@ -1446,11 +1447,11 @@
         ]
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     },
     {
       "case_id": "QX-020",
-      "scenario_type": "blind_network_state_assessment",
+      "scenario_type": "synthetic_network_state_assessment",
       "topology_ref": "ring8",
       "initial_state": {
         "router_count": 8,
@@ -1510,9 +1511,9 @@
         ]
       },
       "data_origin": "synthetic_fixture_not_simulation_capture",
-      "evaluation_note": "Do not infer injected events or ground truth from this file; use the separate restricted answer key."
+      "evaluation_note": "Synthetic QA fixture only. The separate answer key is public; this case is not eligible for blind or research evaluation."
     }
   ],
-  "provenance": "All observations are synthetic QA fixtures, not captured OSPF outputs. They are suitable for schema/prompt workflow dry-runs only, not reported as empirical model performance.",
-  "answer_key_separation": "Ground truth, injected events, and expected diagnosis are stored only in qa_ground_truth.json."
+  "provenance": "Synthetic QA fixtures, not original OSPF captures. QX-001 and QX-002 have been reconciled with engine replay; all cases remain ineligible for research evaluation. See qa_validation_manifest.json.",
+  "answer_key_separation": "Ground truth, injected events, and expected diagnosis are stored only in qa_ground_truth.json. That file is public in this repository and is not a private blind answer key."
 }

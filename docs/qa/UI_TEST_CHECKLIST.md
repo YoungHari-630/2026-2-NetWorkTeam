@@ -51,3 +51,45 @@
 ## Historical evidence (not a ROLE 5 retest)
 
 The merged ROLE 1/ROLE 4 reports describe browser execution for the basic, ring8, mesh12, custom topology, link fail/recover, reconvergence, JSON import/export, language switching, server interruption and diagnosis workflow. Consult those dated records for prior evidence. A fresh ROLE 5 sign-off still requires running this checklist against the final candidate commit.
+
+## Team lead browser run — 2026-12-01 KST
+
+The original ROLE 5 status column above remains the author's NOT TESTED
+record. The team lead served this PR worktree at `127.0.0.1:8770/frontend/`
+with FastAPI at `127.0.0.1:8000` and checked these items in the in-app browser.
+The result is **11 PASS / 14 NOT TESTED**; untested compound checks are not
+promoted to PASS because only one substep worked.
+
+| ID | Team lead status | Direct observation or remaining work |
+|---|---|---|
+| UI-01 | PASS | Basic graph visibly showed A/B/C/D and four weighted links. |
+| UI-02 | PASS | Selecting ring8 showed 8 routers and 10 active links. |
+| UI-03 | PASS | Selecting mesh12 showed 12 routers and 16 active links. |
+| UI-04 | NOT TESTED | Zoom in/out and fit were clicked; pan and full label-legibility check remain. |
+| UI-05 | PASS | Basic link cost labels 1, 2, 1, 3 were legible in the browser screenshot. |
+| UI-06 | NOT TESTED | Add/delete and invalid-ID UI flow remain. |
+| UI-07 | NOT TESTED | Link edit/delete and cost UI flow remain. |
+| UI-08 | NOT TESTED | JSON export/import round-trip remains. |
+| UI-09 | NOT TESTED | Invalid JSON import remains. |
+| UI-10 | PASS | Selecting BD and failing it changed the browser's calculated A→D route from 2 to 5 via A→C→D. |
+| UI-11 | NOT TESTED | One step originated B#2; simultaneous router-local LSDB divergence was not compared visually. |
+| UI-12 | PASS | Play reached zero pending events, reconvergence complete, and A's OSPF table showed D cost 5. |
+| UI-13 | PASS | Recovering BD and playing to idle restored A's OSPF D cost 2. |
+| UI-14 | PASS | A's server-backed route rows and per-origin LSDB rows were visible. |
+| UI-15 | NOT TESTED | Event ordering was visible; filters were not exercised. |
+| UI-16 | NOT TESTED | Next and Play advanced events; Pause was not exercised. |
+| UI-17 | NOT TESTED | Speed and virtual-time distinction were not tested. |
+| UI-18 | NOT TESTED | Partition/repair was not performed in the browser. |
+| UI-19 | PASS | Korean-to-English and English-to-Korean UI switching worked. |
+| UI-20 | PASS | With API unavailable, UI showed an explicit connection error and disabled actions; after starting API and reloading, it showed server connected and restored controls. |
+| UI-21 | PASS | No browser console errors after connection; HTTP API requests returned 200. Cytoscape emitted existing invalid-style warnings. |
+| UI-22 | NOT TESTED | Narrow viewport was not checked. |
+| UI-23 | NOT TESTED | A manual diagnosis session was created, but freeze-after-edit behavior was not exercised. |
+| UI-24 | NOT TESTED | Manual and Mock labels were visible; source separation on submission was not exercised. |
+| UI-25 | NOT TESTED | JSON/CSV download comparison was not exercised. |
+
+The generated manual Kimi prompt contained a case ID and observation JSON but
+no `injected_events` or `ground_truth` JSON. The UI displayed “copied” after
+the prompt-copy action. No Kimi website submission or real model response was
+performed. Complete the remaining 14 checks before a final presentation or
+research sign-off.

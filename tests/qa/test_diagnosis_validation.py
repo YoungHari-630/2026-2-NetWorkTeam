@@ -57,15 +57,15 @@ def test_extra_unrecognised_response_fields_are_rejected():
         DiagnosisResponse.model_validate(valid_response(private_ground_truth="BD failed"))
 
 
-@pytest.mark.parametrize("request", [
+@pytest.mark.parametrize("observation_request", [
     {"kind": "lsdb"},
     {"kind": "path_cost", "router_id": "A"},
     {"kind": "reachability", "destination": "D"},
     {"kind": "link_status"},
 ])
-def test_additional_observation_requires_kind_specific_ids(request):
+def test_additional_observation_requires_kind_specific_ids(observation_request):
     with pytest.raises(ValidationError):
-        ObservationRequest.model_validate(request)
+        ObservationRequest.model_validate(observation_request)
 
 
 def test_additional_observation_batch_limits_and_rejects_unknown_fields():

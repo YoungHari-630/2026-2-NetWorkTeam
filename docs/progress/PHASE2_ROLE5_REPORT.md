@@ -1,7 +1,7 @@
 # Phase 2 ROLE 5 — Quality Assurance & Integration Testing Report
 
-작성 기준: 2026-12-01 (KST)  
-Repository: `YoungHari-630/2026-2-NetWorkTeam`  
+작성 기준: 2026-12-01 (KST)
+Repository: `YoungHari-630/2026-2-NetWorkTeam`
 작업 브랜치: `feature/phase2-qa`
 
 ## 1. 작업 목적 및 범위
@@ -94,3 +94,15 @@ ROLE 5 신규 반복 장애/복구 테스트는 엔진 sequence number 증가와
 ## 11. 최종 판정
 
 GitHub 코드/문서 조사와 제출 자료 작성은 수행했다. 자동화 테스트 및 브라우저 검증 실행은 현재 연결 환경에서 불가능하여 NOT TESTED로 남긴다. 본 보고서는 실제 실행을 과장하지 않으며, 팀 리더가 재현 가능한 최종 검증을 마칠 수 있도록 테스트 코드·합성 평가 패키지·체크리스트·보고서를 제공한다.
+
+## 12. 팀장 보완 검증 (2026-12-01 KST)
+
+이 절은 위 ROLE 5 담당자의 원래 제출 기록과 별개로, 팀장이 PR #9의 실패를 재현하고 수정한 결과다. 위 절의 `NOT TESTED` 표시는 담당자의 원래 실행 상태를 뜻하며 소급하여 PASS로 바꾸지 않는다.
+
+- `test_diagnosis_validation.py`: pytest 예약 이름 `request`를 `observation_request`로 바꾸고 기존 검증 조건을 유지했다.
+- `test_routing_edge_cases.py`: BD 장애·복구 때 B/D 자체 LSA의 시퀀스 증가와 A의 LSDB에 전파된 B/D LSA를 검사한다. A 자체 LSA는 변하지 않는다는 별도 검증을 추가했다. OSPF 엔진은 수정하지 않았다.
+- `qa_cases.json`: QX-001의 A→D 비용을 7→2, QX-002의 R1→R8 비용을 24→4로 고치고 두 사례의 초기 LSDB 샘플 시간을 0으로 맞췄다.
+- `scripts/validate_qa_fixtures.py`로 20개 전체를 실제 엔진에 대조했다. **재생 일치 2건(QX-001/002), 불일치 2건(QX-006/012), 선언 이벤트 재생 불가 16건**이다. 불일치·재생 불가 사례는 원본 기록을 임의로 재작성하지 않고 `qa_validation_manifest.json`에 사유별 상태를 기록했다.
+- **20건 모두 연구 평가 사용 금지**다. 두 정상 사례도 공개된 정답과 함께 제공되므로 엄격한 블라인드 평가 자료가 아니다. 프롬프트 생성 경로에 공개 정답 파일이 들어가지 않는지 자동화 테스트와 실제 브라우저 생성 프롬프트로 확인했다. 향후 블라인드 연구에는 새 비공개 정답 세트가 필요하다.
+- 수정 후 신규 QA **29 passed, 1 warning**, 전체 **140 passed, 1 warning**이다. 기존 main의 111개 검증은 삭제·완화하지 않았다. JavaScript 5개 파일 구문 검사와 실제 HTTP의 기본 A→D 비용 2→5→2가 통과했다.
+- 브라우저 체크리스트는 **11 PASS / 14 NOT TESTED**다. 실제 브라우저에서 4/8/12 라우터 표시, 장애·재수렴·복구, 라우팅 테이블·LSDB, 언어 전환, 서버 연결 복구 및 프롬프트 생성·복사를 확인했다. 수동 Kimi 실제 응답, 화면 편집·내보내기·좁은 화면 등 미실시 항목은 PASS로 표시하지 않는다. 세부 근거는 `docs/qa/FINAL_VALIDATION_REPORT.md` 및 `UI_TEST_CHECKLIST.md`에 있다.

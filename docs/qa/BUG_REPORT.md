@@ -21,3 +21,17 @@ No new defect was confirmed by executing the application in this ROLE 5 session.
 - Actual Kimi model performance was not measured by ROLE 4 and is outside ROLE 5 scope.
 
 Do not create a bug issue from a follow-up item until the failure is reproduced. For a confirmed bug, add reproduction steps, expected/actual result, environment, relevant file/line, logs or screenshot, severity and retest status.
+
+## Team lead addendum — confirmed PR #9 QA defects (2026-12-01)
+
+These entries were confirmed after the original ROLE 5 submission. They are
+QA artifact defects, not product-engine defects.
+
+| ID | Severity before fix | Reproduction and cause | Resolution / retest |
+|---|---|---|---|
+| QA-PR9-01 | High | Full pytest collection failed at `tests/qa/test_diagnosis_validation.py:60` because `request` is a reserved pytest fixture name. | Renamed the parameter without altering assertions; full suite 140 passed. |
+| QA-PR9-02 | High | BD failure test expected A's own LSA sequence to rise, although only link endpoints B/D originate the change. | Check B/D own sequences and their installation in A's LSDB; QA suite 29 passed. |
+| QA-PR9-03 | High | QX-001 and QX-002 normal-route costs were 7/24 instead of engine values 2/4; other fixtures contained unsupported events and inconsistent observations. | Corrected two replayable normal cases; classified all 20 in `qa_validation_manifest.json`, with 18 unreconciled and all 20 barred from research evaluation. |
+
+Browser Cytoscape invalid-style warnings and the Starlette TestClient
+deprecation warning were observed, but are not newly introduced by this QA PR.

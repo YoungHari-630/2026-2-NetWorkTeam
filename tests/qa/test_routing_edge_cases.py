@@ -134,19 +134,30 @@ def test_ospf_repeated_failure_recovery_increments_origin_sequence():
     ])
     sim = OSPFSimulator(graph)
     assert sim.get_routing_table("A")["D"]["cost"] == 2
+    initial_a_seq = sim.get_lsdb("A").get("A").sequence_number
 
     sim.fail_link("BD")
     sim.run_until_idle()
     assert sim.get_topology()["links"][2]["active"] is False
     assert sim.get_routing_table("A")["D"]["cost"] == 5
-    failed_seq = sim.get_lsdb("A").get("A").sequence_number
+    failed_endpoint_seq = {
+        router_id: sim.get_lsdb(router_id).get(router_id).sequence_number
+        for router_id in ("B", "D")
+    }
+    # A did not originate an LSA for BD, but receives both endpoints' updates.
+    assert sim.get_lsdb("A").get("A").sequence_number == initial_a_seq
+    for router_id in ("B", "D"):
+        assert failed_endpoint_seq[router_id] > 1
+        assert sim.get_lsdb("A").get(router_id).sequence_number == failed_endpoint_seq[router_id]
 
     sim.recover_link("BD")
     sim.run_until_idle()
     assert sim.get_routing_table("A")["D"]["cost"] == 2
-    recovered_seq = sim.get_lsdb("A").get("A").sequence_number
-    assert failed_seq > 1
-    assert recovered_seq > failed_seq
+    assert sim.get_lsdb("A").get("A").sequence_number == initial_a_seq
+    for router_id in ("B", "D"):
+        recovered_seq = sim.get_lsdb(router_id).get(router_id).sequence_number
+        assert recovered_seq > failed_endpoint_seq[router_id]
+        assert sim.get_lsdb("A").get(router_id).sequence_number == recovered_seq
     assert sim.is_converged() is True
 
 

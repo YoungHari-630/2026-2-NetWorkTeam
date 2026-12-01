@@ -1,7 +1,8 @@
 {
   "dataset_version": "phase2-role5-qa-v1",
-  "access": "RESTRICTED_TO_TEAM_LEAD",
+  "access": "PUBLIC_REPOSITORY",
   "case_count": 20,
+  "strict_blind_eligible": false,
   "cases": [
     {
       "case_id": "QX-001",
@@ -24,7 +25,7 @@
       "expected_additional_observation": [],
       "ambiguity": false,
       "insufficient_evidence": false,
-      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+      "note": "Synthetic normal-state answer checked against OSPF engine replay; the public key is not blind."
     },
     {
       "case_id": "QX-002",
@@ -47,7 +48,7 @@
       "expected_additional_observation": [],
       "ambiguity": false,
       "insufficient_evidence": false,
-      "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
+      "note": "Synthetic normal-state answer checked against OSPF engine replay; the public key is not blind."
     },
     {
       "case_id": "QX-003",
@@ -650,5 +651,5 @@
       "note": "Synthetic expected answer; this case has not been replayed through the OSPF engine."
     }
   ],
-  "usage_policy": "Keep this file out of all diagnostic prompts and model-visible case packages. Do not tune prompts or rules against final evaluation answers. The entries are synthetic expectations and must be validated/replayed before research use."
+  "usage_policy": "This answer key is public and cannot support strict blind evaluation. Keep it out of diagnostic prompts and model-visible case packages. Do not use these synthetic expectations for research performance claims. Create a new private answer key and replay-verified observations for a future blind study. See qa_validation_manifest.json."
 }

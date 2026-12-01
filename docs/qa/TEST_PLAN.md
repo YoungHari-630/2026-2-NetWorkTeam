@@ -34,7 +34,13 @@ node --check frontend/phase2.js
 node --check frontend/api-adapter.js
 node --check frontend/diagnosis.js
 git diff --check
+python scripts/validate_qa_fixtures.py --check
 ```
+
+`qa_validation_manifest.json` explicitly quarantines every public case from
+research evaluation. The validator replays each declared event with the OSPF
+engine, checks available route/LSDB/link/ground-truth facts, and rejects stale
+replay classifications or a case accidentally marked evaluation-eligible.
 
 ## Result recording rules
 

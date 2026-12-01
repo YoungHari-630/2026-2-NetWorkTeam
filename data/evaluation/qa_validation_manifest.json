@@ -1,0 +1,28 @@
+{
+  "dataset_version": "phase2-role5-qa-v1",
+  "research_evaluation_eligible": false,
+  "strict_blind_eligible": false,
+  "reason": "The answer key is public, and 18 of 20 cases cannot be fully reconciled with the declared engine events and observations. All 20 are quarantined from research evaluation; two normal-state cases are replay-verified for QA packaging only.",
+  "cases": {
+    "QX-001": {"replay_status": "REPLAY_VERIFIED", "evaluation_eligible": false},
+    "QX-002": {"replay_status": "REPLAY_VERIFIED", "evaluation_eligible": false},
+    "QX-003": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-004": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-005": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-006": {"replay_status": "INCONSISTENT", "evaluation_eligible": false},
+    "QX-007": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-008": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-009": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-010": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-011": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-012": {"replay_status": "INCONSISTENT", "evaluation_eligible": false},
+    "QX-013": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-014": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-015": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-016": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-017": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-018": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-019": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false},
+    "QX-020": {"replay_status": "UNSUPPORTED", "evaluation_eligible": false}
+  }
+}
