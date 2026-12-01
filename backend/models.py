@@ -1,6 +1,7 @@
 """Shared API request and topology models."""
 
 from pydantic import BaseModel, Field
+from typing import Literal
 
 
 class Router(BaseModel):
@@ -28,6 +29,20 @@ class Topology(BaseModel):
 
 class LinkToggleRequest(BaseModel):
     link_id: str = Field(min_length=1)
+
+
+class LinkCostRequest(BaseModel):
+    link_id: str = Field(min_length=1)
+    cost: int = Field(gt=0, strict=True)
+
+
+class PresetSelectionRequest(BaseModel):
+    preset: Literal["basic", "ring8", "mesh12"]
+
+
+class SimulationStartRequest(BaseModel):
+    link_id: str = Field(min_length=1)
+    action: Literal["fail", "recover", "toggle"] = "toggle"
 
 
 class RouteRequest(BaseModel):

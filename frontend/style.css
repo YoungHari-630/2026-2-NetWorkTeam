@@ -168,5 +168,7 @@ select:focus, button:focus-visible { outline: 2px solid #26856655; outline-offse
 .diagnostic-fields dt { color: var(--muted); }.diagnostic-fields dd { margin: 0; font-weight: 600; }
 #cy .selected-router { border-color: #d78424; border-width: 4; shadow-color: #d78424; shadow-opacity: .35; }
 #cy .event-focus { line-color: #8054bd; width: 5; line-style: dashed; z-index: 12; }
+#cy .phase2-focus-link { line-color: #8054bd; width: 5; line-style: dashed; z-index: 12; }
+#cy .phase2-focus-router { border-color: #8054bd; border-width: 5; shadow-color: #8054bd; shadow-opacity: .4; shadow-blur: 8; }
 @media (max-width: 900px) { .phase2-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .editor-row { flex-wrap: wrap; } .editor-row > label { min-width: 90px; } .link-editor label { flex: 1 1 28%; } .compact-button { flex: 1 1 auto; } }

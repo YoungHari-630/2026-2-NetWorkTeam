@@ -1,5 +1,7 @@
 # Phase 2 frontend API handoff
 
+> 이 문서는 ROLE 3 PR #5 제출 당시의 요청 사항을 보존한 기록이다. ROLE 1 통합 후 현재 API와 JSON 형식은 [Phase 2 REST API 계약](../api-contract.md)을 따른다. 아래의 “currently”와 “requested”는 현재 상태를 뜻하지 않는다.
+
 The frontend currently uses the implemented FastAPI endpoints for topology
 read, route calculation, link toggle/reset, and recorded link events. The
 topology editor switches to a separately labelled local mock adapter because
