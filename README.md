@@ -61,6 +61,8 @@ node --check frontend/diagnosis.js
 
 브라우저 점검 결과는 [UI 테스트 기록](docs/ui-test.md)에 있습니다. 엔진만 실행해 보려면 `python -m backend.ospf.demo`를 사용합니다.
 
+재수렴 성능 지표, 연결성, 핵심 링크와 복구 우선순위 분석은 [분석 계층 문서](docs/analysis/README.md)에 있습니다. `python -m backend.analysis.demo`로 실행해 볼 수 있습니다.
+
 ## 구성과 팀 기여
 
 팀 역할 기록: ROLE 1은 백엔드·API·통합, ROLE 2는 Dijkstra와 OSPF 엔진, ROLE 3은 브라우저 UI·시각화, ROLE 4는 수동 Kimi 진단·비교 평가를 담당합니다. 역할별 구현·검증 경위는 아래 보고서에 보존했습니다.
