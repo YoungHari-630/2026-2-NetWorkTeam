@@ -5,7 +5,7 @@
     en: {title:"Network analysis dashboard",help:"Reads the physical network and OSPF snapshot. It never changes link state.",refresh:"Refresh analysis",baseline:"Save current snapshot",pre:"Not analyzed",loading:"Analyzing",ready:"Current-state analysis",stale:"Previous-state results · refresh required",failed:"Analysis failed",unavailable:"Analysis API unavailable or server connection failed",noData:"No analysis data",recon:"Reconvergence performance",duration:"Reconvergence time",lsa:"LSA transmissions",lsdb:"LSDB updates",spf:"SPF runs",routers:"Routers with route changes",protocol:"Protocol convergence",ongoing:"Converging",converged:"Converged",noEpisode:"No reconvergence episode",connectivity:"Physical connectivity",routerCount:"Routers",components:"Connected components",reachable:"Reachable pairs",unreachable:"Unreachable pairs",ratio:"Connectivity",compare:"Before / after path comparison",source:"Source",dest:"Destination",physical:"Physical Dijkstra path",ospf:"Source router OSPF path",before:"Before",after:"Current",cost:"Cost",no:"Unreachable",beforeStep:"Baseline step",currentStep:"Current step",critical:"Critical link ranking",recovery:"Recovery priority · one-link recovery",analyze:"Analyze critical links",link:"Link",endpoints:"Endpoints",lostPairs:"Increase in unreachable pairs",ratioAfter:"Connectivity after failure",costIncrease:"Comparable path cost increase",gainPairs:"Newly reachable pairs",ratioAfterRecovery:"Connectivity after recovery",costReduction:"Comparable path cost reduction",noCandidates:"No candidates.",limitations:"Scope",safe:"Recommendations are read-only. No link is restored.",emptyBaseline:"Save a baseline snapshot first.",nonadditive:"Each rank is the marginal benefit of restoring one link from the current state. Benefits are non-additive; the ranking is not an optimal order for multiple recoveries.",zero:"No current benefit",time:"virtual time units",run:"Run",step:"step",saved:"Baseline snapshot saved",selectHint:"Select a row to highlight its link with a purple dotted line."}
   };
   const $ = id => document.getElementById(id);
-  const t = k => (text[window.state && state.language === "en" ? "en" : "ko"][k] || k);
+  const t = k => (text[typeof state !== "undefined" && state.language === "en" ? "en" : "ko"][k] || k);
   const d = {snapshot:null,baseline:null,metrics:null,connectivity:null,critical:null,recovery:null,status:"pre",busy:false,playing:false,timer:null,generation:0,highlight:null};
   const api = (path, options) => NetworkApi.request(path, options, () => t("unavailable"));
   const unwrap = x => x && x.data && typeof x.data === "object" ? x.data : x;
@@ -39,7 +39,10 @@
   }
   function highlight(id) {
     if(d.highlight&&state.cy){const old=state.cy.getElementById(d.highlight);if(old.length)old.removeStyle();}
-    d.highlight=id||null;const edge=state.cy&&state.cy.getElementById(id);
+    d.highlight=id||null;
+    const link=(state.topology&&state.topology.links||[]).find(x=>x.id===id);
+    if(!link||!link.active)return;
+    const edge=state.cy&&state.cy.getElementById(id);
     if(edge&&edge.length)edge.style({"line-color":"#8b4db2","line-style":"dotted","width":5,"z-index":20,"opacity":1});
   }
   function rankings() {
@@ -101,7 +104,7 @@
     $("analysis-refresh").addEventListener("click",refresh);$("analysis-run-critical").addEventListener("click",refresh);$("analysis-save-baseline").addEventListener("click",saveBaseline);
     $("analysis-source").addEventListener("change",compare);$("analysis-dest").addEventListener("change",compare);
     document.addEventListener("click",e=>{const b=e.target.closest("#toggle-link-button,#next-event,#reset-button,#add-router,#delete-router,#add-link,#delete-link,#clear-topology,#import-topology");
-      if(b){if(["reset-button","clear-topology","import-topology"].includes(b.id))d.baseline=null;schedule(700);}
+      if(b){if(["reset-button","clear-topology","import-topology","add-router","delete-router","add-link","delete-link"].includes(b.id))d.baseline=null;highlight(null);schedule(700);}
       if(e.target.closest("#play-events")){d.playing=true;status("stale","");}
       if(e.target.closest("#pause-events")){d.playing=false;schedule(400);}
     },true);
