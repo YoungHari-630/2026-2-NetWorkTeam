@@ -158,6 +158,18 @@
           <div class="diagnosis-buttons"><button class="secondary-button compact-button" id="diagnosis-export-json" type="button">Export results JSON</button><button class="secondary-button compact-button" id="diagnosis-export-csv" type="button">Export results CSV</button></div>
         </article>
       </section>
+    
+      <section class="analysis-dashboard" aria-labelledby="analysis-title">
+        <header class="analysis-heading"><div><h2 id="analysis-title" data-analysis="title"></h2><p data-analysis="help"></p></div><div class="analysis-actions"><span id="analysis-status" data-state="pre" data-analysis="pre"></span><button class="secondary-button compact-button" id="analysis-refresh" type="button" data-analysis="refresh"></button></div></header>
+        <p class="analysis-message" id="analysis-message" role="status"></p><div class="analysis-run" id="analysis-step"></div>
+        <div class="analysis-grid">
+          <article class="panel analysis-card"><h3 data-analysis="recon"></h3><div class="analysis-metrics" id="analysis-reconvergence"></div></article>
+          <article class="panel analysis-card"><h3 data-analysis="connectivity"></h3><div class="analysis-metrics" id="analysis-connectivity"></div></article>
+          <article class="panel analysis-card analysis-wide"><div class="analysis-card-heading"><h3 data-analysis="compare"></h3><button class="secondary-button compact-button" id="analysis-save-baseline" type="button" data-analysis="baseline"></button></div><div class="analysis-pair-select"><label><span data-analysis="source"></span><select id="analysis-source"></select></label><label><span data-analysis="dest"></span><select id="analysis-dest"></select></label></div><div class="table-scroll"><table><thead><tr id="analysis-compare-head"></tr></thead><tbody id="analysis-compare-body"></tbody></table></div><p id="analysis-compare-note" class="analysis-note"></p></article>
+          <article class="panel analysis-card analysis-wide"><div class="analysis-card-heading"><h3 data-analysis="critical"></h3><button class="secondary-button compact-button" id="analysis-run-critical" type="button" data-analysis="analyze"></button></div><div class="table-scroll" id="analysis-critical-table"></div></article>
+          <article class="panel analysis-card analysis-wide"><h3 data-analysis="recovery"></h3><p class="analysis-note" data-analysis="safe"></p><p class="analysis-note" data-analysis="selectHint"></p><div class="table-scroll" id="analysis-recovery-table"></div><details><summary data-analysis="limitations"></summary><ul id="analysis-limitations"></ul></details></article>
+        </div>
+      </section>
     </main>
     <footer class="app-footer"><span data-i18n="footerTitle">OSPF 기반 라우팅 재수렴 시뮬레이터</span><span data-i18n="footerSubtitle">실습용 가상 네트워크</span></footer>
   </div>
@@ -167,5 +179,6 @@
   <script src="./app.js?v=phase2-role4a"></script>
   <script src="./phase2.js?v=phase2-role1d"></script>
   <script src="./diagnosis.js?v=phase2-role4a"></script>
+  <script src="./analysis.js?v=phase3-role3a"></script>
 </body>
 </html>
