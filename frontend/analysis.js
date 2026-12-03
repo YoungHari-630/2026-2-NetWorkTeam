@@ -88,8 +88,10 @@
       const results=await Promise.allSettled([api("/api/analysis/reconvergence"),api("/api/analysis/connectivity"),api("/api/analysis/critical-links"),api("/api/analysis/recovery")]);
       const after=await api("/api/simulation/snapshot");if(token!==d.generation)return;
       if(!same(before,after)){status("stale",t("stale"));return;}
+      const mismatched=results.some(x=>x.status==="fulfilled"&&(()=>{const p=unwrap(x.value);const responseRun=runId(p);return (responseRun&&runId(after)&&responseRun!==runId(after))||(p&&p.step!=null&&p.step!==after.step);})());
+      if(mismatched){status("stale",t("stale"));return;}
       d.snapshot=after;d.metrics=results[0].status==="fulfilled"?unwrap(results[0].value):null;d.connectivity=results[1].status==="fulfilled"?unwrap(results[1].value):null;d.critical=results[2].status==="fulfilled"?unwrap(results[2].value):null;d.recovery=results[3].status==="fulfilled"?unwrap(results[3].value):null;render();
-      const fails=results.filter(x=>x.status==="rejected");if(fails.length)status(fails.length===3?"unavailable":"failed",fails.map(x=>x.reason&&x.reason.message||t("failed")).join(" · "));else status("ready","");
+      const fails=results.filter(x=>x.status==="rejected");if(fails.length)status(fails.length===4?"unavailable":"failed",fails.map(x=>x.reason&&x.reason.message||t("failed")).join(" · "));else status("ready","");
     } catch(e){if(token===d.generation)status("failed",e.message||t("failed"));}
     finally{d.busy=false;}
   }
