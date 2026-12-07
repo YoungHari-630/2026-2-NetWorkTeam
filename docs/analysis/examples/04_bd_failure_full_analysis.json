@@ -1,0 +1,357 @@
+{
+  "input": {
+    "topology": {
+      "routers": [
+        {
+          "id": "A"
+        },
+        {
+          "id": "B"
+        },
+        {
+          "id": "C"
+        },
+        {
+          "id": "D"
+        }
+      ],
+      "links": [
+        {
+          "id": "AB",
+          "source": "A",
+          "target": "B",
+          "cost": 1,
+          "active": true
+        },
+        {
+          "id": "AC",
+          "source": "A",
+          "target": "C",
+          "cost": 2,
+          "active": true
+        },
+        {
+          "id": "BD",
+          "source": "B",
+          "target": "D",
+          "cost": 1,
+          "active": true
+        },
+        {
+          "id": "CD",
+          "source": "C",
+          "target": "D",
+          "cost": 3,
+          "active": true
+        }
+      ]
+    },
+    "failed_links": [
+      "BD"
+    ]
+  },
+  "reconvergence_metrics": {
+    "time_unit": "virtual simulation time units",
+    "episode_count": 1,
+    "completed_episode_count": 1,
+    "has_ongoing_episode": false,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "status": "completed",
+        "complete": true,
+        "time_unit": "virtual simulation time units",
+        "started_at": 0,
+        "converged_at": 3,
+        "duration": 3,
+        "elapsed_so_far": null,
+        "convergence_status": "converged",
+        "partitioned_at_convergence": false,
+        "trigger_event_ids": [
+          "E00001"
+        ],
+        "topology_changes": [
+          {
+            "time": 0,
+            "event_type": "link_failure",
+            "link_id": "BD",
+            "event_id": "E00001"
+          }
+        ],
+        "start_record_id": 2,
+        "end_record_id": 37,
+        "record_count": 36,
+        "lsa_generations": 2,
+        "lsa_transmissions": 6,
+        "lsa_receptions": 6,
+        "lsdb_updates": 8,
+        "lsa_rejections": 0,
+        "lsa_drops": 0,
+        "spf_calculations": 8,
+        "routing_table_update_records": 3,
+        "lsa_rejections_by_reason": {
+          "duplicate": 0,
+          "outdated": 0
+        },
+        "lsdb_updates_self_originated": 2,
+        "lsdb_updates_from_flooding": 6,
+        "routers_with_routing_table_changes": [
+          "A",
+          "B",
+          "D"
+        ],
+        "routing_table_changed_router_count": 3,
+        "routers_with_net_routing_table_change": [
+          "A",
+          "B",
+          "D"
+        ],
+        "net_routing_table_changed_router_count": 3,
+        "post_convergence_record_count": 0,
+        "post_convergence_counts": {
+          "lsa_transmissions": 0,
+          "lsa_receptions": 0,
+          "lsa_rejections": 0,
+          "lsa_drops": 0
+        },
+        "last_activity_time": 3
+      }
+    ],
+    "summary": {
+      "total_duration": 3,
+      "average_duration": 3.0,
+      "max_duration": 3,
+      "min_duration": 3
+    },
+    "matches_simulator_episodes": true
+  },
+  "connectivity_after": {
+    "router_count": 4,
+    "active_link_count": 3,
+    "inactive_link_count": 1,
+    "component_count": 1,
+    "components": [
+      {
+        "component_id": 1,
+        "size": 4,
+        "router_ids": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "partitioned": false,
+    "isolated_routers": [],
+    "total_pairs": 6,
+    "reachable_pairs": 6,
+    "unreachable_pairs": 0,
+    "connectivity_ratio": 1.0
+  },
+  "routing_consistency_after": {
+    "ordered_pairs_checked": 12,
+    "physically_reachable_ordered_pairs": 12,
+    "routed_ordered_pairs": 12,
+    "stale_route_count": 0,
+    "missing_route_count": 0,
+    "routes_over_inactive_links_count": 0,
+    "consistent": true,
+    "stale_routes": [],
+    "missing_routes": [],
+    "routes_over_inactive_links": []
+  },
+  "critical_links_after": {
+    "analysis": "critical_links",
+    "baseline": {
+      "router_count": 4,
+      "active_link_count": 3,
+      "inactive_link_count": 1,
+      "component_count": 1,
+      "components": [
+        {
+          "component_id": 1,
+          "size": 4,
+          "router_ids": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "partitioned": false,
+      "total_pairs": 6,
+      "reachable_pairs": 6,
+      "unreachable_pairs": 0,
+      "connectivity_ratio": 1.0
+    },
+    "candidate_count": 3,
+    "most_critical_link": "AC",
+    "ranking_rule": "1) newly_unreachable_pairs descending, 2) total_path_cost_increase descending, 3) link_id ascending (deterministic tie-break).",
+    "scope": "Impact of individual (single) active-link failures on the physical topology. Not a multi-failure or global network-design analysis.",
+    "candidates": [
+      {
+        "link_id": "AC",
+        "source_router": "A",
+        "target_router": "C",
+        "cost": 2,
+        "baseline_reachable_pairs": 6,
+        "remaining_reachable_pairs": 2,
+        "newly_unreachable_pairs": 4,
+        "newly_unreachable_pair_list": [
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "B",
+            "D"
+          ]
+        ],
+        "comparable_pair_count": 2,
+        "pairs_with_cost_increase": 0,
+        "total_path_cost_increase": 0,
+        "average_path_cost_increase": 0.0,
+        "max_path_cost_increase": 0,
+        "connectivity_ratio_after_failure": 0.3333333333333333,
+        "resulting_component_count": 2,
+        "disconnects_network": true,
+        "rank": 1,
+        "impact_rank": 1
+      },
+      {
+        "link_id": "AB",
+        "source_router": "A",
+        "target_router": "B",
+        "cost": 1,
+        "baseline_reachable_pairs": 6,
+        "remaining_reachable_pairs": 3,
+        "newly_unreachable_pairs": 3,
+        "newly_unreachable_pair_list": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "B",
+            "D"
+          ]
+        ],
+        "comparable_pair_count": 3,
+        "pairs_with_cost_increase": 0,
+        "total_path_cost_increase": 0,
+        "average_path_cost_increase": 0.0,
+        "max_path_cost_increase": 0,
+        "connectivity_ratio_after_failure": 0.5,
+        "resulting_component_count": 2,
+        "disconnects_network": true,
+        "rank": 2,
+        "impact_rank": 2
+      },
+      {
+        "link_id": "CD",
+        "source_router": "C",
+        "target_router": "D",
+        "cost": 3,
+        "baseline_reachable_pairs": 6,
+        "remaining_reachable_pairs": 3,
+        "newly_unreachable_pairs": 3,
+        "newly_unreachable_pair_list": [
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "D"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "comparable_pair_count": 3,
+        "pairs_with_cost_increase": 0,
+        "total_path_cost_increase": 0,
+        "average_path_cost_increase": 0.0,
+        "max_path_cost_increase": 0,
+        "connectivity_ratio_after_failure": 0.5,
+        "resulting_component_count": 2,
+        "disconnects_network": true,
+        "rank": 3,
+        "impact_rank": 2
+      }
+    ]
+  },
+  "recovery_priority_after": {
+    "analysis": "recovery_priority",
+    "current": {
+      "router_count": 4,
+      "active_link_count": 3,
+      "inactive_link_count": 1,
+      "component_count": 1,
+      "components": [
+        {
+          "component_id": 1,
+          "size": 4,
+          "router_ids": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "partitioned": false,
+      "total_pairs": 6,
+      "reachable_pairs": 6,
+      "unreachable_pairs": 0,
+      "connectivity_ratio": 1.0
+    },
+    "candidate_count": 1,
+    "recommended_link": "BD",
+    "ranking_rule": "1) newly_reachable_pairs descending, 2) total_path_cost_reduction descending, 3) link_id ascending (deterministic tie-break).",
+    "limitations": [
+      "One-step marginal recommendation: each candidate is evaluated alone, restoring exactly one link from the current topology.",
+      "Not a globally optimal multi-step recovery plan; the best order for restoring several links is not computed.",
+      "Marginal benefits are not additive: a candidate's benefit can grow after another link is recovered (e.g. two failed links on both sides of an isolated router: each alone gains p or q pairs, both together gain p + q + p*q), so ranking candidates one at a time is not an optimal recovery order.",
+      "A zero-improvement candidate (endpoints already connected, cost not lower than the current shortest path) cannot gain reachability or cost benefit from further recoveries alone, because recoveries only shorten paths. It may still matter as redundancy against future failures, or after cost changes, which this analysis does not measure.",
+      "No link is recovered automatically; the result is advisory only."
+    ],
+    "candidates": [
+      {
+        "link_id": "BD",
+        "source_router": "B",
+        "target_router": "D",
+        "cost": 1,
+        "current_reachable_pairs": 6,
+        "reachable_pairs_after_recovery": 6,
+        "newly_reachable_pairs": 0,
+        "newly_reachable_pair_list": [],
+        "comparable_pair_count": 6,
+        "pairs_with_cost_reduction": 2,
+        "total_path_cost_reduction": 8,
+        "average_path_cost_reduction": 1.3333333333333333,
+        "max_path_cost_reduction": 5,
+        "connectivity_ratio_after_recovery": 1.0,
+        "resulting_component_count": 1,
+        "has_immediate_benefit": true,
+        "rank": 1,
+        "impact_rank": 1
+      }
+    ]
+  }
+}

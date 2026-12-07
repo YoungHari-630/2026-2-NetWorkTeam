@@ -11,6 +11,13 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 
+from backend.analysis import (
+    connectivity_analysis,
+    critical_link_analysis,
+    reconvergence_metrics_from_snapshot,
+    recovery_priority_analysis,
+    routing_consistency,
+)
 from backend.diagnosis.models import AdditionalRequestBatch, ManualSubmission, SessionRequest
 from backend.diagnosis.service import DiagnosisError, DiagnosisService
 
@@ -32,7 +39,7 @@ diagnosis = DiagnosisService()
 
 app = FastAPI(
     title="OSPF/Dijkstra Routing Reconvergence Simulator",
-    description="API for topology state, link events, and route calculation.",
+    description="API for topology state, link events, route calculation, and network analysis.",
     version="0.3.0",
 )
 app.add_middleware(
@@ -178,11 +185,13 @@ def get_router_lsdb(router_id: str) -> dict[str, Any]:
 
 
 @app.get("/api/simulation/snapshot", tags=["simulation"])
-def get_snapshot(step: int | None = Query(default=None, ge=0)) -> dict[str, Any]:
+def get_snapshot(response: Response, step: int | None = Query(default=None, ge=0)) -> dict[str, Any]:
     try:
-        return simulation.snapshot(step)
+        snapshot = simulation.snapshot(step)
     except KeyError as error:
         raise HTTPException(status_code=404, detail=f"Snapshot step {step} was not found.") from error
+    response.headers["Cache-Control"] = "no-store"
+    return snapshot
 
 
 @app.get("/api/simulation/history", tags=["simulation"])
@@ -241,6 +250,45 @@ def get_partition() -> dict[str, Any]:
 @app.get("/api/simulation/observations", tags=["simulation"])
 def get_observations() -> dict[str, Any]:
     return simulation.observations()
+
+
+def _analysis_response(
+    response: Response, snapshot: dict[str, Any], report: dict[str, Any]
+) -> dict[str, Any]:
+    # Use the same detached snapshot for the identity and the analysis input.
+    response.headers["Cache-Control"] = "no-store"
+    return {**report, "run_id": snapshot["run_id"], "step": snapshot["step"]}
+
+
+@app.get("/api/analysis/reconvergence", tags=["analysis"])
+def get_analysis_reconvergence(response: Response) -> dict[str, Any]:
+    """Report OSPF reconvergence episodes from the current run history."""
+    snapshot = simulation.snapshot()
+    return _analysis_response(response, snapshot, reconvergence_metrics_from_snapshot(snapshot))
+
+
+@app.get("/api/analysis/connectivity", tags=["analysis"])
+def get_analysis_connectivity(response: Response) -> dict[str, Any]:
+    """Describe physical partitions and check the current OSPF routing view."""
+    snapshot = simulation.snapshot()
+    topology = snapshot["topology"]
+    report = connectivity_analysis(topology)
+    report["routing_consistency"] = routing_consistency(topology, snapshot["routing_tables"])
+    return _analysis_response(response, snapshot, report)
+
+
+@app.get("/api/analysis/critical-links", tags=["analysis"])
+def get_analysis_critical_links(response: Response) -> dict[str, Any]:
+    """Measure the hypothetical impact of failing each active link alone."""
+    snapshot = simulation.snapshot()
+    return _analysis_response(response, snapshot, critical_link_analysis(snapshot["topology"]))
+
+
+@app.get("/api/analysis/recovery", tags=["analysis"])
+def get_analysis_recovery(response: Response) -> dict[str, Any]:
+    """Rank the hypothetical benefit of restoring each inactive link alone."""
+    snapshot = simulation.snapshot()
+    return _analysis_response(response, snapshot, recovery_priority_analysis(snapshot["topology"]))
 
 
 def _diagnosis_error(error: DiagnosisError) -> HTTPException:

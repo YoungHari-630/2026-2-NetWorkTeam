@@ -1,0 +1,143 @@
+{
+  "input": "basic topology, fail_link('BD'), run_until(0), run_until(1)",
+  "routing_consistency_at_t0": {
+    "ordered_pairs_checked": 12,
+    "physically_reachable_ordered_pairs": 12,
+    "routed_ordered_pairs": 12,
+    "stale_route_count": 0,
+    "missing_route_count": 0,
+    "routes_over_inactive_links_count": 1,
+    "consistent": false,
+    "stale_routes": [],
+    "missing_routes": [],
+    "routes_over_inactive_links": [
+      {
+        "source": "A",
+        "destination": "D",
+        "path": [
+          "A",
+          "B",
+          "D"
+        ],
+        "inactive_hops": [
+          [
+            "B",
+            "D"
+          ]
+        ]
+      }
+    ]
+  },
+  "connectivity_at_t0": {
+    "router_count": 4,
+    "active_link_count": 3,
+    "inactive_link_count": 1,
+    "component_count": 1,
+    "components": [
+      {
+        "component_id": 1,
+        "size": 4,
+        "router_ids": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "partitioned": false,
+    "isolated_routers": [],
+    "total_pairs": 6,
+    "reachable_pairs": 6,
+    "unreachable_pairs": 0,
+    "connectivity_ratio": 1.0
+  },
+  "metrics_at_t1": {
+    "time_unit": "virtual simulation time units",
+    "episode_count": 1,
+    "completed_episode_count": 0,
+    "has_ongoing_episode": true,
+    "episodes": [
+      {
+        "episode_id": 1,
+        "status": "ongoing",
+        "complete": false,
+        "time_unit": "virtual simulation time units",
+        "started_at": 0,
+        "converged_at": null,
+        "duration": null,
+        "elapsed_so_far": 1,
+        "convergence_status": "converging",
+        "partitioned_at_convergence": null,
+        "trigger_event_ids": [
+          "E00001"
+        ],
+        "topology_changes": [
+          {
+            "time": 0,
+            "event_type": "link_failure",
+            "link_id": "BD",
+            "event_id": "E00001"
+          }
+        ],
+        "start_record_id": 2,
+        "end_record_id": null,
+        "record_count": 21,
+        "lsa_generations": 2,
+        "lsa_transmissions": 4,
+        "lsa_receptions": 2,
+        "lsdb_updates": 4,
+        "lsa_rejections": 0,
+        "lsa_drops": 0,
+        "spf_calculations": 4,
+        "routing_table_update_records": 3,
+        "lsa_rejections_by_reason": {
+          "duplicate": 0,
+          "outdated": 0
+        },
+        "lsdb_updates_self_originated": 2,
+        "lsdb_updates_from_flooding": 2,
+        "routers_with_routing_table_changes": [
+          "A",
+          "B",
+          "D"
+        ],
+        "routing_table_changed_router_count": 3,
+        "routers_with_net_routing_table_change": [
+          "A",
+          "B",
+          "D"
+        ],
+        "net_routing_table_changed_router_count": 3,
+        "post_convergence_record_count": 0,
+        "post_convergence_counts": {
+          "lsa_transmissions": 0,
+          "lsa_receptions": 0,
+          "lsa_rejections": 0,
+          "lsa_drops": 0
+        },
+        "last_activity_time": 1,
+        "current_partition": {
+          "partitioned": false,
+          "component_count": 1,
+          "components": [
+            [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          ],
+          "isolated_routers": []
+        }
+      }
+    ],
+    "summary": {
+      "total_duration": null,
+      "average_duration": null,
+      "max_duration": null,
+      "min_duration": null
+    },
+    "matches_simulator_episodes": true
+  }
+}

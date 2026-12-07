@@ -12,6 +12,7 @@ Ping Pong 팀의 교육용 링크 상태 라우팅 시뮬레이터입니다. 브
 | 독립 LSDB, LSA Flooding, 가상 시간, 라우터별 SPF, 재수렴·분할 | `backend/ospf/` 엔진 재사용 |
 | 현재·과거 단계 Snapshot, Next/Play/Pause | 서버 이벤트와 연동 |
 | `POST /api/route` | 기존 물리 토폴로지 Dijkstra 계산 유지 |
+| Phase 3 분석 API | 재수렴, 물리 연결성·라우팅 일관성, 취약 링크, 단일 링크 복구 추천. [연동 계약](docs/api-contract.md#phase-3-분석-api) |
 | Kimi 진단 | 수동 웹 모드: 관측 필터·프롬프트 복사·JSON 응답 검증·추가 조회·비교·결과 저장 |
 
 시뮬레이션은 단일 영역 OSPF의 교육용 모델입니다. 실제 OSPF 패킷, LSA age/checksum, 인접성 협상은 구현하지 않습니다. 시작 시 각 연결 요소의 LSDB는 수렴한 상태입니다. 자세한 규칙은 [엔진 설명](docs/ospf/README.md), 엔드포인트와 데이터 구조는 [API 계약](docs/api-contract.md)을 보세요.
@@ -60,6 +61,8 @@ node --check frontend/diagnosis.js
 ```
 
 브라우저 점검 결과는 [UI 테스트 기록](docs/ui-test.md)에 있습니다. 엔진만 실행해 보려면 `python -m backend.ospf.demo`를 사용합니다.
+
+재수렴 성능 지표, 연결성, 핵심 링크와 복구 우선순위 분석은 [분석 계층 문서](docs/analysis/README.md)에 있습니다. `python -m backend.analysis.demo`로 실행해 볼 수 있습니다.
 
 ## 구성과 팀 기여
 

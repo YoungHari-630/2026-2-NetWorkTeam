@@ -72,7 +72,12 @@ class SimulationService:
                 "convergence": {"converged": False, "status": "not_started", "reasons": ["Add a router to start the simulation."]},
                 "partition": {"partitioned": False, "component_count": 0, "components": [], "isolated_routers": []},
             }
-        snapshot.update(step=self._step, preset=self._preset, simulation_ready=self._sim is not None)
+        snapshot.update(
+            run_id=self._run_id,
+            step=self._step,
+            preset=self._preset,
+            simulation_ready=self._sim is not None,
+        )
         return snapshot
 
     def snapshot(self, step: int | None = None) -> dict[str, Any]:
