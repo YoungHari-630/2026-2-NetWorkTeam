@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..750&amp;family=Noto+Sans+KR:wght@400..750&amp;display=swap">
-  <link rel="stylesheet" href="./style.css?v=phase3-crimson">
+  <link rel="stylesheet" href="./style.css?v=phase3-sections">
 </head>
 <body>
   <div class="app-shell">
@@ -38,7 +38,7 @@
       </section>
 
       <section class="workspace">
-        <article class="panel topology-panel">
+        <article id="network-graph" class="panel topology-panel">
           <div class="panel-heading">
             <div><h2 data-i18n="graphTitle">네트워크 연결</h2><p data-i18n="graphHelp">숫자는 각 링크의 비용입니다. 비용이 낮을수록 우선 경로가 됩니다.</p></div>
             <div class="graph-controls"><button class="icon-button" id="zoom-out" type="button" title="축소" aria-label="축소" data-i18n-title="zoomOut" data-i18n-aria="zoomOut">−</button><button class="icon-button" id="zoom-in" type="button" title="확대" aria-label="확대" data-i18n-title="zoomIn" data-i18n-aria="zoomIn">+</button><button class="icon-button" id="fit-button" type="button" title="그래프 전체 보기" aria-label="그래프 전체 보기" data-i18n-aria="fit" data-i18n-title="fit" data-i18n="fit">맞춤</button></div>
@@ -102,46 +102,133 @@
       </section>
 
       <section id="analysis" class="analysis-dashboard" aria-labelledby="analysis-title">
-        <header class="analysis-heading"><div><h2 id="analysis-title" data-analysis="title"></h2><p data-analysis="help"></p></div><div class="analysis-actions"><span id="analysis-status" data-state="pre" data-analysis="pre"></span><button class="secondary-button compact-button" id="analysis-refresh" type="button" data-analysis="refresh"></button></div></header>
-        <p class="analysis-message" id="analysis-message" role="status"></p><div class="analysis-run" id="analysis-step"></div>
+        <header class="section-heading analysis-heading">
+          <div>
+            <h2 id="analysis-title" class="section-title" data-analysis="title">네트워크 분석</h2>
+            <p data-analysis="help"></p>
+          </div>
+          <div class="analysis-actions">
+            <span id="analysis-status" data-state="pre" data-analysis="pre" role="status"></span>
+            <button class="primary-button compact-button" id="analysis-refresh" type="button" data-analysis="refresh"></button>
+          </div>
+        </header>
+        <p class="analysis-message" id="analysis-message" role="status"></p>
+        <div class="analysis-run" id="analysis-step"></div>
+
         <div class="analysis-grid">
-          <article class="panel analysis-card"><h3 data-analysis="recon"></h3><div class="analysis-metrics" id="analysis-reconvergence"></div></article>
-          <article class="panel analysis-card"><h3 data-analysis="connectivity"></h3><div class="analysis-metrics" id="analysis-connectivity"></div></article>
-          <article class="panel analysis-card analysis-wide"><div class="analysis-card-heading"><h3 data-analysis="compare"></h3><button class="secondary-button compact-button" id="analysis-save-baseline" type="button" data-analysis="baseline"></button></div><div class="analysis-pair-select"><label><span data-analysis="source"></span><select id="analysis-source"></select></label><label><span data-analysis="dest"></span><select id="analysis-dest"></select></label></div><div class="table-scroll"><table><thead><tr id="analysis-compare-head"></tr></thead><tbody id="analysis-compare-body"></tbody></table></div><p id="analysis-compare-note" class="analysis-note"></p></article>
-          <article class="panel analysis-card analysis-wide"><h3 data-analysis="critical"></h3><div class="table-scroll" id="analysis-critical-table"></div></article>
-          <article class="panel analysis-card analysis-wide"><h3 data-analysis="recovery"></h3><p class="analysis-note" data-analysis="safe"></p><p class="analysis-note" data-analysis="selectHint"></p><p class="analysis-recommendation" id="analysis-recommendation-note" role="status"></p><div class="table-scroll" id="analysis-recovery-table"></div><details><summary data-analysis="limitations"></summary><ul id="analysis-limitations"></ul></details></article>
+          <article class="panel analysis-card">
+            <h3 data-analysis="recon"></h3>
+            <div class="analysis-metrics" id="analysis-reconvergence"></div>
+          </article>
+          <article class="panel analysis-card">
+            <h3 data-analysis="connectivity"></h3>
+            <div class="analysis-metrics" id="analysis-connectivity"></div>
+          </article>
+          <article class="panel analysis-card analysis-wide">
+            <div class="analysis-card-heading">
+              <h3 id="analysis-recovery-title" data-analysis="recovery"></h3>
+              <a href="#network-graph" id="analysis-recovery-graph" class="secondary-button compact-button" data-analysis="viewGraph" hidden></a>
+            </div>
+            <p class="analysis-recommendation" id="analysis-recommendation-note" role="status"></p>
+            <div class="table-scroll" id="analysis-recovery-table" role="region" aria-labelledby="analysis-recovery-title" tabindex="0"></div>
+            <p class="analysis-note" data-analysis="safe"></p>
+            <details>
+              <summary data-analysis="limitations"></summary>
+              <ul id="analysis-limitations"></ul>
+            </details>
+          </article>
+          <article class="panel analysis-card analysis-wide">
+            <div class="analysis-card-heading">
+              <h3 id="analysis-critical-title" data-analysis="critical"></h3>
+              <a href="#network-graph" id="analysis-critical-graph" class="secondary-button compact-button" data-analysis="viewGraph" hidden></a>
+            </div>
+            <div class="table-scroll" id="analysis-critical-table" role="region" aria-labelledby="analysis-critical-title" tabindex="0"></div>
+          </article>
+          <article class="panel analysis-card analysis-wide">
+            <div class="analysis-card-heading">
+              <h3 id="analysis-compare-title" data-analysis="compare"></h3>
+              <button class="secondary-button compact-button" id="analysis-save-baseline" type="button" data-analysis="baseline"></button>
+            </div>
+            <div class="analysis-pair-select">
+              <label class="select-field"><span data-analysis="source"></span><select id="analysis-source"></select></label>
+              <label class="select-field"><span data-analysis="dest"></span><select id="analysis-dest"></select></label>
+            </div>
+            <div class="table-scroll" role="region" aria-labelledby="analysis-compare-title" tabindex="0">
+              <table><thead><tr id="analysis-compare-head"></tr></thead><tbody id="analysis-compare-body"></tbody></table>
+            </div>
+            <p id="analysis-compare-note" class="analysis-note"></p>
+          </article>
         </div>
       </section>
 
       <section id="tools" class="tools-section" aria-labelledby="tools-title">
-        <h2 class="section-title" id="tools-title" data-i18n="navTools">고급 도구</h2>
+        <header class="section-heading">
+          <h2 class="section-title" id="tools-title" data-i18n="navTools">고급 도구</h2>
+        </header>
         <div class="phase2-grid">
-        <article class="panel phase2-panel topology-tools">
-          <div class="panel-heading compact"><div><h2 data-p2="topologyTitle">Topology editor</h2><p data-p2="topologyHelp">Choose a preset or edit a local topology.</p></div><span class="mode-badge" id="data-mode">API</span></div>
-          <div class="editor-row"><button class="secondary-button compact-button" id="export-topology" type="button" data-p2="export">Export JSON</button></div>
-          <div class="editor-row"><label><span data-p2="routerId">Router ID</span><input id="router-id-input" maxlength="24" placeholder="R5"></label><button class="secondary-button compact-button" id="add-router" type="button" data-p2="addRouter">Add router</button><button class="secondary-button compact-button danger-text" id="delete-router" type="button" data-p2="deleteRouter">Delete selected</button></div>
-          <div class="editor-row link-editor"><label><span data-p2="source">Source</span><select id="link-source"></select></label><label><span data-p2="target">Target</span><select id="link-target"></select></label><label><span data-p2="cost">Cost</span><input id="link-cost" type="number" min="1" step="1" value="1"></label></div>
-          <div class="editor-row"><label><span data-p2="linkId">Link ID (delete)</span><select id="link-choice"></select></label><button class="secondary-button compact-button" id="add-link" type="button" data-p2="addLink">Add / update link</button><button class="secondary-button compact-button danger-text" id="delete-link" type="button" data-p2="deleteLink">Delete link</button></div>
-          <div class="editor-row"><button class="secondary-button compact-button" id="clear-topology" type="button" data-p2="clear">Reset topology</button><label class="file-button"><span data-p2="import">Import JSON</span><input id="import-topology" type="file" accept="application/json,.json"></label></div>
-          <p class="phase2-message" id="editor-message" role="status"></p>
-        </article>
-        <article class="panel phase2-panel routing-tools">
-          <div class="panel-heading compact"><div><h2 data-p2="routingTitle">Routing table</h2><p data-p2="routingHelp">Routes are requested from the active backend.</p></div></div>
-          <label class="inline-select"><span data-p2="router">Router</span><select id="table-router"></select></label>
-          <div class="table-scroll"><table><thead><tr><th data-p2="destination">Destination</th><th data-p2="nextHop">Next hop</th><th data-p2="totalCost">Total cost</th><th data-p2="path">Full path</th><th data-p2="reachability">Reachability</th></tr></thead><tbody id="routing-rows"><tr><td colspan="5">Select a router.</td></tr></tbody></table></div>
-          <p class="phase2-message" id="routing-message" role="status"></p>
-        </article>
-        <article class="panel phase2-panel event-tools">
-          <div class="panel-heading compact"><div><h2 data-p2="eventsTitle">Event log</h2><p data-p2="eventsHelp">Backend recorded events; playback speed only affects display.</p></div><span class="mode-badge" id="event-mode">API</span></div>
-          <div class="editor-row event-filters"><label><span data-p2="eventType">Event type</span><select id="event-filter"><option value="all">All</option></select></label><label><span data-p2="router">Router</span><select id="event-router-filter"><option value="all">All</option></select></label></div>
-          <ol class="event-list" id="event-list" aria-live="polite"></ol>
-        </article>
-        <article class="panel phase2-panel lsdb-tools">
-          <div class="panel-heading compact"><div><h2 data-p2="lsdbTitle">Router LSDB</h2><p data-p2="lsdbHelp">Physical links and router knowledge are shown separately.</p></div><span class="mode-badge" id="lsdb-mode">API</span></div>
-          <label class="inline-select"><span data-p2="router">Router</span><select id="lsdb-router"></select></label>
-          <div class="table-scroll"><table><thead><tr><th data-p2="origin">LSA origin</th><th data-p2="sequence">Sequence</th><th data-p2="advertisedLinks">Advertised links</th><th data-p2="statusCost">Status / cost</th><th data-p2="updated">Last updated</th></tr></thead><tbody id="lsdb-rows"></tbody></table></div>
-          <p class="phase2-message" data-p2="lsdbLiveNote">The selected router's actual LSDB is read from the server.</p>
-        </article>
+          <article class="panel phase2-panel topology-tools">
+            <div class="panel-heading compact">
+              <div><h3 data-p2="topologyTitle">Topology editor</h3><p data-p2="topologyHelp"></p></div>
+              <span class="mode-badge" id="data-mode">API</span>
+            </div>
+            <fieldset class="editor-group">
+              <legend data-p2="router">Router</legend>
+              <div class="editor-row">
+                <label><span data-p2="routerId">Router ID</span><input id="router-id-input" maxlength="24" placeholder="R5"></label>
+                <button class="secondary-button compact-button tool-action" id="add-router" type="button" data-p2="addRouter">Add router</button>
+                <button class="secondary-button compact-button danger-text" id="delete-router" type="button" data-p2="deleteRouter">Delete selected</button>
+              </div>
+            </fieldset>
+            <fieldset class="editor-group">
+              <legend data-p2="link">Link</legend>
+              <div class="editor-row link-editor">
+                <label><span data-p2="source">Source</span><select id="link-source"></select></label>
+                <label><span data-p2="target">Target</span><select id="link-target"></select></label>
+                <label><span data-p2="cost">Cost</span><input id="link-cost" type="number" min="1" step="1" value="1"></label>
+                <button class="secondary-button compact-button tool-action" id="add-link" type="button" data-p2="addLink">Add / update link</button>
+              </div>
+              <div class="editor-row">
+                <label><span data-p2="linkId">Link ID (delete)</span><select id="link-choice"></select></label>
+                <button class="secondary-button compact-button danger-text" id="delete-link" type="button" data-p2="deleteLink">Delete link</button>
+              </div>
+            </fieldset>
+            <div class="editor-row topology-file-actions">
+              <label class="file-button"><span data-p2="import">Import JSON</span><input id="import-topology" type="file" accept="application/json,.json"></label>
+              <button class="secondary-button compact-button" id="export-topology" type="button" data-p2="export">Export JSON</button>
+              <button class="secondary-button compact-button" id="clear-topology" type="button" data-p2="clear">Reset topology</button>
+            </div>
+            <p class="phase2-message" id="editor-message" role="status"></p>
+          </article>
+          <article class="panel phase2-panel event-tools">
+            <div class="panel-heading compact">
+              <div><h3 id="events-title" data-p2="eventsTitle">OSPF event log</h3><p data-p2="eventsHelp"></p></div>
+              <span class="mode-badge" id="event-mode">API</span>
+            </div>
+            <div class="editor-row event-filters">
+              <label><span data-p2="eventType">Event type</span><select id="event-filter"><option value="all">All</option></select></label>
+              <label><span data-p2="router">Router</span><select id="event-router-filter"><option value="all">All</option></select></label>
+            </div>
+            <ol class="event-list" id="event-list" aria-labelledby="events-title" aria-live="polite" tabindex="0"></ol>
+          </article>
+          <article class="panel phase2-panel routing-tools">
+            <div class="panel-heading compact"><div><h3 id="routing-title" data-p2="routingTitle">OSPF routing table</h3><p data-p2="routingHelp"></p></div></div>
+            <label class="inline-select"><span data-p2="router">Router</span><select id="table-router"></select></label>
+            <div class="table-scroll" role="region" aria-labelledby="routing-title" tabindex="0">
+              <table><thead><tr><th scope="col" data-p2="destination">Destination</th><th scope="col" data-p2="nextHop">Next hop</th><th scope="col" data-p2="totalCost">Total cost</th><th scope="col" data-p2="path">Full path</th><th scope="col" data-p2="reachability">Reachability</th></tr></thead><tbody id="routing-rows"><tr><td colspan="5">Select a router.</td></tr></tbody></table>
+            </div>
+            <p class="phase2-message" id="routing-message" role="status"></p>
+          </article>
+          <article class="panel phase2-panel lsdb-tools">
+            <div class="panel-heading compact">
+              <div><h3 id="lsdb-title" data-p2="lsdbTitle">Router LSDB</h3><p data-p2="lsdbHelp"></p></div>
+              <span class="mode-badge" id="lsdb-mode">API</span>
+            </div>
+            <label class="inline-select"><span data-p2="router">Router</span><select id="lsdb-router"></select></label>
+            <div class="table-scroll" role="region" aria-labelledby="lsdb-title" tabindex="0">
+              <table><thead><tr><th scope="col" data-p2="origin">LSA origin</th><th scope="col" data-p2="sequence">Sequence</th><th scope="col" data-p2="advertisedLinks">Advertised links</th><th scope="col" data-p2="statusCost">Status / cost</th><th scope="col" data-p2="updated">Last updated</th></tr></thead><tbody id="lsdb-rows"></tbody></table>
+            </div>
+            <p class="phase2-message" data-p2="lsdbLiveNote">The selected router's actual LSDB is read from the server.</p>
+          </article>
         </div>
         <details class="panel phase2-panel diagnostic-tools">
           <summary data-p2="diagnosticTitle">Kimi 장애 진단</summary>
@@ -150,7 +237,7 @@
           <div class="diagnosis-controls">
             <label><span id="diagnosis-level-label">Observation level</span><select id="diagnosis-level"><option value="1">1 · Full</option><option value="2" selected>2 · Limited</option><option value="3">3 · Incomplete</option></select></label>
             <label><span id="diagnosis-method-label">Method</span><select id="diagnosis-method"><option value="A">A · Rule-based</option><option value="B" selected>B · Kimi initial</option><option value="C">C · Kimi additional</option></select></label>
-            <button class="secondary-button compact-button" id="diagnosis-create" type="button">Create diagnosis</button>
+            <button class="primary-button compact-button" id="diagnosis-create" type="button">Create diagnosis</button>
           </div>
           <p class="diagnostic-note" id="diagnosis-session-state" role="status">No frozen diagnosis session.</p>
           <div class="diagnosis-workflow">
@@ -167,7 +254,7 @@
               <label><span id="diagnosis-response-time-label">Model response seconds (optional)</span><input id="diagnosis-response-time" type="number" min="0" step="0.1"></label>
               <label><span id="diagnosis-total-time-label">Total manual seconds (optional)</span><input id="diagnosis-total-time" type="number" min="0" step="0.1"></label>
             </div>
-            <div class="diagnosis-buttons"><label class="secondary-button compact-button" for="diagnosis-response-file" id="diagnosis-import-label">Import response JSON</label><input id="diagnosis-response-file" type="file" accept=".json,application/json" hidden><button class="secondary-button compact-button" id="diagnosis-validate" type="button">Validate and compare</button></div>
+            <div class="diagnosis-buttons"><label class="secondary-button compact-button" for="diagnosis-response-file" id="diagnosis-import-label">Import response JSON</label><input id="diagnosis-response-file" type="file" accept=".json,application/json" hidden><button class="primary-button compact-button" id="diagnosis-validate" type="button">Validate and compare</button></div>
           </div>
           <dl class="diagnostic-fields"><dt data-p2="faultType">Fault type</dt><dd id="diagnosis-type">—</dd><dt data-p2="faultLocation">Location</dt><dd id="diagnosis-location">—</dd><dt data-p2="evidence">Evidence</dt><dd id="diagnosis-evidence">—</dd><dt data-p2="moreInfo">More information needed</dt><dd id="diagnosis-more-info">—</dd><dt data-p2="uncertainty">Uncertainty</dt><dd id="diagnosis-uncertainty">—</dd><dt data-p2="recovery">Recovery suggestion</dt><dd id="diagnosis-recovery">—</dd></dl>
           <pre class="diagnosis-comparison" id="diagnosis-comparison" aria-live="polite"></pre>
@@ -181,9 +268,9 @@
   <script src="https://unpkg.com/cytoscape@3.35.0/dist/cytoscape.min.js"></script>
   <script src="./api-adapter.js?v=phase2-role4a"></script>
   <script src="./mock-adapter.js"></script>
-  <script src="./app.js?v=phase3-crimson"></script>
-  <script src="./phase2.js?v=phase3-crimson"></script>
+  <script src="./app.js?v=phase3-sections"></script>
+  <script src="./phase2.js?v=phase3-sections"></script>
   <script src="./diagnosis.js?v=phase2-role4a"></script>
-  <script src="./analysis.js?v=phase3-crimson"></script>
+  <script src="./analysis.js?v=phase3-sections"></script>
 </body>
 </html>

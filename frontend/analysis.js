@@ -1,12 +1,12 @@
 "use strict";
 (() => {
   const text = {
-    ko: {title:"네트워크 분석",help:"현재 물리 네트워크와 OSPF Snapshot을 읽습니다. 링크 상태는 변경하지 않습니다.",refresh:"분석 조회",baseline:"비교 기준 저장",routeType:"경로 유형",beforePath:"장애 전 경로",currentPath:"현재 경로",pre:"분석 전",loading:"분석 중",ready:"현재 상태 분석",stale:"이전 상태 결과 · 다시 조회 필요",failed:"분석 실패",unavailable:"분석 API 미지원 또는 서버 연결 실패",noData:"분석 데이터 없음",recon:"재수렴 성능",duration:"재수렴 시간",lsa:"LSA 전송",lsdb:"LSDB 갱신",spf:"SPF 실행",routers:"라우팅 표 변경 라우터",protocol:"프로토콜 수렴",ongoing:"수렴 진행 중",converged:"수렴 완료",noEpisode:"재수렴 이벤트 없음",connectivity:"물리 연결성",routerCount:"라우터 수",components:"연결 요소",reachable:"통신 가능 쌍",unreachable:"통신 불가능 쌍",ratio:"연결성 비율",compare:"장애 전후 경로 비교",source:"출발지",dest:"목적지",physical:"물리 Dijkstra 경로",ospf:"출발지 라우터 OSPF 경로",before:"장애 전",after:"현재",cost:"비용",no:"도달 불가",beforeStep:"기준 step",currentStep:"현재 step",critical:"취약 링크 순위",recovery:"복구 우선순위 · 한 링크 복구 시",analyze:"취약 링크 분석 실행",link:"링크",endpoints:"양 끝 라우터",lostPairs:"통신 불가능 쌍 증가",ratioAfter:"장애 후 연결성",costIncrease:"경로 비용 증가",gainPairs:"새로 통신 가능한 쌍",ratioAfterRecovery:"복구 후 연결성",costReduction:"경로 비용 감소",noCandidates:"후보 없음",limitations:"해석 범위",safe:"추천은 읽기 전용이며 실제 링크를 복구하지 않습니다.",emptyBaseline:"비교 기준 Snapshot을 먼저 저장하세요.",limOneStep:"각 후보는 현재 토폴로지에서 링크 하나만 복구했을 때의 한계 이득을 계산합니다.",limNonOptimal:"여러 링크의 조합이나 전역 최적 복구 계획은 계산하지 않습니다.",limZero:"현재 도달성·경로 비용 개선이 0인 링크는 다른 링크 복구만으로 이 분석 목표에서 이득이 생기지 않습니다. 향후 장애 대비 중복성이나 비용 변경은 분석하지 않습니다.",nonadditive:"각 순위는 현재 상태에서 링크 하나만 복구했을 때의 한계 이득입니다. 이득은 비가산적이며, 순위는 여러 링크의 최적 복구 순서가 아닙니다.",zero:"현재 이득 없음",time:"가상 시간 단위",run:"실행",step:"step",saved:"기준 Snapshot 저장 완료",connectionChange:"연결성 변화 (통신 가능 쌍)",selectHint:"취약성은 보라색 점선, 비활성 복구 후보는 주황색 점선으로 강조됩니다. 행을 선택하세요.",recommendationNone:"즉시 추천할 복구 링크가 없습니다.",recommendation:"현재 가장 큰 한 링크 복구 효과: "},
-    en: {title:"Network analysis",help:"Reads the physical network and OSPF snapshot. It never changes link state.",refresh:"Refresh analysis",baseline:"Save baseline",routeType:"Route type",beforePath:"Baseline path",currentPath:"Current path",pre:"Not analyzed",loading:"Analyzing",ready:"Current-state analysis",stale:"Previous-state results · refresh required",failed:"Analysis failed",unavailable:"Analysis API unavailable or server connection failed",noData:"No analysis data",recon:"Reconvergence performance",duration:"Reconvergence time",lsa:"LSA transmissions",lsdb:"LSDB updates",spf:"SPF runs",routers:"Routers with route changes",protocol:"Protocol convergence",ongoing:"Converging",converged:"Converged",noEpisode:"No reconvergence episode",connectivity:"Physical connectivity",routerCount:"Routers",components:"Connected components",reachable:"Reachable pairs",unreachable:"Unreachable pairs",ratio:"Connectivity",compare:"Before / after path comparison",source:"Source",dest:"Destination",physical:"Physical Dijkstra path",ospf:"Source router OSPF path",before:"Before",after:"Current",cost:"Cost",no:"Unreachable",beforeStep:"Baseline step",currentStep:"Current step",critical:"Critical link ranking",recovery:"Recovery priority · one-link recovery",analyze:"Analyze critical links",link:"Link",endpoints:"Endpoints",lostPairs:"Increase in unreachable pairs",ratioAfter:"Connectivity after failure",costIncrease:"Comparable path cost increase",gainPairs:"Newly reachable pairs",ratioAfterRecovery:"Connectivity after recovery",costReduction:"Comparable path cost reduction",noCandidates:"No candidates.",limitations:"Scope",safe:"Recommendations are read-only. No link is restored.",emptyBaseline:"Save a baseline snapshot first.",limOneStep:"Each candidate measures the marginal benefit of restoring that link alone from the current topology.",limNonOptimal:"Combinations of multiple links and a globally optimal recovery plan are not computed.",limZero:"A link with zero current reachability or path-cost improvement will not gain either benefit from restoring other links alone. Future-failure redundancy and cost changes are outside this analysis.",nonadditive:"Each rank is the marginal benefit of restoring one link from the current state. Benefits are non-additive; the ranking is not an optimal order for multiple recoveries.",zero:"No current benefit",time:"virtual time units",run:"Run",step:"step",saved:"Baseline snapshot saved",connectionChange:"Connectivity change (reachable pairs)",selectHint:"Purple marks active-link vulnerability; orange marks an inactive recovery candidate. Select a row to highlight it.",recommendationNone:"No link is recommended for immediate recovery.",recommendation:"Largest current one-link recovery benefit: "}
+    ko: {title:"네트워크 분석",help:"현재 연결성과 재수렴 시간, 링크 장애·복구의 영향을 확인합니다.",refresh:"분석 새로고침",viewGraph:"그래프에서 보기",baseline:"비교 기준 저장",routeType:"경로 유형",beforePath:"장애 전 경로",currentPath:"현재 경로",pre:"분석 전",loading:"분석 중",ready:"현재 상태 분석",stale:"이전 상태 결과 · 다시 조회 필요",failed:"분석 실패",unavailable:"분석 API 미지원 또는 서버 연결 실패",noData:"분석 데이터 없음",recon:"재수렴 성능",duration:"재수렴 시간",lsa:"LSA 전송",lsdb:"LSDB 갱신",spf:"SPF 실행",routers:"라우팅 표 변경 라우터",protocol:"프로토콜 수렴",ongoing:"수렴 진행 중",converged:"수렴 완료",noEpisode:"재수렴 이벤트 없음",connectivity:"물리 연결성",routerCount:"라우터 수",components:"연결 요소",reachable:"통신 가능 쌍",unreachable:"통신 불가능 쌍",ratio:"연결성 비율",compare:"장애 전후 경로 비교",source:"출발지",dest:"목적지",physical:"물리 Dijkstra 경로",ospf:"출발지 라우터 OSPF 경로",before:"장애 전",after:"현재",cost:"비용",no:"도달 불가",beforeStep:"기준 step",currentStep:"현재 step",critical:"취약 링크 순위",recovery:"복구 우선순위 · 한 링크 복구 시",analyze:"취약 링크 분석 실행",link:"링크",endpoints:"양 끝 라우터",lostPairs:"통신 불가능 쌍 증가",ratioAfter:"장애 후 연결성",costIncrease:"경로 비용 증가",gainPairs:"새로 통신 가능한 쌍",ratioAfterRecovery:"복구 후 연결성",costReduction:"경로 비용 감소",noCandidates:"후보 없음",limitations:"해석 범위",safe:"추천은 읽기 전용이며 실제 링크를 복구하지 않습니다.",emptyBaseline:"비교 기준 Snapshot을 먼저 저장하세요.",limOneStep:"각 후보는 현재 토폴로지에서 링크 하나만 복구했을 때의 한계 이득을 계산합니다.",limNonOptimal:"여러 링크의 조합이나 전역 최적 복구 계획은 계산하지 않습니다.",limZero:"현재 도달성·경로 비용 개선이 0인 링크는 다른 링크 복구만으로 이 분석 목표에서 이득이 생기지 않습니다. 향후 장애 대비 중복성이나 비용 변경은 분석하지 않습니다.",nonadditive:"각 순위는 현재 상태에서 링크 하나만 복구했을 때의 한계 이득입니다. 이득은 비가산적이며, 순위는 여러 링크의 최적 복구 순서가 아닙니다.",zero:"현재 이득 없음",time:"가상 시간 단위",run:"실행",step:"step",saved:"기준 Snapshot 저장 완료",connectionChange:"연결성 변화 (통신 가능 쌍)",recommendationNone:"즉시 추천할 복구 링크가 없습니다.",recommendation:"현재 가장 큰 한 링크 복구 효과: "},
+    en: {title:"Network analysis",help:"Review connectivity, reconvergence time, and the impact of link failures and recovery.",refresh:"Refresh analysis",viewGraph:"View on graph",baseline:"Save baseline",routeType:"Route type",beforePath:"Baseline path",currentPath:"Current path",pre:"Not analyzed",loading:"Analyzing",ready:"Current-state analysis",stale:"Previous-state results · refresh required",failed:"Analysis failed",unavailable:"Analysis API unavailable or server connection failed",noData:"No analysis data",recon:"Reconvergence performance",duration:"Reconvergence time",lsa:"LSA transmissions",lsdb:"LSDB updates",spf:"SPF runs",routers:"Routers with route changes",protocol:"Protocol convergence",ongoing:"Converging",converged:"Converged",noEpisode:"No reconvergence episode",connectivity:"Physical connectivity",routerCount:"Routers",components:"Connected components",reachable:"Reachable pairs",unreachable:"Unreachable pairs",ratio:"Connectivity",compare:"Before / after path comparison",source:"Source",dest:"Destination",physical:"Physical Dijkstra path",ospf:"Source router OSPF path",before:"Before",after:"Current",cost:"Cost",no:"Unreachable",beforeStep:"Baseline step",currentStep:"Current step",critical:"Critical link ranking",recovery:"Recovery priority · one-link recovery",analyze:"Analyze critical links",link:"Link",endpoints:"Endpoints",lostPairs:"Increase in unreachable pairs",ratioAfter:"Connectivity after failure",costIncrease:"Comparable path cost increase",gainPairs:"Newly reachable pairs",ratioAfterRecovery:"Connectivity after recovery",costReduction:"Comparable path cost reduction",noCandidates:"No candidates.",limitations:"Scope",safe:"Recommendations are read-only. No link is restored.",emptyBaseline:"Save a baseline snapshot first.",limOneStep:"Each candidate measures the marginal benefit of restoring that link alone from the current topology.",limNonOptimal:"Combinations of multiple links and a globally optimal recovery plan are not computed.",limZero:"A link with zero current reachability or path-cost improvement will not gain either benefit from restoring other links alone. Future-failure redundancy and cost changes are outside this analysis.",nonadditive:"Each rank is the marginal benefit of restoring one link from the current state. Benefits are non-additive; the ranking is not an optimal order for multiple recoveries.",zero:"No current benefit",time:"virtual time units",run:"Run",step:"step",saved:"Baseline snapshot saved",connectionChange:"Connectivity change (reachable pairs)",recommendationNone:"No link is recommended for immediate recovery.",recommendation:"Largest current one-link recovery benefit: "}
   };
   const $ = id => document.getElementById(id);
   const t = k => (text[typeof state !== "undefined" && state.language === "en" ? "en" : "ko"][k] || k);
-  const d = {snapshot:null,baseline:null,metrics:null,connectivity:null,critical:null,recovery:null,status:"pre",busy:false,playing:false,refreshPending:false,timer:null,generation:0,highlight:null};
+  const d = {snapshot:null,baseline:null,metrics:null,connectivity:null,critical:null,recovery:null,status:"pre",busy:false,playing:false,refreshPending:false,timer:null,generation:0,highlight:null,highlightKind:null};
   const api = (path, options) => NetworkApi.request(path, options, () => t("unavailable"));
   const unwrap = x => x && x.data && typeof x.data === "object" ? x.data : x;
   const runId = s => s && (s.run_id || s.simulation_run_id || s.runId);
@@ -30,22 +30,69 @@
     const c=d.connectivity && (d.connectivity.connectivity||d.connectivity.physical||d.connectivity);
     metricRows("analysis-connectivity",c?[[t("routerCount"),c.router_count],[t("components"),c.component_count],[t("reachable"),val(c.reachable_pairs)+" / "+val(c.total_pairs)],[t("unreachable"),val(c.unreachable_pairs)+" / "+val(c.total_pairs)],[t("ratio"),pct(c.connectivity_ratio)]]:null);
   }
-  function table(target, headings, rows, click) {
-    const host=$(target), tbl=document.createElement("table"),head=tbl.createTHead().insertRow(),body=tbl.createTBody();
-    headings.forEach(h=>{const th=document.createElement("th");th.textContent=h;head.append(th);});
-    if(!rows.length){const r=body.insertRow(),c=r.insertCell();c.colSpan=headings.length;c.textContent=t("noCandidates");}
-    rows.forEach(row=>{const tr=body.insertRow();tr.tabIndex=0;row.cells.forEach(x=>{const td=tr.insertCell();td.textContent=val(x);});const f=()=>click(row.id);tr.addEventListener("click",f);tr.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}});});
-    host.replaceChildren(tbl);
+  function table(target, headings, rows, kind) {
+    const host = $(target);
+    const table = document.createElement("table");
+    const head = table.createTHead().insertRow();
+    const body = table.createTBody();
+
+    for (const label of headings) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = label;
+      head.append(th);
+    }
+    if (!rows?.length) {
+      const cell = body.insertRow().insertCell();
+      cell.colSpan = headings.length;
+      cell.className = "empty-row";
+      cell.textContent = t(rows ? "noCandidates" : "noData");
+    }
+    for (const row of rows || []) {
+      const tr = body.insertRow();
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "rank-button";
+      button.dataset.analysisLink = row.id;
+      button.textContent = row.cells[0];
+      tr.insertCell().append(button);
+      for (const value of row.cells.slice(1)) {
+        tr.insertCell().textContent = val(value);
+      }
+      tr.addEventListener("click", () => highlight(row.id, kind));
+    }
+    host.replaceChildren(table);
   }
+
+  function renderRankingSelection() {
+    for (const kind of ["critical", "recovery"]) {
+      const selected = d.highlightKind === kind;
+      $(`analysis-${kind}-graph`).hidden = !selected;
+      $(`analysis-${kind}-table`).querySelectorAll(".rank-button").forEach(button => {
+        const pressed = selected && button.dataset.analysisLink === d.highlight;
+        button.setAttribute("aria-pressed", String(pressed));
+        button.closest("tr").classList.toggle("analysis-selected", pressed);
+      });
+    }
+  }
+
   function highlight(id, kind) {
-    if(d.highlight&&state.cy){const old=state.cy.getElementById(d.highlight);if(old.length)old.removeStyle();}
-    d.highlight=id||null;
-    const link=(state.topology&&state.topology.links||[]).find(x=>x.id===id);
-    if(!link)return;
-    const edge=state.cy&&state.cy.getElementById(id);
-    if(!edge||!edge.length)return;
-    const recoveryCandidate=kind==="recovery"&&!link.active;
-    edge.style({"line-color":recoveryCandidate?"#9f4b00":"#6737a0","line-style":recoveryCandidate?"dashed":"dotted","width":6,"z-index":20,"opacity":1});
+    if (d.highlight && state.cy) {
+      state.cy.getElementById(d.highlight).removeStyle();
+    }
+    const link = (state.topology?.links || []).find(link => link.id === id);
+    const edge = link && state.cy?.getElementById(id);
+    d.highlight = edge?.length ? id : null;
+    d.highlightKind = d.highlight ? kind : null;
+    if (d.highlight) {
+      const recoveryCandidate = kind === "recovery" && !link.active;
+      edge.style({
+        "line-color": recoveryCandidate ? "#9f4b00" : "#6737a0",
+        "line-style": recoveryCandidate ? "dashed" : "dotted",
+        width: 6, "z-index": 20, opacity: 1,
+      });
+    }
+    renderRankingSelection();
   }
   function recommendation() {
     const note=$("analysis-recommendation-note"),id=d.recovery&&d.recovery.recommended_link;
@@ -53,9 +100,10 @@
     note.dataset.state=id?"recommended":"none";
   }
   function rankings() {
-    const c=d.critical&&d.critical.candidates||[],r=d.recovery&&d.recovery.candidates||[];
-    table("analysis-critical-table",[t("link"),t("endpoints"),t("lostPairs"),t("ratioAfter"),t("costIncrease")],c.map(x=>({id:x.link_id,cells:["#"+x.rank+" "+x.link_id,x.source_router+"—"+x.target_router,x.newly_unreachable_pairs,pct(x.connectivity_ratio_after_failure),x.total_path_cost_increase]})),id=>highlight(id,"critical"));
-    table("analysis-recovery-table",[t("link"),t("endpoints"),t("gainPairs"),t("ratioAfterRecovery"),t("costReduction")],r.map(x=>({id:x.link_id,cells:["#"+x.rank+" "+x.link_id+(x.has_immediate_benefit?"":" · "+t("zero")),x.source_router+"—"+x.target_router,x.newly_reachable_pairs,pct(x.connectivity_ratio_after_recovery),x.total_path_cost_reduction]})),id=>highlight(id,"recovery"));
+    const c=d.critical?.candidates,r=d.recovery?.candidates;
+    table("analysis-critical-table",[t("link"),t("endpoints"),t("lostPairs"),t("ratioAfter"),t("costIncrease")],c?.map(x=>({id:x.link_id,cells:["#"+x.rank+" "+x.link_id,x.source_router+"—"+x.target_router,x.newly_unreachable_pairs,pct(x.connectivity_ratio_after_failure),x.total_path_cost_increase]})),"critical");
+    table("analysis-recovery-table",[t("link"),t("endpoints"),t("gainPairs"),t("ratioAfterRecovery"),t("costReduction")],r?.map(x=>({id:x.link_id,cells:["#"+x.rank+" "+x.link_id+(x.has_immediate_benefit?"":" · "+t("zero")),x.source_router+"—"+x.target_router,x.newly_reachable_pairs,pct(x.connectivity_ratio_after_recovery),x.total_path_cost_reduction]})),"recovery");
+    renderRankingSelection();
     const list=$("analysis-limitations"),limitations=d.recovery&&d.recovery.limitations||[];list.replaceChildren();
     limitations.filter(x=>!x.startsWith("A zero-improvement")&&!x.startsWith("Marginal benefits are not additive")).forEach(x=>{const li=document.createElement("li");const key=x.startsWith("One-step marginal")?"limOneStep":x.startsWith("Not a globally optimal")?"limNonOptimal":x.startsWith("No link is recovered automatically")?"safe":null;li.textContent=key?t(key):x;list.append(li);});
     const li=document.createElement("li");li.textContent=t("nonadditive");list.append(li);
@@ -82,7 +130,7 @@
   function compare() {
     const body=$("analysis-compare-body");body.replaceChildren();
     const head=$("analysis-compare-head");head.replaceChildren();
-    [t("routeType"),t("beforePath"),t("cost"),t("currentPath"),t("cost")].forEach(x=>{const th=document.createElement("th");th.textContent=x;head.append(th);});
+    [t("routeType"),t("beforePath"),t("cost"),t("currentPath"),t("cost")].forEach(x=>{const th=document.createElement("th");th.scope="col";th.textContent=x;head.append(th);});
     if(!d.baseline){$("analysis-compare-note").textContent=t("emptyBaseline");return;}
     const src=$("analysis-source").value,dst=$("analysis-dest").value,b=d.baseline.snapshot,s=d.snapshot;
     const pairs=[[t("physical"),path(b.topology,src,dst),path(s.topology,src,dst)],[t("ospf"),ospf(b,src,dst),ospf(s,src,dst)]];
