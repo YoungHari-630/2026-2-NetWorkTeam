@@ -1,0 +1,47 @@
+{
+  "seed": 2026,
+  "generated_scenarios": 300,
+  "completed_scenarios": 300,
+  "generator": "4-8 routers, each pair linked with p=0.4, cost 1-9, each link failed with p=0.5, budget 1-4",
+  "strategies": {
+    "static_ranking": {
+      "scenarios": 300,
+      "matches_optimal_score": 249,
+      "below_optimal_score": 51,
+      "optimal_rate": 0.83,
+      "max_reachability_gap": 13,
+      "mean_reachability_gap_when_positive": 6.391,
+      "max_cost_reduction_gap": 44,
+      "mean_recovered_links": 1.717,
+      "plans_with_unnecessary_recoveries": 12,
+      "mean_computation_time_ms": 1.73,
+      "max_computation_time_ms": 7.021
+    },
+    "dynamic_greedy": {
+      "scenarios": 300,
+      "matches_optimal_score": 282,
+      "below_optimal_score": 18,
+      "optimal_rate": 0.94,
+      "max_reachability_gap": 0,
+      "mean_reachability_gap_when_positive": null,
+      "max_cost_reduction_gap": 34,
+      "mean_recovered_links": 1.697,
+      "plans_with_unnecessary_recoveries": 0,
+      "mean_computation_time_ms": 2.839,
+      "max_computation_time_ms": 19.467
+    },
+    "exhaustive_search": {
+      "scenarios": 300,
+      "matches_optimal_score": 300,
+      "below_optimal_score": 0,
+      "optimal_rate": 1.0,
+      "max_reachability_gap": 0,
+      "mean_reachability_gap_when_positive": null,
+      "max_cost_reduction_gap": 0,
+      "mean_recovered_links": 1.63,
+      "plans_with_unnecessary_recoveries": 0,
+      "mean_computation_time_ms": 9.94,
+      "max_computation_time_ms": 516.28
+    }
+  }
+}

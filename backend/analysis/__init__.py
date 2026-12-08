@@ -21,6 +21,13 @@ from backend.analysis.metrics import (
     reconvergence_metrics,
     reconvergence_metrics_from_snapshot,
 )
+from backend.analysis.recovery_planning import (
+    compare_recovery_strategies,
+    dynamic_greedy_plan,
+    evaluate_recovery_plan,
+    exhaustive_search_plan,
+    static_ranking_plan,
+)
 from backend.analysis.resilience import (
     all_pairs_shortest_costs,
     critical_link_analysis,
@@ -30,11 +37,16 @@ from backend.analysis.resilience import (
 __all__ = [
     "TIME_UNIT",
     "all_pairs_shortest_costs",
+    "compare_recovery_strategies",
     "connectivity_analysis",
     "critical_link_analysis",
+    "dynamic_greedy_plan",
+    "evaluate_recovery_plan",
+    "exhaustive_search_plan",
     "pair_count",
     "reconvergence_metrics",
     "reconvergence_metrics_from_snapshot",
     "recovery_priority_analysis",
     "routing_consistency",
+    "static_ranking_plan",
 ]
