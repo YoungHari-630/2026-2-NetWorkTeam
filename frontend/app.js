@@ -20,7 +20,7 @@ const I18N = {
     initialResultNote: "예시 경로와 서버 계산 결과를 구분해 표시합니다.",
     linkControlTitle: "링크 제어", linkControlHelp: "그래프에서 선을 선택한 다음 상태를 바꾸세요.",
     resetButton: "처음 상태로", selectedLinkLabel: "선택한 링크", noLinkSelected: "선택된 링크 없음",
-    noLinkButton: "링크를 선택하세요", controlHint: "빨간 점선은 장애 링크를 나타냅니다.",
+    noLinkButton: "링크를 선택하세요", controlHint: "회색 점선은 장애 링크를 나타냅니다.",
     tableTitle: "라우팅 표", tableHelp: "라우터별 다음 경로와 비용을 표시할 영역입니다.",
     comingSoon: "추가 예정", tableIcon: "표", tablePlaceholder: "라우팅 표는 다음 단계에서 연결합니다.",
     statusTitle: "네트워크 상태", activeLinks: "활성 링크", failedLinks: "장애 링크",
@@ -75,7 +75,7 @@ const I18N = {
     initialResultNote: "Example paths are labelled separately from server results.",
     linkControlTitle: "Link controls", linkControlHelp: "Select a line on the graph, then change its state.",
     resetButton: "Reset", selectedLinkLabel: "Selected link", noLinkSelected: "No link selected",
-    noLinkButton: "Select a link first", controlHint: "Red dashed lines mark failed links.",
+    noLinkButton: "Select a link first", controlHint: "Gray dashed lines mark failed links.",
     tableTitle: "Routing table", tableHelp: "Next hop and cost for each router will appear here.",
     comingSoon: "Coming soon", tableIcon: "Table", tablePlaceholder: "The routing table will be added in a later step.",
     statusTitle: "Network status", activeLinks: "Active links", failedLinks: "Failed links",
@@ -295,7 +295,7 @@ function createGraph() {
         "text-valign": "center", "text-halign": "center", "overlay-opacity": 0,
       } },
       { selector: "node.selected-router", style: {
-        "background-color": "#e8f4f0", "border-width": 3, "border-color": "#006452",
+        "background-color": "#f8eaf0", "border-width": 3, "border-color": "#8a1538",
       } },
       { selector: "edge", style: {
         width: 2.5, "line-color": "#666666", "curve-style": "bezier", label: "data(label)",
@@ -305,18 +305,18 @@ function createGraph() {
         "overlay-opacity": 0, "target-arrow-shape": "none",
       } },
       { selector: "edge.inactive", style: {
-        "line-color": "#a62535", "line-style": "dashed", color: "#921d2c",
+        "line-color": "#676767", "line-style": "dashed", color: "#424242",
       } },
       { selector: "edge.selected-link", style: {
         "line-color": "#303030", width: 4, "z-index": 5,
       } },
-      { selector: "edge.inactive.selected-link", style: { "line-color": "#a62535" } },
+      { selector: "edge.inactive.selected-link", style: { "line-color": "#3f3f3f" } },
       { selector: "edge.route", style: {
-        "line-color": "#006452", width: 4.5, "z-index": 10, color: "#004f40",
-        "text-background-color": "#e8f4f0",
+        "line-color": "#8a1538", width: 4.5, "z-index": 10, color: "#70112e",
+        "text-background-color": "#f8eaf0",
       } },
       { selector: "node.route-node", style: {
-        "background-color": "#e8f4f0", "border-color": "#006452", "border-width": 2.5,
+        "background-color": "#f8eaf0", "border-color": "#8a1538", "border-width": 2.5,
       } },
       { selector: "edge.phase2-focus-link", style: {
         "line-color": "#6737a0", "line-style": "dashed", width: 5, "z-index": 12,
@@ -326,10 +326,10 @@ function createGraph() {
         "shadow-opacity": 0.4, "shadow-blur": 8,
       } },
       { selector: "edge.diagnosis-link", style: {
-        "line-color": "#a62535", "line-style": "solid", opacity: 1, width: 7, "z-index": 15,
+        "line-color": "#8d351b", "line-style": "solid", opacity: 1, width: 7, "z-index": 15,
       } },
       { selector: "node.diagnosis-router", style: {
-        "border-color": "#a62535", "border-width": 5, "shadow-color": "#a62535",
+        "border-color": "#8d351b", "border-width": 5, "shadow-color": "#8d351b",
         "shadow-opacity": 0.4, "shadow-blur": 8,
       } },
     ],
