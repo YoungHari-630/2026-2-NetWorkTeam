@@ -3,14 +3,14 @@
 
 const P2_TEXT = {
   ko: {
-    topologyTitle: "토폴로지 편집", topologyHelp: "서버 토폴로지를 선택하거나 편집합니다. 구조 변경 시 시뮬레이션이 초기화됩니다.",
+    topologyTitle: "토폴로지 편집", topologyHelp: "라우터나 링크를 추가·삭제하면 시뮬레이션이 초기화됩니다.",
     preset: "토폴로지", export: "JSON 내보내기", routerId: "라우터 ID", addRouter: "라우터 추가",
-    deleteRouter: "선택 삭제", source: "출발지", target: "도착지", cost: "비용", linkId: "링크 ID (삭제)",
+    deleteRouter: "라우터 삭제", link: "링크", source: "출발지", target: "도착지", cost: "비용", linkId: "링크 ID (삭제)",
     addLink: "링크 추가/비용 수정", deleteLink: "링크 삭제", clear: "기본 토폴로지", import: "JSON 불러오기",
     routingTitle: "OSPF 라우팅 테이블", routingHelp: "선택한 라우터의 현재 LSDB로 계산된 경로입니다.",
     router: "라우터", destination: "목적지", nextHop: "다음 홉", totalCost: "총 비용", path: "전체 경로",
-    reachability: "도달성", eventsTitle: "OSPF 이벤트 로그", eventsHelp: "Next/Play가 서버의 실제 다음 이벤트를 처리합니다.",
-    eventType: "이벤트 유형", play: "재생", pause: "일시정지", next: "다음 이벤트", speed: "표시 간격",
+    reachability: "도달성", eventsTitle: "OSPF 이벤트 로그", eventsHelp: "링크 상태 변경과 LSA 전파를 시간순으로 확인합니다.",
+    eventType: "이벤트 유형", play: "재생", pause: "일시정지", next: "다음 이벤트", speed: "재생 속도", pending: "대기 이벤트",
     lsdbTitle: "라우터 LSDB", lsdbHelp: "선택한 라우터가 현재 알고 있는 LSA입니다.",
     origin: "LSA 출처", sequence: "시퀀스", advertisedLinks: "광고 링크", statusCost: "상태 / 비용",
     updated: "생성 시간", lsdbLiveNote: "서버의 독립적인 라우터별 LSDB입니다.",
@@ -29,14 +29,14 @@ const P2_TEXT = {
     exported: "현재 서버 토폴로지를 내보냈습니다.", noMoreEvents: "대기 중인 이벤트가 없습니다."
   },
   en: {
-    topologyTitle: "Topology editor", topologyHelp: "Choose or edit a server topology. Structural edits reset the simulation.",
+    topologyTitle: "Topology editor", topologyHelp: "Adding or removing routers or links starts a new simulation.",
     preset: "Topology", export: "Export JSON", routerId: "Router ID", addRouter: "Add router",
-    deleteRouter: "Delete selected", source: "Source", target: "Target", cost: "Cost", linkId: "Link ID (delete)",
+    deleteRouter: "Delete router", link: "Link", source: "Source", target: "Target", cost: "Cost", linkId: "Link ID (delete)",
     addLink: "Add link / change cost", deleteLink: "Delete link", clear: "Basic topology", import: "Import JSON",
     routingTitle: "OSPF routing table", routingHelp: "Routes calculated from the selected router's current LSDB.",
     router: "Router", destination: "Destination", nextHop: "Next hop", totalCost: "Total cost", path: "Full path",
-    reachability: "Reachability", eventsTitle: "OSPF event log", eventsHelp: "Next/Play processes the server's real next event.",
-    eventType: "Event type", play: "Play", pause: "Pause", next: "Next event", speed: "Display interval",
+    reachability: "Reachability", eventsTitle: "OSPF event log", eventsHelp: "Review link changes and LSA propagation in chronological order.",
+    eventType: "Event type", play: "Play", pause: "Pause", next: "Next event", speed: "Playback speed", pending: "Pending events",
     lsdbTitle: "Router LSDB", lsdbHelp: "LSAs currently known to the selected router.",
     origin: "LSA origin", sequence: "Sequence", advertisedLinks: "Advertised links", statusCost: "Status / cost",
     updated: "Originated at", lsdbLiveNote: "The server's independent per-router LSDB.",
@@ -102,9 +102,10 @@ function refreshEditorOptions() {
     $(id).disabled = !p2.online;
   }
   if (!state.selectedLinkId) $("toggle-link-button").disabled = true;
-  const badge = document.querySelector(".topology-chip span:first-child");
-  if (badge) badge.textContent = p2.snapshot?.preset === "custom" ? "Custom" : (p2.snapshot?.preset || "Basic");
-  document.querySelector(".topology-chip span:last-child").textContent = `${ids.length} ${state.language === "ko" ? "라우터" : "routers"}`;
+  const inspector = $("inspect-link");
+  inspector.replaceChildren(...links.map(link => new Option(`${link.source} – ${link.target}`, link.id)));
+  inspector.value = state.selectedLinkId || "";
+  inspector.disabled = !links.length;
 }
 
 function renderP2() {
@@ -133,7 +134,9 @@ function renderP2() {
 
 function renderSnapshotStatus() {
   const snapshot = p2.snapshot;
-  $("sim-clock").textContent = snapshot ? `t = ${snapshot.time} · #${snapshot.step} · ${snapshot.pending_events.length} pending` : "—";
+  $("sim-clock").textContent = snapshot
+    ? `t = ${snapshot.time} · #${snapshot.step} · ${p2t("pending")} ${snapshot.pending_events.length}`
+    : "—";
   $("convergence-state").textContent = !snapshot?.simulation_ready ? p2t("waiting")
     : snapshot.convergence.converged ? p2t("converged") : p2t("converging");
   if (!p2.online) $("convergence-state").textContent = p2t("unavailable");
@@ -257,13 +260,16 @@ async function refreshAll(focusRecords = null) {
     setConnection("connected", "connectedStatus", "topologyLoaded");
     render();
     await refreshRouterPanels();
+    document.dispatchEvent(new CustomEvent("network-snapshot-updated", { detail: { snapshot } }));
   } catch (error) { p2Error(error); }
 }
 
 function pauseEvents() {
+  const wasPlaying = p2.playing;
   p2.playing = false;
   if (p2.timer) clearTimeout(p2.timer);
   p2.timer = null;
+  if (wasPlaying) document.dispatchEvent(new CustomEvent("network-playback-state", { detail: { playing: false } }));
 }
 
 async function nextEvent() {
@@ -280,6 +286,7 @@ async function nextEvent() {
 
 async function playEvents() {
   pauseEvents(); p2.playing = true;
+  document.dispatchEvent(new CustomEvent("network-playback-state", { detail: { playing: true } }));
   async function tick() {
     if (!p2.playing) return;
     const advanced = await nextEvent();
@@ -391,7 +398,8 @@ render = function () {
     state.cy._phase2NodeHandler = true;
   }
   if (state.cy && state.topology.routers.length > 4) {
-    state.cy.layout({ name: "concentric", fit: false, padding: 60, minNodeSpacing: 45, concentric: node => node.degree(), levelWidth: () => 2 }).run();
+    state.cy.layout({ name: "concentric", fit: false, minNodeSpacing: 45, concentric: node => node.degree(), levelWidth: () => 2 }).run();
+    fitGraph();
   }
   renderP2();
 };
@@ -433,10 +441,11 @@ $("import-topology").addEventListener("change", event => {
 $("table-router").addEventListener("change", refreshRouterPanels);
 $("lsdb-router").addEventListener("change", refreshRouterPanels);
 $("link-choice").addEventListener("change", event => selectLink(event.target.value));
+$("inspect-link").addEventListener("change", event => selectLink(event.target.value));
 $("event-filter").addEventListener("change", renderEventList);
 $("event-router-filter").addEventListener("change", renderEventList);
 $("play-events").addEventListener("click", playEvents);
 $("pause-events").addEventListener("click", pauseEvents);
 $("next-event").addEventListener("click", async () => { pauseEvents(); await nextEvent(); });
-$("zoom-in").addEventListener("click", () => state.cy?.zoom({ level: Math.min(state.cy.zoom() * 1.2, 2.1), renderedPosition: { x: $("cy").clientWidth / 2, y: $("cy").clientHeight / 2 } }));
-$("zoom-out").addEventListener("click", () => state.cy?.zoom({ level: Math.max(state.cy.zoom() / 1.2, .65), renderedPosition: { x: $("cy").clientWidth / 2, y: $("cy").clientHeight / 2 } }));
+$("zoom-in").addEventListener("click", () => state.cy?.zoom({ level: Math.min(state.cy.zoom() * 1.2, state.cy.maxZoom()), renderedPosition: { x: $("cy").clientWidth / 2, y: $("cy").clientHeight / 2 } }));
+$("zoom-out").addEventListener("click", () => state.cy?.zoom({ level: Math.max(state.cy.zoom() / 1.2, state.cy.minZoom()), renderedPosition: { x: $("cy").clientWidth / 2, y: $("cy").clientHeight / 2 } }));
