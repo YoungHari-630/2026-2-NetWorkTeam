@@ -289,47 +289,47 @@ function createGraph() {
     maxZoom: 2.1,
     style: [
       { selector: "node", style: {
-        label: "data(label)", width: 60, height: 60, "background-color": "#181f17",
-        "border-width": 1.5, "border-color": "#798976", color: "#f2f6ed",
-        "font-size": 17, "font-family": "Inter, system-ui, sans-serif", "font-weight": 650,
+        label: "data(label)", width: 60, height: 60, "background-color": "#ffffff",
+        "border-width": 1.5, "border-color": "#555555", color: "#141414",
+        "font-size": 19, "font-family": "Inter, system-ui, sans-serif", "font-weight": 700,
         "text-valign": "center", "text-halign": "center", "overlay-opacity": 0,
       } },
       { selector: "node.selected-router", style: {
-        "background-color": "#293e1d", "border-width": 3, "border-color": "#c1f875",
+        "background-color": "#e8f4f0", "border-width": 3, "border-color": "#006452",
       } },
       { selector: "edge", style: {
-        width: 2.5, "line-color": "#758475", "curve-style": "bezier", label: "data(label)",
-        color: "#dfe9db", "font-size": 12, "font-family": "Inter, system-ui, sans-serif",
-        "font-weight": 600, "text-background-color": "#0e110e", "text-background-opacity": 1,
+        width: 2.5, "line-color": "#666666", "curve-style": "bezier", label: "data(label)",
+        color: "#212121", "font-size": 15, "font-family": "Inter, system-ui, sans-serif",
+        "font-weight": 700, "text-background-color": "#ffffff", "text-background-opacity": 1,
         "text-background-padding": 5, "text-background-shape": "roundrectangle",
         "overlay-opacity": 0, "target-arrow-shape": "none",
       } },
       { selector: "edge.inactive", style: {
-        "line-color": "#ff8590", "line-style": "dashed", color: "#ff9ca5",
+        "line-color": "#a62535", "line-style": "dashed", color: "#921d2c",
       } },
       { selector: "edge.selected-link", style: {
-        "line-color": "#b1c3ac", width: 4, "z-index": 5,
+        "line-color": "#303030", width: 4, "z-index": 5,
       } },
-      { selector: "edge.inactive.selected-link", style: { "line-color": "#ff8590" } },
+      { selector: "edge.inactive.selected-link", style: { "line-color": "#a62535" } },
       { selector: "edge.route", style: {
-        "line-color": "#c1f875", width: 4.5, "z-index": 10, color: "#e2ffbc",
-        "text-background-color": "#293e1d",
+        "line-color": "#006452", width: 4.5, "z-index": 10, color: "#004f40",
+        "text-background-color": "#e8f4f0",
       } },
       { selector: "node.route-node", style: {
-        "background-color": "#293e1d", "border-color": "#c1f875", "border-width": 2.5,
+        "background-color": "#e8f4f0", "border-color": "#006452", "border-width": 2.5,
       } },
       { selector: "edge.phase2-focus-link", style: {
-        "line-color": "#c9a7ff", "line-style": "dashed", width: 5, "z-index": 12,
+        "line-color": "#6737a0", "line-style": "dashed", width: 5, "z-index": 12,
       } },
       { selector: "node.phase2-focus-router", style: {
-        "border-color": "#c9a7ff", "border-width": 5, "shadow-color": "#c9a7ff",
+        "border-color": "#6737a0", "border-width": 5, "shadow-color": "#6737a0",
         "shadow-opacity": 0.4, "shadow-blur": 8,
       } },
       { selector: "edge.diagnosis-link", style: {
-        "line-color": "#ff8590", "line-style": "solid", opacity: 1, width: 7, "z-index": 15,
+        "line-color": "#a62535", "line-style": "solid", opacity: 1, width: 7, "z-index": 15,
       } },
       { selector: "node.diagnosis-router", style: {
-        "border-color": "#ff8590", "border-width": 5, "shadow-color": "#ff8590",
+        "border-color": "#a62535", "border-width": 5, "shadow-color": "#a62535",
         "shadow-opacity": 0.4, "shadow-blur": 8,
       } },
     ],
