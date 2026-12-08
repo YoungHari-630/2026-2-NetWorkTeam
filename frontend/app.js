@@ -289,47 +289,47 @@ function createGraph() {
     maxZoom: 2.1,
     style: [
       { selector: "node", style: {
-        label: "data(label)", width: 60, height: 60, "background-color": "#ffffff",
-        "border-width": 1.5, "border-color": "#aab5c4", color: "#20232a",
+        label: "data(label)", width: 60, height: 60, "background-color": "#181f17",
+        "border-width": 1.5, "border-color": "#798976", color: "#f2f6ed",
         "font-size": 17, "font-family": "Inter, system-ui, sans-serif", "font-weight": 650,
         "text-valign": "center", "text-halign": "center", "overlay-opacity": 0,
       } },
       { selector: "node.selected-router", style: {
-        "background-color": "#e8f1ff", "border-width": 3, "border-color": "#005fce",
+        "background-color": "#293e1d", "border-width": 3, "border-color": "#c1f875",
       } },
       { selector: "edge", style: {
-        width: 2.5, "line-color": "#9ba7b7", "curve-style": "bezier", label: "data(label)",
-        color: "#303844", "font-size": 12, "font-family": "Inter, system-ui, sans-serif",
-        "font-weight": 600, "text-background-color": "#f9fafb", "text-background-opacity": 1,
+        width: 2.5, "line-color": "#758475", "curve-style": "bezier", label: "data(label)",
+        color: "#dfe9db", "font-size": 12, "font-family": "Inter, system-ui, sans-serif",
+        "font-weight": 600, "text-background-color": "#0e110e", "text-background-opacity": 1,
         "text-background-padding": 5, "text-background-shape": "roundrectangle",
         "overlay-opacity": 0, "target-arrow-shape": "none",
       } },
       { selector: "edge.inactive", style: {
-        "line-color": "#b44953", "line-style": "dashed", color: "#97323b",
+        "line-color": "#ff8590", "line-style": "dashed", color: "#ff9ca5",
       } },
       { selector: "edge.selected-link", style: {
-        "line-color": "#424b5a", width: 4, "z-index": 5,
+        "line-color": "#b1c3ac", width: 4, "z-index": 5,
       } },
-      { selector: "edge.inactive.selected-link", style: { "line-color": "#ac3d46" } },
+      { selector: "edge.inactive.selected-link", style: { "line-color": "#ff8590" } },
       { selector: "edge.route", style: {
-        "line-color": "#0065d9", width: 4.5, "z-index": 10, color: "#0054b3",
-        "text-background-color": "#e8f1ff",
+        "line-color": "#c1f875", width: 4.5, "z-index": 10, color: "#e2ffbc",
+        "text-background-color": "#293e1d",
       } },
       { selector: "node.route-node", style: {
-        "background-color": "#e8f1ff", "border-color": "#0065d9", "border-width": 2.5,
+        "background-color": "#293e1d", "border-color": "#c1f875", "border-width": 2.5,
       } },
       { selector: "edge.phase2-focus-link", style: {
-        "line-color": "#8054bd", "line-style": "dashed", width: 5, "z-index": 12,
+        "line-color": "#c9a7ff", "line-style": "dashed", width: 5, "z-index": 12,
       } },
       { selector: "node.phase2-focus-router", style: {
-        "border-color": "#8054bd", "border-width": 5, "shadow-color": "#8054bd",
+        "border-color": "#c9a7ff", "border-width": 5, "shadow-color": "#c9a7ff",
         "shadow-opacity": 0.4, "shadow-blur": 8,
       } },
       { selector: "edge.diagnosis-link", style: {
-        "line-color": "#c33f4c", "line-style": "solid", opacity: 1, width: 7, "z-index": 15,
+        "line-color": "#ff8590", "line-style": "solid", opacity: 1, width: 7, "z-index": 15,
       } },
       { selector: "node.diagnosis-router", style: {
-        "border-color": "#c33f4c", "border-width": 5, "shadow-color": "#c33f4c",
+        "border-color": "#ff8590", "border-width": 5, "shadow-color": "#ff8590",
         "shadow-opacity": 0.4, "shadow-blur": 8,
       } },
     ],

@@ -45,7 +45,7 @@
     const edge=state.cy&&state.cy.getElementById(id);
     if(!edge||!edge.length)return;
     const recoveryCandidate=kind==="recovery"&&!link.active;
-    edge.style({"line-color":recoveryCandidate?"#c27a12":"#8b4db2","line-style":recoveryCandidate?"dashed":"dotted","width":6,"z-index":20,"opacity":1});
+    edge.style({"line-color":recoveryCandidate?"#ffb36c":"#c9a7ff","line-style":recoveryCandidate?"dashed":"dotted","width":6,"z-index":20,"opacity":1});
   }
   function recommendation() {
     const note=$("analysis-recommendation-note"),id=d.recovery&&d.recovery.recommended_link;
