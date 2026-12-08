@@ -1,0 +1,160 @@
+{
+  "input": {
+    "routers": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      },
+      {
+        "id": "C"
+      },
+      {
+        "id": "D"
+      }
+    ],
+    "links": [
+      {
+        "id": "AB",
+        "source": "A",
+        "target": "B",
+        "cost": 1,
+        "active": true
+      },
+      {
+        "id": "AC",
+        "source": "A",
+        "target": "C",
+        "cost": 2,
+        "active": true
+      },
+      {
+        "id": "BD",
+        "source": "B",
+        "target": "D",
+        "cost": 1,
+        "active": true
+      },
+      {
+        "id": "CD",
+        "source": "C",
+        "target": "D",
+        "cost": 3,
+        "active": true
+      }
+    ]
+  },
+  "output": {
+    "analysis": "critical_links",
+    "baseline": {
+      "router_count": 4,
+      "active_link_count": 4,
+      "inactive_link_count": 0,
+      "component_count": 1,
+      "components": [
+        {
+          "component_id": 1,
+          "size": 4,
+          "router_ids": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "partitioned": false,
+      "total_pairs": 6,
+      "reachable_pairs": 6,
+      "unreachable_pairs": 0,
+      "connectivity_ratio": 1.0
+    },
+    "candidate_count": 4,
+    "most_critical_link": "AB",
+    "ranking_rule": "1) newly_unreachable_pairs descending, 2) total_path_cost_increase descending, 3) link_id ascending (deterministic tie-break).",
+    "scope": "Impact of individual (single) active-link failures on the physical topology. Not a multi-failure or global network-design analysis.",
+    "candidates": [
+      {
+        "link_id": "AB",
+        "source_router": "A",
+        "target_router": "B",
+        "cost": 1,
+        "baseline_reachable_pairs": 6,
+        "remaining_reachable_pairs": 6,
+        "newly_unreachable_pairs": 0,
+        "newly_unreachable_pair_list": [],
+        "comparable_pair_count": 6,
+        "pairs_with_cost_increase": 3,
+        "total_path_cost_increase": 9,
+        "average_path_cost_increase": 1.5,
+        "max_path_cost_increase": 5,
+        "connectivity_ratio_after_failure": 1.0,
+        "resulting_component_count": 1,
+        "disconnects_network": false,
+        "rank": 1,
+        "impact_rank": 1
+      },
+      {
+        "link_id": "BD",
+        "source_router": "B",
+        "target_router": "D",
+        "cost": 1,
+        "baseline_reachable_pairs": 6,
+        "remaining_reachable_pairs": 6,
+        "newly_unreachable_pairs": 0,
+        "newly_unreachable_pair_list": [],
+        "comparable_pair_count": 6,
+        "pairs_with_cost_increase": 2,
+        "total_path_cost_increase": 8,
+        "average_path_cost_increase": 1.3333333333333333,
+        "max_path_cost_increase": 5,
+        "connectivity_ratio_after_failure": 1.0,
+        "resulting_component_count": 1,
+        "disconnects_network": false,
+        "rank": 2,
+        "impact_rank": 2
+      },
+      {
+        "link_id": "AC",
+        "source_router": "A",
+        "target_router": "C",
+        "cost": 2,
+        "baseline_reachable_pairs": 6,
+        "remaining_reachable_pairs": 6,
+        "newly_unreachable_pairs": 0,
+        "newly_unreachable_pair_list": [],
+        "comparable_pair_count": 6,
+        "pairs_with_cost_increase": 2,
+        "total_path_cost_increase": 4,
+        "average_path_cost_increase": 0.6666666666666666,
+        "max_path_cost_increase": 3,
+        "connectivity_ratio_after_failure": 1.0,
+        "resulting_component_count": 1,
+        "disconnects_network": false,
+        "rank": 3,
+        "impact_rank": 3
+      },
+      {
+        "link_id": "CD",
+        "source_router": "C",
+        "target_router": "D",
+        "cost": 3,
+        "baseline_reachable_pairs": 6,
+        "remaining_reachable_pairs": 6,
+        "newly_unreachable_pairs": 0,
+        "newly_unreachable_pair_list": [],
+        "comparable_pair_count": 6,
+        "pairs_with_cost_increase": 1,
+        "total_path_cost_increase": 1,
+        "average_path_cost_increase": 0.16666666666666666,
+        "max_path_cost_increase": 1,
+        "connectivity_ratio_after_failure": 1.0,
+        "resulting_component_count": 1,
+        "disconnects_network": false,
+        "rank": 4,
+        "impact_rank": 4
+      }
+    ]
+  }
+}

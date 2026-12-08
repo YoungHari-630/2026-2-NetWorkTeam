@@ -257,13 +257,16 @@ async function refreshAll(focusRecords = null) {
     setConnection("connected", "connectedStatus", "topologyLoaded");
     render();
     await refreshRouterPanels();
+    document.dispatchEvent(new CustomEvent("network-snapshot-updated", { detail: { snapshot } }));
   } catch (error) { p2Error(error); }
 }
 
 function pauseEvents() {
+  const wasPlaying = p2.playing;
   p2.playing = false;
   if (p2.timer) clearTimeout(p2.timer);
   p2.timer = null;
+  if (wasPlaying) document.dispatchEvent(new CustomEvent("network-playback-state", { detail: { playing: false } }));
 }
 
 async function nextEvent() {
@@ -280,6 +283,7 @@ async function nextEvent() {
 
 async function playEvents() {
   pauseEvents(); p2.playing = true;
+  document.dispatchEvent(new CustomEvent("network-playback-state", { detail: { playing: true } }));
   async function tick() {
     if (!p2.playing) return;
     const advanced = await nextEvent();

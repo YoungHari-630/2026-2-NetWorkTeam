@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f7f6">
   <title>라우팅 경로 시뮬레이터</title>
-  <link rel="stylesheet" href="./style.css?v=phase2-role4a">
+  <link rel="stylesheet" href="./style.css?v=phase3-role3b">
 </head>
 <body>
   <div class="app-shell">
@@ -167,7 +167,7 @@
           <article class="panel analysis-card"><h3 data-analysis="connectivity"></h3><div class="analysis-metrics" id="analysis-connectivity"></div></article>
           <article class="panel analysis-card analysis-wide"><div class="analysis-card-heading"><h3 data-analysis="compare"></h3><button class="secondary-button compact-button" id="analysis-save-baseline" type="button" data-analysis="baseline"></button></div><div class="analysis-pair-select"><label><span data-analysis="source"></span><select id="analysis-source"></select></label><label><span data-analysis="dest"></span><select id="analysis-dest"></select></label></div><div class="table-scroll"><table><thead><tr id="analysis-compare-head"></tr></thead><tbody id="analysis-compare-body"></tbody></table></div><p id="analysis-compare-note" class="analysis-note"></p></article>
           <article class="panel analysis-card analysis-wide"><div class="analysis-card-heading"><h3 data-analysis="critical"></h3><button class="secondary-button compact-button" id="analysis-run-critical" type="button" data-analysis="analyze"></button></div><div class="table-scroll" id="analysis-critical-table"></div></article>
-          <article class="panel analysis-card analysis-wide"><h3 data-analysis="recovery"></h3><p class="analysis-note" data-analysis="safe"></p><p class="analysis-note" data-analysis="selectHint"></p><div class="table-scroll" id="analysis-recovery-table"></div><details><summary data-analysis="limitations"></summary><ul id="analysis-limitations"></ul></details></article>
+          <article class="panel analysis-card analysis-wide"><h3 data-analysis="recovery"></h3><p class="analysis-note" data-analysis="safe"></p><p class="analysis-note" data-analysis="selectHint"></p><p class="analysis-recommendation" id="analysis-recommendation-note" role="status"></p><div class="table-scroll" id="analysis-recovery-table"></div><details><summary data-analysis="limitations"></summary><ul id="analysis-limitations"></ul></details></article>
         </div>
       </section>
     </main>
@@ -179,6 +179,6 @@
   <script src="./app.js?v=phase2-role4a"></script>
   <script src="./phase2.js?v=phase2-role1d"></script>
   <script src="./diagnosis.js?v=phase2-role4a"></script>
-  <script src="./analysis.js?v=phase3-role3a"></script>
+  <script src="./analysis.js?v=phase3-role3b"></script>
 </body>
 </html>

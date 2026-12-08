@@ -1,0 +1,72 @@
+{
+  "input": {
+    "routers": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      },
+      {
+        "id": "C"
+      },
+      {
+        "id": "D"
+      }
+    ],
+    "links": [
+      {
+        "id": "AB",
+        "source": "A",
+        "target": "B",
+        "cost": 1,
+        "active": true
+      },
+      {
+        "id": "AC",
+        "source": "A",
+        "target": "C",
+        "cost": 2,
+        "active": true
+      },
+      {
+        "id": "BD",
+        "source": "B",
+        "target": "D",
+        "cost": 1,
+        "active": true
+      },
+      {
+        "id": "CD",
+        "source": "C",
+        "target": "D",
+        "cost": 3,
+        "active": true
+      }
+    ]
+  },
+  "output": {
+    "router_count": 4,
+    "active_link_count": 4,
+    "inactive_link_count": 0,
+    "component_count": 1,
+    "components": [
+      {
+        "component_id": 1,
+        "size": 4,
+        "router_ids": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "partitioned": false,
+    "isolated_routers": [],
+    "total_pairs": 6,
+    "reachable_pairs": 6,
+    "unreachable_pairs": 0,
+    "connectivity_ratio": 1.0
+  }
+}
