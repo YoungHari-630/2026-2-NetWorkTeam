@@ -1,0 +1,673 @@
+{
+  "scenario": "abxcd",
+  "description": "A-B | X | C-D: non-additive benefits (2 + 2 alone, 8 together)",
+  "input": {
+    "routers": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      },
+      {
+        "id": "X"
+      },
+      {
+        "id": "C"
+      },
+      {
+        "id": "D"
+      }
+    ],
+    "links": [
+      {
+        "id": "AB",
+        "source": "A",
+        "target": "B",
+        "cost": 1,
+        "active": true
+      },
+      {
+        "id": "CD",
+        "source": "C",
+        "target": "D",
+        "cost": 1,
+        "active": true
+      },
+      {
+        "id": "BX",
+        "source": "B",
+        "target": "X",
+        "cost": 1,
+        "active": false
+      },
+      {
+        "id": "XC",
+        "source": "X",
+        "target": "C",
+        "cost": 1,
+        "active": false
+      }
+    ]
+  },
+  "results_by_budget": {
+    "1": {
+      "analysis": "recovery_planning",
+      "budget": 1,
+      "candidate_links": [
+        "BX",
+        "XC"
+      ],
+      "initial": {
+        "router_count": 5,
+        "active_link_count": 2,
+        "inactive_link_count": 2,
+        "component_count": 3,
+        "components": [
+          {
+            "component_id": 1,
+            "size": 2,
+            "router_ids": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "component_id": 2,
+            "size": 1,
+            "router_ids": [
+              "X"
+            ]
+          },
+          {
+            "component_id": 3,
+            "size": 2,
+            "router_ids": [
+              "C",
+              "D"
+            ]
+          }
+        ],
+        "partitioned": true,
+        "isolated_routers": [
+          "X"
+        ],
+        "total_pairs": 10,
+        "reachable_pairs": 2,
+        "unreachable_pairs": 8,
+        "connectivity_ratio": 0.2
+      },
+      "objective": {
+        "maximize": [
+          "newly_reachable_pairs (vs. the initial topology)",
+          "total_path_cost_reduction (pairs reachable initially and finally, initial cost - final cost)"
+        ],
+        "tie_breaks": [
+          "earlier connectivity recovery: higher reachable_pairs after step 1, then step 2, ... (a shorter plan keeps its final value)",
+          "fewer recovered links",
+          "lexicographically smaller link-ID sequence"
+        ],
+        "recovery_cost": "1 per recovered link"
+      },
+      "limitations": [
+        "Static ranking and dynamic greedy are heuristics; dynamic greedy is not always optimal (see the documented counterexample).",
+        "Exhaustive search is exponential and is only run when the number of candidate sets is within max_exhaustive_evaluations; otherwise it is skipped and reported as such, never truncated silently.",
+        "Links are undirected with fixed positive costs; costs do not change during the plan and no new failure happens during recovery.",
+        "Every recovery has the same unit cost; real repair time, crew or geography are not modeled.",
+        "Benefits are measured on the physical topology (Dijkstra); OSPF reconvergence time after each recovery is not part of the objective.",
+        "computation_time_ms is measured wall-clock time on the machine running the analysis and varies between runs."
+      ],
+      "comparison": [
+        {
+          "strategy": "dynamic_greedy",
+          "plan": [
+            "BX"
+          ],
+          "recovered_link_count": 1,
+          "newly_reachable_pairs": 2,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 4,
+          "final_connectivity_ratio": 0.4,
+          "reachable_pairs_by_step": [
+            4
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 0.464,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 1
+        },
+        {
+          "strategy": "exhaustive_search",
+          "plan": [
+            "BX"
+          ],
+          "recovered_link_count": 1,
+          "newly_reachable_pairs": 2,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 4,
+          "final_connectivity_ratio": 0.4,
+          "reachable_pairs_by_step": [
+            4
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 0.701,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 2
+        },
+        {
+          "strategy": "static_ranking",
+          "plan": [
+            "BX"
+          ],
+          "recovered_link_count": 1,
+          "newly_reachable_pairs": 2,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 4,
+          "final_connectivity_ratio": 0.4,
+          "reachable_pairs_by_step": [
+            4
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 0.54,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 3
+        }
+      ],
+      "best_strategy": "dynamic_greedy",
+      "strategies": {
+        "static_ranking": {
+          "plan": [
+            "BX"
+          ],
+          "recovered_link_count": 1,
+          "initial": {
+            "reachable_pairs": 2,
+            "connectivity_ratio": 0.2,
+            "component_count": 3
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "BX",
+              "source_router": "B",
+              "target_router": "X",
+              "reachable_pairs": 4,
+              "connectivity_ratio": 0.4,
+              "component_count": 2,
+              "marginal_newly_reachable_pairs": 2,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 2,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 4,
+            "connectivity_ratio": 0.4,
+            "component_count": 2,
+            "newly_reachable_pairs": 2,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "static_ranking",
+          "budget": 1,
+          "initial_ranking": [
+            {
+              "link_id": "BX",
+              "rank": 1,
+              "newly_reachable_pairs": 2,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "XC",
+              "rank": 2,
+              "newly_reachable_pairs": 2,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            }
+          ],
+          "stop_reason": "budget_reached",
+          "computation_time_ms": 0.54
+        },
+        "dynamic_greedy": {
+          "plan": [
+            "BX"
+          ],
+          "recovered_link_count": 1,
+          "initial": {
+            "reachable_pairs": 2,
+            "connectivity_ratio": 0.2,
+            "component_count": 3
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "BX",
+              "source_router": "B",
+              "target_router": "X",
+              "reachable_pairs": 4,
+              "connectivity_ratio": 0.4,
+              "component_count": 2,
+              "marginal_newly_reachable_pairs": 2,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 2,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 4,
+            "connectivity_ratio": 0.4,
+            "component_count": 2,
+            "newly_reachable_pairs": 2,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "dynamic_greedy",
+          "budget": 1,
+          "decisions": [
+            {
+              "step": 1,
+              "selected_link": "BX",
+              "candidates_evaluated": 2,
+              "expected_newly_reachable_pairs": 2,
+              "expected_path_cost_reduction": 0
+            }
+          ],
+          "stop_reason": "budget_reached",
+          "computation_time_ms": 0.464
+        },
+        "exhaustive_search": {
+          "plan": [
+            "BX"
+          ],
+          "recovered_link_count": 1,
+          "initial": {
+            "reachable_pairs": 2,
+            "connectivity_ratio": 0.2,
+            "component_count": 3
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "BX",
+              "source_router": "B",
+              "target_router": "X",
+              "reachable_pairs": 4,
+              "connectivity_ratio": 0.4,
+              "component_count": 2,
+              "marginal_newly_reachable_pairs": 2,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 2,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 4,
+            "connectivity_ratio": 0.4,
+            "component_count": 2,
+            "newly_reachable_pairs": 2,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "exhaustive_search",
+          "budget": 1,
+          "candidate_link_count": 2,
+          "search_space_sets": 3,
+          "max_evaluations": 2000,
+          "status": "completed",
+          "optimal_set_count": 2,
+          "orderings_tried": 2,
+          "order_exact": true,
+          "computation_time_ms": 0.701
+        }
+      }
+    },
+    "2": {
+      "analysis": "recovery_planning",
+      "budget": 2,
+      "candidate_links": [
+        "BX",
+        "XC"
+      ],
+      "initial": {
+        "router_count": 5,
+        "active_link_count": 2,
+        "inactive_link_count": 2,
+        "component_count": 3,
+        "components": [
+          {
+            "component_id": 1,
+            "size": 2,
+            "router_ids": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "component_id": 2,
+            "size": 1,
+            "router_ids": [
+              "X"
+            ]
+          },
+          {
+            "component_id": 3,
+            "size": 2,
+            "router_ids": [
+              "C",
+              "D"
+            ]
+          }
+        ],
+        "partitioned": true,
+        "isolated_routers": [
+          "X"
+        ],
+        "total_pairs": 10,
+        "reachable_pairs": 2,
+        "unreachable_pairs": 8,
+        "connectivity_ratio": 0.2
+      },
+      "objective": {
+        "maximize": [
+          "newly_reachable_pairs (vs. the initial topology)",
+          "total_path_cost_reduction (pairs reachable initially and finally, initial cost - final cost)"
+        ],
+        "tie_breaks": [
+          "earlier connectivity recovery: higher reachable_pairs after step 1, then step 2, ... (a shorter plan keeps its final value)",
+          "fewer recovered links",
+          "lexicographically smaller link-ID sequence"
+        ],
+        "recovery_cost": "1 per recovered link"
+      },
+      "limitations": [
+        "Static ranking and dynamic greedy are heuristics; dynamic greedy is not always optimal (see the documented counterexample).",
+        "Exhaustive search is exponential and is only run when the number of candidate sets is within max_exhaustive_evaluations; otherwise it is skipped and reported as such, never truncated silently.",
+        "Links are undirected with fixed positive costs; costs do not change during the plan and no new failure happens during recovery.",
+        "Every recovery has the same unit cost; real repair time, crew or geography are not modeled.",
+        "Benefits are measured on the physical topology (Dijkstra); OSPF reconvergence time after each recovery is not part of the objective.",
+        "computation_time_ms is measured wall-clock time on the machine running the analysis and varies between runs."
+      ],
+      "comparison": [
+        {
+          "strategy": "dynamic_greedy",
+          "plan": [
+            "BX",
+            "XC"
+          ],
+          "recovered_link_count": 2,
+          "newly_reachable_pairs": 8,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 10,
+          "final_connectivity_ratio": 1.0,
+          "reachable_pairs_by_step": [
+            4,
+            10
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 0.77,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 1
+        },
+        {
+          "strategy": "exhaustive_search",
+          "plan": [
+            "BX",
+            "XC"
+          ],
+          "recovered_link_count": 2,
+          "newly_reachable_pairs": 8,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 10,
+          "final_connectivity_ratio": 1.0,
+          "reachable_pairs_by_step": [
+            4,
+            10
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 0.749,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 2
+        },
+        {
+          "strategy": "static_ranking",
+          "plan": [
+            "BX",
+            "XC"
+          ],
+          "recovered_link_count": 2,
+          "newly_reachable_pairs": 8,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 10,
+          "final_connectivity_ratio": 1.0,
+          "reachable_pairs_by_step": [
+            4,
+            10
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 0.61,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 3
+        }
+      ],
+      "best_strategy": "dynamic_greedy",
+      "strategies": {
+        "static_ranking": {
+          "plan": [
+            "BX",
+            "XC"
+          ],
+          "recovered_link_count": 2,
+          "initial": {
+            "reachable_pairs": 2,
+            "connectivity_ratio": 0.2,
+            "component_count": 3
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "BX",
+              "source_router": "B",
+              "target_router": "X",
+              "reachable_pairs": 4,
+              "connectivity_ratio": 0.4,
+              "component_count": 2,
+              "marginal_newly_reachable_pairs": 2,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 2,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            },
+            {
+              "step": 2,
+              "link_id": "XC",
+              "source_router": "X",
+              "target_router": "C",
+              "reachable_pairs": 10,
+              "connectivity_ratio": 1.0,
+              "component_count": 1,
+              "marginal_newly_reachable_pairs": 6,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 8,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 10,
+            "connectivity_ratio": 1.0,
+            "component_count": 1,
+            "newly_reachable_pairs": 8,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "static_ranking",
+          "budget": 2,
+          "initial_ranking": [
+            {
+              "link_id": "BX",
+              "rank": 1,
+              "newly_reachable_pairs": 2,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "XC",
+              "rank": 2,
+              "newly_reachable_pairs": 2,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            }
+          ],
+          "stop_reason": "budget_reached",
+          "computation_time_ms": 0.61
+        },
+        "dynamic_greedy": {
+          "plan": [
+            "BX",
+            "XC"
+          ],
+          "recovered_link_count": 2,
+          "initial": {
+            "reachable_pairs": 2,
+            "connectivity_ratio": 0.2,
+            "component_count": 3
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "BX",
+              "source_router": "B",
+              "target_router": "X",
+              "reachable_pairs": 4,
+              "connectivity_ratio": 0.4,
+              "component_count": 2,
+              "marginal_newly_reachable_pairs": 2,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 2,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            },
+            {
+              "step": 2,
+              "link_id": "XC",
+              "source_router": "X",
+              "target_router": "C",
+              "reachable_pairs": 10,
+              "connectivity_ratio": 1.0,
+              "component_count": 1,
+              "marginal_newly_reachable_pairs": 6,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 8,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 10,
+            "connectivity_ratio": 1.0,
+            "component_count": 1,
+            "newly_reachable_pairs": 8,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "dynamic_greedy",
+          "budget": 2,
+          "decisions": [
+            {
+              "step": 1,
+              "selected_link": "BX",
+              "candidates_evaluated": 2,
+              "expected_newly_reachable_pairs": 2,
+              "expected_path_cost_reduction": 0
+            },
+            {
+              "step": 2,
+              "selected_link": "XC",
+              "candidates_evaluated": 1,
+              "expected_newly_reachable_pairs": 6,
+              "expected_path_cost_reduction": 0
+            }
+          ],
+          "stop_reason": "budget_reached",
+          "computation_time_ms": 0.77
+        },
+        "exhaustive_search": {
+          "plan": [
+            "BX",
+            "XC"
+          ],
+          "recovered_link_count": 2,
+          "initial": {
+            "reachable_pairs": 2,
+            "connectivity_ratio": 0.2,
+            "component_count": 3
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "BX",
+              "source_router": "B",
+              "target_router": "X",
+              "reachable_pairs": 4,
+              "connectivity_ratio": 0.4,
+              "component_count": 2,
+              "marginal_newly_reachable_pairs": 2,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 2,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            },
+            {
+              "step": 2,
+              "link_id": "XC",
+              "source_router": "X",
+              "target_router": "C",
+              "reachable_pairs": 10,
+              "connectivity_ratio": 1.0,
+              "component_count": 1,
+              "marginal_newly_reachable_pairs": 6,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 8,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 10,
+            "connectivity_ratio": 1.0,
+            "component_count": 1,
+            "newly_reachable_pairs": 8,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "exhaustive_search",
+          "budget": 2,
+          "candidate_link_count": 2,
+          "search_space_sets": 4,
+          "max_evaluations": 2000,
+          "status": "completed",
+          "optimal_set_count": 1,
+          "orderings_tried": 2,
+          "order_exact": true,
+          "computation_time_ms": 0.749
+        }
+      }
+    }
+  }
+}
