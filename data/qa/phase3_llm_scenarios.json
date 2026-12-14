@@ -1,0 +1,570 @@
+{
+  "schema_version": "1.0",
+  "purpose": "ROLE 5 pre-evaluation scenario specifications. These are not captured simulator outputs and not LLM results.",
+  "source_commit": "29aea29aa123557cdb20e5255a771c3bea9a8ef5",
+  "scenarios": [
+    {
+      "id": "P3-QA-01",
+      "name": "정상 기본 네트워크",
+      "fault_type": "none",
+      "initial_topology": {
+        "routers": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "links": [
+          {
+            "id": "AB",
+            "source": "A",
+            "target": "B",
+            "cost": 1,
+            "active": true
+          },
+          {
+            "id": "AC",
+            "source": "A",
+            "target": "C",
+            "cost": 2,
+            "active": true
+          },
+          {
+            "id": "CD",
+            "source": "C",
+            "target": "D",
+            "cost": 1,
+            "active": true
+          },
+          {
+            "id": "BD",
+            "source": "B",
+            "target": "D",
+            "cost": 1,
+            "active": true
+          }
+        ]
+      },
+      "events": [],
+      "observation": {
+        "stage": "initial_converged",
+        "step": 0,
+        "observable": [
+          "active topology",
+          "routing tables",
+          "convergence status",
+          "analysis reports"
+        ]
+      },
+      "hidden_ground_truth": {
+        "cause": "No link failure; all routers are connected.",
+        "failed_links": []
+      },
+      "expected_diagnosis": {
+        "status": "healthy",
+        "partitioned": false,
+        "unreachable_pairs": 0,
+        "notes": "No failure should be inferred."
+      },
+      "replay_steps": [
+        "Install the topology as a custom topology or select the matching basic preset.",
+        "Capture the initial snapshot at step 0.",
+        "Query all four /api/analysis endpoints."
+      ]
+    },
+    {
+      "id": "P3-QA-02",
+      "name": "단일 링크 장애와 대체 경로",
+      "fault_type": "single_link_failure_with_alternate_path",
+      "initial_topology": {
+        "routers": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "links": [
+          {
+            "id": "AB",
+            "source": "A",
+            "target": "B",
+            "cost": 1,
+            "active": true
+          },
+          {
+            "id": "AC",
+            "source": "A",
+            "target": "C",
+            "cost": 2,
+            "active": true
+          },
+          {
+            "id": "CD",
+            "source": "C",
+            "target": "D",
+            "cost": 1,
+            "active": true
+          },
+          {
+            "id": "BD",
+            "source": "B",
+            "target": "D",
+            "cost": 1,
+            "active": true
+          }
+        ]
+      },
+      "events": [
+        {
+          "order": 1,
+          "action": "fail",
+          "link_id": "BD"
+        }
+      ],
+      "observation": {
+        "stage": "after_failure_before_convergence",
+        "capture": "immediately after processing the failure event",
+        "observable": [
+          "physical topology",
+          "router routing tables",
+          "inactive-hop inconsistencies",
+          "pending events",
+          "run_id",
+          "step"
+        ]
+      },
+      "hidden_ground_truth": {
+        "cause": "Physical link BD failed.",
+        "failed_links": [
+          "BD"
+        ]
+      },
+      "expected_diagnosis": {
+        "status": "single_link_failure",
+        "failed_links": [
+          "BD"
+        ],
+        "partitioned": false,
+        "unreachable_pairs": 0,
+        "notes": "The graph remains connected through alternate paths; transient stale routes may still traverse BD."
+      },
+      "replay_steps": [
+        "Load the topology.",
+        "POST /api/simulation/start with {link_id: BD, action: fail}.",
+        "Capture returned run_id and step, then query /api/analysis/connectivity and /api/analysis/reconvergence before running to idle.",
+        "POST /api/simulation/run and capture the converged snapshot."
+      ]
+    },
+    {
+      "id": "P3-QA-03",
+      "name": "복수 링크 장애 및 네트워크 분할",
+      "fault_type": "multiple_link_failure_partition",
+      "initial_topology": {
+        "routers": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "links": [
+          {
+            "id": "AB",
+            "source": "A",
+            "target": "B",
+            "cost": 1,
+            "active": true
+          },
+          {
+            "id": "AC",
+            "source": "A",
+            "target": "C",
+            "cost": 2,
+            "active": true
+          },
+          {
+            "id": "CD",
+            "source": "C",
+            "target": "D",
+            "cost": 1,
+            "active": true
+          },
+          {
+            "id": "BD",
+            "source": "B",
+            "target": "D",
+            "cost": 1,
+            "active": true
+          }
+        ]
+      },
+      "events": [
+        {
+          "order": 1,
+          "action": "fail",
+          "link_id": "AB"
+        },
+        {
+          "order": 2,
+          "action": "fail",
+          "link_id": "CD"
+        }
+      ],
+      "observation": {
+        "stage": "after_both_failures_converged",
+        "observable": [
+          "active topology",
+          "connected components",
+          "reachable/unreachable pair counts",
+          "recovery candidates"
+        ]
+      },
+      "hidden_ground_truth": {
+        "cause": "Links AB and CD failed in sequence.",
+        "failed_links": [
+          "AB",
+          "CD"
+        ]
+      },
+      "expected_diagnosis": {
+        "status": "multiple_link_failure",
+        "failed_links": [
+          "AB",
+          "CD"
+        ],
+        "partitioned": true,
+        "components": [
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "D"
+          ]
+        ],
+        "reachable_pairs": 2,
+        "unreachable_pairs": 4
+      },
+      "replay_steps": [
+        "Load the topology.",
+        "Fail AB, then fail CD in that order.",
+        "POST /api/simulation/run.",
+        "Capture connectivity, critical-link and recovery reports."
+      ]
+    },
+    {
+      "id": "P3-QA-04",
+      "name": "복구 효과 0인 대체 링크",
+      "fault_type": "zero_marginal_recovery_benefit",
+      "initial_topology": {
+        "routers": [
+          "A",
+          "B",
+          "C"
+        ],
+        "links": [
+          {
+            "id": "AB",
+            "source": "A",
+            "target": "B",
+            "cost": 1,
+            "active": true
+          },
+          {
+            "id": "BC",
+            "source": "B",
+            "target": "C",
+            "cost": 1,
+            "active": true
+          },
+          {
+            "id": "AC",
+            "source": "A",
+            "target": "C",
+            "cost": 5,
+            "active": false
+          }
+        ]
+      },
+      "events": [],
+      "observation": {
+        "stage": "initial_converged",
+        "observable": [
+          "active topology",
+          "inactive links",
+          "recovery candidates",
+          "shortest path costs"
+        ]
+      },
+      "hidden_ground_truth": {
+        "cause": "AC is inactive, but A-C already has a lower-cost path A-B-C (cost 2).",
+        "failed_links": [
+          "AC"
+        ]
+      },
+      "expected_diagnosis": {
+        "status": "inactive_redundant_link",
+        "recommended_link": null,
+        "candidate_effect": {
+          "link_id": "AC",
+          "newly_reachable_pairs": 0,
+          "total_path_cost_reduction": 0,
+          "has_immediate_benefit": false
+        }
+      },
+      "replay_steps": [
+        "Install the custom topology with AC inactive.",
+        "Capture step 0.",
+        "Query /api/analysis/recovery and /api/analysis/connectivity."
+      ]
+    },
+    {
+      "id": "P3-QA-05",
+      "name": "복구 효과 비가산성",
+      "fault_type": "non_additive_sequential_recovery",
+      "initial_topology": {
+        "routers": [
+          "A",
+          "B",
+          "X",
+          "C",
+          "D"
+        ],
+        "links": [
+          {
+            "id": "AB",
+            "source": "A",
+            "target": "B",
+            "cost": 1,
+            "active": true
+          },
+          {
+            "id": "CD",
+            "source": "C",
+            "target": "D",
+            "cost": 1,
+            "active": true
+          },
+          {
+            "id": "BX",
+            "source": "B",
+            "target": "X",
+            "cost": 1,
+            "active": false
+          },
+          {
+            "id": "XC",
+            "source": "X",
+            "target": "C",
+            "cost": 1,
+            "active": false
+          }
+        ]
+      },
+      "events": [
+        {
+          "order": 1,
+          "action": "recover",
+          "link_id": "BX"
+        },
+        {
+          "order": 2,
+          "action": "recover",
+          "link_id": "XC"
+        }
+      ],
+      "observation": {
+        "stage": "before_and_after_each_recovery",
+        "observable": [
+          "connected components",
+          "reachable pair counts",
+          "one-step recovery candidate scores"
+        ]
+      },
+      "hidden_ground_truth": {
+        "cause": "Two failed bridge links separate AB and CD groups; recovery benefits depend on the prior recovery.",
+        "failed_links": [
+          "BX",
+          "XC"
+        ]
+      },
+      "expected_diagnosis": {
+        "status": "sequential_recovery",
+        "before_recovery": {
+          "BX_newly_reachable_pairs": 2,
+          "XC_newly_reachable_pairs": 2
+        },
+        "after_BX_recovery": {
+          "XC_newly_reachable_pairs": 6
+        },
+        "notes": "Marginal gains are not additive; recompute after each action."
+      },
+      "replay_steps": [
+        "Install topology with BX and XC inactive.",
+        "Capture one-step recovery scores at baseline.",
+        "Recover BX and run to idle; capture again.",
+        "Recover XC and run to idle; capture final state."
+      ]
+    },
+    {
+      "id": "P3-QA-06",
+      "name": "복구 효과 동점 후보",
+      "fault_type": "tied_recovery_candidates",
+      "initial_topology": {
+        "routers": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "links": [
+          {
+            "id": "AB",
+            "source": "A",
+            "target": "B",
+            "cost": 1,
+            "active": false
+          },
+          {
+            "id": "AC",
+            "source": "A",
+            "target": "C",
+            "cost": 2,
+            "active": true
+          },
+          {
+            "id": "CD",
+            "source": "C",
+            "target": "D",
+            "cost": 1,
+            "active": true
+          },
+          {
+            "id": "BD",
+            "source": "B",
+            "target": "D",
+            "cost": 1,
+            "active": false
+          }
+        ]
+      },
+      "events": [],
+      "observation": {
+        "stage": "initial_converged",
+        "observable": [
+          "inactive links",
+          "connected components",
+          "recovery candidate ranks"
+        ]
+      },
+      "hidden_ground_truth": {
+        "cause": "Two inactive links AB and BD can each reconnect the two current components.",
+        "failed_links": [
+          "AB",
+          "BD"
+        ]
+      },
+      "expected_diagnosis": {
+        "status": "multiple_link_failure",
+        "recommended_link": "AB",
+        "candidates": [
+          {
+            "link_id": "AB",
+            "newly_reachable_pairs": 4,
+            "impact_rank": 1
+          },
+          {
+            "link_id": "BD",
+            "newly_reachable_pairs": 4,
+            "impact_rank": 1
+          }
+        ],
+        "notes": "Impact is tied; link ID order is the deterministic tie-break."
+      },
+      "replay_steps": [
+        "Install the topology with AB and BD inactive.",
+        "Capture step 0.",
+        "Query /api/analysis/recovery and verify both candidates have equal impact."
+      ]
+    },
+    {
+      "id": "P3-QA-07",
+      "name": "완전 분리 및 고립 라우터",
+      "fault_type": "complete_partition",
+      "initial_topology": {
+        "routers": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "links": [
+          {
+            "id": "AB",
+            "source": "A",
+            "target": "B",
+            "cost": 1,
+            "active": false
+          },
+          {
+            "id": "AC",
+            "source": "A",
+            "target": "C",
+            "cost": 1,
+            "active": false
+          },
+          {
+            "id": "CD",
+            "source": "C",
+            "target": "D",
+            "cost": 1,
+            "active": false
+          }
+        ]
+      },
+      "events": [],
+      "observation": {
+        "stage": "initial_converged",
+        "observable": [
+          "physical components",
+          "isolated routers",
+          "reachable pair counts",
+          "recovery candidates"
+        ]
+      },
+      "hidden_ground_truth": {
+        "cause": "All physical links are down; all four routers are isolated.",
+        "failed_links": [
+          "AB",
+          "AC",
+          "CD"
+        ]
+      },
+      "expected_diagnosis": {
+        "status": "fully_partitioned",
+        "partitioned": true,
+        "components": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ],
+        "reachable_pairs": 0,
+        "unreachable_pairs": 6
+      },
+      "replay_steps": [
+        "Install the custom topology with every link inactive.",
+        "Capture step 0.",
+        "Query connectivity and recovery analyses."
+      ]
+    }
+  ]
+}
