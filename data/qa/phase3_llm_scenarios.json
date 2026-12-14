@@ -470,12 +470,12 @@
         "candidates": [
           {
             "link_id": "AB",
-            "newly_reachable_pairs": 4,
+            "newly_reachable_pairs": 3,
             "impact_rank": 1
           },
           {
             "link_id": "BD",
-            "newly_reachable_pairs": 4,
+            "newly_reachable_pairs": 3,
             "impact_rank": 1
           }
         ],
