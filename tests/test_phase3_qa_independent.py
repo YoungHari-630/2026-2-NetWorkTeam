@@ -1,5 +1,9 @@
-"""Independent Phase 3 QA oracles (not reusing the production Dijkstra routine)."""
+"""Independent Phase 3 QA oracles and replay checks.
 
+These tests compare production analysis with a separate Floyd-Warshall
+implementation and replay event sequences through the real SimulationService.
+They do not use mocks or claim LLM evaluation.
+"""
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -8,7 +12,18 @@ from backend.analysis import (
     all_pairs_shortest_costs,
     connectivity_analysis,
     critical_link_analysis,
+    reconvergence_metrics_from_snapshot,
     recovery_priority_analysis,
+    routing_consistency,
+)
+from backend.simulation.service import SimulationService
+
+
+SCENARIO_FILE = (
+    Path(__file__).resolve().parents[1]
+    / "data"
+    / "qa"
+    / "phase3_llm_scenarios.json"
 )
 
 
@@ -47,6 +62,51 @@ def _floyd_warshall(topology):
         for i, source in enumerate(ids)
         for target in ids[i + 1 :]
     }
+
+
+def _load_scenarios():
+    payload = json.loads(SCENARIO_FILE.read_text(encoding="utf-8"))
+    assert payload["schema_version"] == "1.1"
+    return payload["scenarios"]
+
+
+def _capture(service):
+    snapshot = service.snapshot()
+    topology = snapshot["topology"]
+    connectivity = connectivity_analysis(topology)
+    connectivity["routing_consistency"] = routing_consistency(
+        topology, snapshot["routing_tables"]
+    )
+    return {
+        "snapshot": snapshot,
+        "connectivity": connectivity,
+        "critical_links": critical_link_analysis(topology),
+        "recovery": recovery_priority_analysis(topology),
+        "reconvergence": reconvergence_metrics_from_snapshot(snapshot),
+    }
+
+
+def _replay_scenario(scenario):
+    service = SimulationService()
+    topology = {
+        "routers": [{"id": router_id} for router_id in scenario["initial_topology"]["routers"]],
+        "links": deepcopy(scenario["initial_topology"]["links"]),
+    }
+    service.set_topology(topology)
+    captures = {"initial": _capture(service)}
+
+    for event in scenario["events"]:
+        service.change_link(event["link_id"], event["action"])
+        label = f"after_event_{event['order']:02d}"
+        captures[f"{label}_immediate"] = _capture(service)
+        service.run()
+        captures[f"{label}_converged"] = _capture(service)
+
+    return service, captures
+
+
+def _candidate_map(report):
+    return {row["link_id"]: row for row in report["candidates"]}
 
 
 def test_all_pairs_costs_match_independent_floyd_warshall():
@@ -97,17 +157,95 @@ def test_unreachable_pairs_are_none_not_infinite_or_sentinel():
     }
 
 
-def test_llm_scenario_recovery_expectations_match_independent_analysis():
-    scenario_file = Path(__file__).resolve().parents[1] / "data" / "qa" / "phase3_llm_scenarios.json"
-    payload = json.loads(scenario_file.read_text(encoding="utf-8"))
-    scenario = next(row for row in payload["scenarios"] if row["id"] == "P3-QA-06")
-    topology = {
-        "routers": [{"id": router} for router in scenario["initial_topology"]["routers"]],
-        "links": scenario["initial_topology"]["links"],
-    }
-    actual = recovery_priority_analysis(topology)
-    actual_by_id = {row["link_id"]: row for row in actual["candidates"]}
-    expected = {row["link_id"]: row["newly_reachable_pairs"]
-                for row in scenario["expected_diagnosis"]["candidates"]}
-    assert {link_id: row["newly_reachable_pairs"] for link_id, row in actual_by_id.items()} == expected
-    assert actual["recommended_link"] == scenario["expected_diagnosis"]["recommended_link"]
+def test_all_eight_scenario_event_sequences_replay_without_invalid_transitions():
+    scenarios = _load_scenarios()
+    assert len(scenarios) == 8
+    for scenario in scenarios:
+        service, captures = _replay_scenario(scenario)
+        assert len(captures) == 1 + 2 * len(scenario["events"])
+        assert captures["initial"]["snapshot"]["step"] == 0
+        for capture in captures.values():
+            json.dumps(capture["connectivity"])
+            json.dumps(capture["critical_links"])
+            json.dumps(capture["recovery"])
+            assert capture["snapshot"]["run_id"]
+            assert isinstance(capture["snapshot"]["step"], int)
+        assert service.snapshot()["preset"] == "custom"
+
+
+def test_scenario_01_healthy_and_scenario_02_alternate_path():
+    scenarios = {row["id"]: row for row in _load_scenarios()}
+    _, healthy = _replay_scenario(scenarios["P3-QA-01"])
+    assert healthy["initial"]["connectivity"]["partitioned"] is False
+    assert healthy["initial"]["connectivity"]["unreachable_pairs"] == 0
+
+    _, alternate = _replay_scenario(scenarios["P3-QA-02"])
+    after_failure = alternate["after_event_01_converged"]["connectivity"]
+    assert after_failure["partitioned"] is False
+    assert after_failure["unreachable_pairs"] == 0
+
+
+def test_scenario_03_multiple_failures_partition_into_two_pairs():
+    scenario = next(row for row in _load_scenarios() if row["id"] == "P3-QA-03")
+    _, captures = _replay_scenario(scenario)
+    report = captures["after_event_02_converged"]["connectivity"]
+    components = {frozenset(row["router_ids"]) for row in report["components"]}
+    assert components == {frozenset(("A", "C")), frozenset(("B", "D"))}
+    assert report["reachable_pairs"] == 2
+    assert report["unreachable_pairs"] == 4
+
+
+def test_scenario_04_zero_benefit_candidate_is_retained():
+    scenario = next(row for row in _load_scenarios() if row["id"] == "P3-QA-04")
+    _, captures = _replay_scenario(scenario)
+    candidates = _candidate_map(captures["after_event_01_converged"]["recovery"])
+    assert candidates["AC"]["newly_reachable_pairs"] == 0
+    assert candidates["AC"]["total_path_cost_reduction"] == 0
+    assert candidates["AC"]["has_immediate_benefit"] is False
+
+
+def test_scenario_05_recovery_marginal_benefit_is_non_additive():
+    scenario = next(row for row in _load_scenarios() if row["id"] == "P3-QA-05")
+    _, captures = _replay_scenario(scenario)
+    before = _candidate_map(captures["after_event_02_converged"]["recovery"])
+    assert before["BX"]["newly_reachable_pairs"] == 2
+    assert before["XC"]["newly_reachable_pairs"] == 2
+
+    after_bx = _candidate_map(captures["after_event_03_converged"]["recovery"])
+    assert after_bx["XC"]["newly_reachable_pairs"] == 6
+    assert captures["after_event_04_converged"]["connectivity"]["unreachable_pairs"] == 0
+
+
+def test_scenario_06_equal_recovery_candidates_have_deterministic_tie_break():
+    scenario = next(row for row in _load_scenarios() if row["id"] == "P3-QA-06")
+    _, captures = _replay_scenario(scenario)
+    report = captures["after_event_02_converged"]["recovery"]
+    candidates = _candidate_map(report)
+    assert candidates["AB"]["newly_reachable_pairs"] == 3
+    assert candidates["BD"]["newly_reachable_pairs"] == 3
+    assert candidates["AB"]["impact_rank"] == candidates["BD"]["impact_rank"] == 1
+    assert report["recommended_link"] == "AB"
+
+
+def test_scenario_07_all_routers_are_isolated():
+    scenario = next(row for row in _load_scenarios() if row["id"] == "P3-QA-07")
+    _, captures = _replay_scenario(scenario)
+    report = captures["after_event_03_converged"]["connectivity"]
+    assert report["component_count"] == 4
+    assert report["reachable_pairs"] == 0
+    assert report["unreachable_pairs"] == 6
+
+
+def test_scenario_08_zero_benefit_remains_zero_after_other_recovery():
+    scenario = next(row for row in _load_scenarios() if row["id"] == "P3-QA-08")
+    _, captures = _replay_scenario(scenario)
+    before = _candidate_map(captures["after_event_02_converged"]["recovery"])
+    assert before["CD"]["newly_reachable_pairs"] == 3
+    assert before["AC"]["newly_reachable_pairs"] == 0
+    after = captures["after_event_03_converged"]
+    assert after["connectivity"]["reachable_pairs"] == 6
+    assert after["recovery"]["recommended_link"] is None
+    candidate = _candidate_map(after["recovery"])["AC"]
+    assert candidate["newly_reachable_pairs"] == 0
+    assert candidate["total_path_cost_reduction"] == 0
+    assert candidate["has_immediate_benefit"] is False

@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0",
-  "purpose": "ROLE 5 pre-evaluation scenario specifications. These are not captured simulator outputs and not LLM results.",
+  "schema_version": "1.1",
+  "purpose": "Replayable Phase 3 QA scenario specifications. The companion replay script captures real simulator observations; this file itself is expected/ground-truth metadata, not captured output or LLM results.",
   "source_commit": "29aea29aa123557cdb20e5255a771c3bea9a8ef5",
   "scenarios": [
     {
@@ -282,18 +282,34 @@
             "source": "A",
             "target": "C",
             "cost": 5,
-            "active": false
+            "active": true
           }
         ]
       },
-      "events": [],
+      "events": [
+        {
+          "order": 1,
+          "action": "fail",
+          "link_id": "AC"
+        }
+      ],
       "observation": {
-        "stage": "initial_converged",
+        "stage": "after_AC_failure_after_convergence",
+        "checkpoints": [
+          {
+            "after_event_count": 1,
+            "label": "after_AC_failure",
+            "capture": "immediately after failure event and again after event queue drains"
+          }
+        ],
         "observable": [
-          "active topology",
-          "inactive links",
+          "router LSDBs",
+          "routing tables",
+          "convergence status",
+          "inactive link reports",
           "recovery candidates",
-          "shortest path costs"
+          "run_id",
+          "step"
         ]
       },
       "hidden_ground_truth": {
@@ -313,9 +329,10 @@
         }
       },
       "replay_steps": [
-        "Install the custom topology with AC inactive.",
-        "Capture step 0.",
-        "Query /api/analysis/recovery and /api/analysis/connectivity."
+        "Install the all-active A-B-C triangle with AC cost 5.",
+        "Fail AC using POST /api/simulation/start.",
+        "Capture the immediate state, then POST /api/simulation/run and capture again.",
+        "Query /api/analysis/recovery; AC must remain a zero-benefit candidate because A-B-C costs 2."
       ]
     },
     {
@@ -350,35 +367,64 @@
             "source": "B",
             "target": "X",
             "cost": 1,
-            "active": false
+            "active": true
           },
           {
             "id": "XC",
             "source": "X",
             "target": "C",
             "cost": 1,
-            "active": false
+            "active": true
           }
         ]
       },
       "events": [
         {
           "order": 1,
-          "action": "recover",
+          "action": "fail",
           "link_id": "BX"
         },
         {
           "order": 2,
+          "action": "fail",
+          "link_id": "XC"
+        },
+        {
+          "order": 3,
+          "action": "recover",
+          "link_id": "BX"
+        },
+        {
+          "order": 4,
           "action": "recover",
           "link_id": "XC"
         }
       ],
       "observation": {
-        "stage": "before_and_after_each_recovery",
+        "stage": "after_two_failures_and_each_sequential_recovery",
+        "checkpoints": [
+          {
+            "after_event_count": 2,
+            "label": "before_any_recovery",
+            "expected": "BX and XC each add 2 reachable pairs when evaluated alone"
+          },
+          {
+            "after_event_count": 3,
+            "label": "after_BX_recovery",
+            "expected": "XC marginal benefit increases to 6 reachable pairs"
+          },
+          {
+            "after_event_count": 4,
+            "label": "after_XC_recovery",
+            "expected": "network is fully connected"
+          }
+        ],
         "observable": [
-          "connected components",
-          "reachable pair counts",
-          "one-step recovery candidate scores"
+          "physical connectivity reports",
+          "inactive link IDs",
+          "recovery candidate scores",
+          "run_id",
+          "step"
         ]
       },
       "hidden_ground_truth": {
@@ -400,10 +446,11 @@
         "notes": "Marginal gains are not additive; recompute after each action."
       },
       "replay_steps": [
-        "Install topology with BX and XC inactive.",
-        "Capture one-step recovery scores at baseline.",
-        "Recover BX and run to idle; capture again.",
-        "Recover XC and run to idle; capture final state."
+        "Install the five-router graph with all four links active.",
+        "Fail BX, then fail XC; after each action capture the immediate response and the converged response.",
+        "Before recovery, query /api/analysis/recovery and record both candidates' marginal gains.",
+        "Recover BX, drain the event queue, and query recovery priority again; XC should now gain 6 pairs.",
+        "Recover XC, drain the queue, and capture the final connected topology."
       ]
     },
     {
@@ -423,7 +470,7 @@
             "source": "A",
             "target": "B",
             "cost": 1,
-            "active": false
+            "active": true
           },
           {
             "id": "AC",
@@ -444,17 +491,38 @@
             "source": "B",
             "target": "D",
             "cost": 1,
-            "active": false
+            "active": true
           }
         ]
       },
-      "events": [],
+      "events": [
+        {
+          "order": 1,
+          "action": "fail",
+          "link_id": "AB"
+        },
+        {
+          "order": 2,
+          "action": "fail",
+          "link_id": "BD"
+        }
+      ],
       "observation": {
-        "stage": "initial_converged",
+        "stage": "after_both_failures_converged",
+        "checkpoints": [
+          {
+            "after_event_count": 2,
+            "label": "two_equal_recovery_candidates"
+          }
+        ],
         "observable": [
-          "inactive links",
+          "inactive link IDs",
           "connected components",
-          "recovery candidate ranks"
+          "reachable pair counts",
+          "recovery candidate scores",
+          "deterministic tie-break",
+          "run_id",
+          "step"
         ]
       },
       "hidden_ground_truth": {
@@ -482,9 +550,10 @@
         "notes": "Impact is tied; link ID order is the deterministic tie-break."
       },
       "replay_steps": [
-        "Install the topology with AB and BD inactive.",
-        "Capture step 0.",
-        "Query /api/analysis/recovery and verify both candidates have equal impact."
+        "Install the all-active four-router graph.",
+        "Fail AB, then fail BD in that order; drain the event queue after each action.",
+        "Query /api/analysis/recovery.",
+        "Verify AB and BD each reconnect 3 pairs, share impact_rank 1, and AB is recommended by link-ID tie-break."
       ]
     },
     {
@@ -504,32 +573,56 @@
             "source": "A",
             "target": "B",
             "cost": 1,
-            "active": false
+            "active": true
           },
           {
             "id": "AC",
             "source": "A",
             "target": "C",
             "cost": 1,
-            "active": false
+            "active": true
           },
           {
             "id": "CD",
             "source": "C",
             "target": "D",
             "cost": 1,
-            "active": false
+            "active": true
           }
         ]
       },
-      "events": [],
+      "events": [
+        {
+          "order": 1,
+          "action": "fail",
+          "link_id": "AB"
+        },
+        {
+          "order": 2,
+          "action": "fail",
+          "link_id": "AC"
+        },
+        {
+          "order": 3,
+          "action": "fail",
+          "link_id": "CD"
+        }
+      ],
       "observation": {
-        "stage": "initial_converged",
+        "stage": "after_all_three_failures_converged",
+        "checkpoints": [
+          {
+            "after_event_count": 3,
+            "label": "four_isolated_routers"
+          }
+        ],
         "observable": [
-          "physical components",
+          "physical connected components",
           "isolated routers",
-          "reachable pair counts",
-          "recovery candidates"
+          "reachable/unreachable pair counts",
+          "recovery candidates",
+          "run_id",
+          "step"
         ]
       },
       "hidden_ground_truth": {
@@ -561,9 +654,137 @@
         "unreachable_pairs": 6
       },
       "replay_steps": [
-        "Install the custom topology with every link inactive.",
-        "Capture step 0.",
-        "Query connectivity and recovery analyses."
+        "Install the all-active four-router chain/branch topology.",
+        "Fail AB, AC, and CD in that order, draining the event queue after each action.",
+        "Query /api/analysis/connectivity and /api/analysis/recovery.",
+        "Verify four singleton components, zero reachable pairs, and six unreachable pairs."
+      ]
+    },
+    {
+      "id": "P3-QA-08",
+      "name": "다른 링크 복구 후에도 0점인 후보 유지",
+      "fault_type": "zero_marginal_recovery_persists_after_other_recovery",
+      "initial_topology": {
+        "routers": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "links": [
+          {
+            "id": "AB",
+            "source": "A",
+            "target": "B",
+            "cost": 1,
+            "active": true
+          },
+          {
+            "id": "BC",
+            "source": "B",
+            "target": "C",
+            "cost": 1,
+            "active": true
+          },
+          {
+            "id": "AC",
+            "source": "A",
+            "target": "C",
+            "cost": 5,
+            "active": true
+          },
+          {
+            "id": "CD",
+            "source": "C",
+            "target": "D",
+            "cost": 1,
+            "active": true
+          }
+        ]
+      },
+      "events": [
+        {
+          "order": 1,
+          "action": "fail",
+          "link_id": "AC"
+        },
+        {
+          "order": 2,
+          "action": "fail",
+          "link_id": "CD"
+        },
+        {
+          "order": 3,
+          "action": "recover",
+          "link_id": "CD"
+        }
+      ],
+      "observation": {
+        "stage": "before_and_after_CD_recovery",
+        "checkpoints": [
+          {
+            "after_event_count": 2,
+            "label": "before_CD_recovery",
+            "expected": "CD reconnects 3 pairs; AC has zero reachability and cost benefit"
+          },
+          {
+            "after_event_count": 3,
+            "label": "after_CD_recovery",
+            "expected": "all 6 pairs are reachable; AC remains zero-benefit and is not recommended"
+          }
+        ],
+        "observable": [
+          "physical connectivity reports",
+          "inactive link IDs",
+          "recovery candidate scores",
+          "shortest path costs",
+          "run_id",
+          "step"
+        ]
+      },
+      "hidden_ground_truth": {
+        "cause": "AC is a cost-5 direct link while A-B-C costs 2. CD is the only failed link that currently disconnects D. After CD is restored, AC still cannot improve reachability or shortest-path cost.",
+        "failed_links": [
+          "AC",
+          "CD"
+        ]
+      },
+      "expected_diagnosis": {
+        "status": "zero_marginal_recovery_persists",
+        "before_CD_recovery": {
+          "recommended_link": "CD",
+          "candidates": [
+            {
+              "link_id": "CD",
+              "newly_reachable_pairs": 3,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "AC",
+              "newly_reachable_pairs": 0,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": false
+            }
+          ]
+        },
+        "after_CD_recovery": {
+          "reachable_pairs": 6,
+          "recommended_link": null,
+          "candidate": {
+            "link_id": "AC",
+            "newly_reachable_pairs": 0,
+            "total_path_cost_reduction": 0,
+            "has_immediate_benefit": false
+          }
+        },
+        "notes": "Restoring another link must not make an already dominated high-cost link appear beneficial."
+      },
+      "replay_steps": [
+        "Install the all-active A-B-C-D graph with AC cost 5 and the A-B-C path cost 2.",
+        "Fail AC, then fail CD; drain the event queue after each action.",
+        "Query /api/analysis/recovery and record CD as beneficial and AC as zero-benefit.",
+        "Recover CD and drain the event queue.",
+        "Query /api/analysis/connectivity and /api/analysis/recovery again; verify AC remains at zero and recommended_link is null."
       ]
     }
   ]
