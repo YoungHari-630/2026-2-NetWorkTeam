@@ -64,6 +64,8 @@ node --check frontend/diagnosis.js
 
 재수렴 성능 지표, 연결성, 핵심 링크와 복구 우선순위 분석은 [분석 계층 문서](docs/analysis/README.md)에 있습니다. `python -m backend.analysis.demo`로 실행해 볼 수 있습니다. 예산이 있는 다단계 복구 계획(정적 순위, 동적 탐욕, 완전 탐색) 비교는 [복구 계획 문서](docs/analysis/recovery-planning.md)를 보고 `python -m backend.analysis.recovery_planning_demo`로 실행합니다.
 
+독립 QA의 8개 시나리오는 `python -m scripts.replay_phase3_qa_scenarios --output-dir <출력 폴더>`로 재생합니다. 재생 JSON에는 장애를 드러내는 정보가 있어 QA와 운영자 검증에 사용합니다. 실제 LLM 블라인드 평가의 모델 입력은 기존 진단 관측 필터에서 생성합니다. [QA 재현 및 입력 범위](docs/qa/PHASE3_FINAL_QA_REPORT.md#실제-시뮬레이터-재생)
+
 ## 구성과 팀 기여
 
 팀 역할 기록: ROLE 1은 백엔드·API·통합, ROLE 2는 Dijkstra와 OSPF 엔진, ROLE 3은 브라우저 UI·시각화, ROLE 4는 수동 Kimi 진단·비교 평가를 담당합니다. 역할별 구현·검증 경위는 아래 보고서에 보존했습니다.

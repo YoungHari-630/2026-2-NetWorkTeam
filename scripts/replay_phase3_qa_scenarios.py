@@ -1,8 +1,9 @@
 """Replay Phase 3 QA scenarios through the real OSPF SimulationService.
 
-Generated files contain simulator observations and deterministic analysis
-reports only. Hidden ground truth and expected diagnoses are intentionally
-excluded so the files can be handed to ROLE 4 as model inputs without leakage.
+Generated files support QA and operator verification. Scenario labels,
+triggering events, and analysis reports can reveal the fault even though
+the explicit answer fields are omitted. Use the diagnosis observation
+filter to prepare inputs for a blind model evaluation.
 """
 from __future__ import annotations
 

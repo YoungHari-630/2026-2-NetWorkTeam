@@ -56,12 +56,14 @@ P3-QA-06의 두 복구 후보 기대값은 독립 연결 요소 계산상 각각
 
 실행 명령:
 
-- \`python scripts/replay_phase3_qa_scenarios.py\`
-- \`python scripts/replay_phase3_qa_scenarios.py --scenario-id P3-QA-05 --scenario-id P3-QA-08\`
+- `python -m scripts.replay_phase3_qa_scenarios`
+- `python -m scripts.replay_phase3_qa_scenarios --scenario-id P3-QA-05 --scenario-id P3-QA-08`
 
-기본 출력 위치는 \`data/qa/replays/\`다. 출력에는 시뮬레이터 관측값, \`run_id\`/\`step\`, 네 분석 보고서가 들어간다. 실제 원인과 기대 답안은 출력 파일에 포함하지 않아 평가 입력에 정답이 섞이지 않도록 했다.
+기본 출력 위치는 `data/qa/replays/`다. 출력에는 시뮬레이터 관측값, `run_id`·`step`, 네 분석 보고서와 재생 메타데이터가 들어간다.
 
-**중요:** 이 세션에서는 스크립트를 실행하지 않았다. 따라서 현재 저장소에 실제 재생 캡처가 생성되었다고 주장하지 않는다. ROLE 4는 스크립트 실행으로 생성된 캡처만 실제 시뮬레이터 관측 데이터로 사용해야 한다. 시나리오 JSON의 기대 답안, Mock 응답, 합성 응답은 실제 LLM 성능 데이터가 아니다.
+**QA 및 운영자 검증 전용.** 재생 JSON은 명시적인 정답 필드를 생략하지만 `fault_type`, `scenario_name`, `triggering_event`, 링크 후보와 분석 결과를 통해 장애 정답을 드러낼 수 있다. 재생 JSON과 공개 시나리오 원본을 실제 LLM 블라인드 평가 입력으로 직접 사용해서는 안 된다. 모델 입력은 지정된 체크포인트와 관측 수준에서 기존 ROLE 4 관측 필터가 발행한 프롬프트로 준비한다. 실제 시뮬레이터의 재생 출력, Mock 응답, 실제 모델 응답은 출처를 구분해 기록한다.
+
+원래 PR 작성 시점의 테스트·재생 상태는 미실행이었다. 2026년 12월 15일 로컬 통합 검증에서 전체 테스트와 8개 시나리오 재생을 실행했다.
 
 기존 QA 데이터 20건의 직전 분류(REPLAY_VERIFIED 2, UNSUPPORTED 16, INCONSISTENT 2, 평가 적격 0)는 인계 명세를 인용한 것이다. 원본 20건을 이번 작업에서 다시 실행하거나 개별 원인을 재분류하지 않았다.
 
@@ -91,7 +93,7 @@ ROLE 3 변경이 통합된 이후 브라우저에서 수행한다. 현재는 계
 - [ ] 기본 토폴로지에서 장애/복구/Reset 재현
 - [ ] 네 분석 API 네 경로 직접 호출 및 결과 확인
 - [ ] \`python -m backend.analysis.demo\` 실행
-- [ ] \`python scripts/replay_phase3_qa_scenarios.py\` 실행 및 출력 보존
+- [ ] `python -m scripts.replay_phase3_qa_scenarios` 실행 및 QA용 출력 보존
 - [ ] API Key 없이 시뮬레이션·분석·규칙 진단 기본 기능 실행
 - [ ] Kimi 수동 웹 진단과 Mock 개발 테스트의 출처 필드 구분
 - [ ] 실제 Kimi 응답만 LLM 성능 평가 데이터로 집계
