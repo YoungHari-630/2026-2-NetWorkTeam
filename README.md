@@ -62,7 +62,7 @@ node --check frontend/diagnosis.js
 
 브라우저 점검 결과는 [UI 테스트 기록](docs/ui-test.md)에 있습니다. 엔진만 실행해 보려면 `python -m backend.ospf.demo`를 사용합니다.
 
-재수렴 성능 지표, 연결성, 핵심 링크와 복구 우선순위 분석은 [분석 계층 문서](docs/analysis/README.md)에 있습니다. `python -m backend.analysis.demo`로 실행해 볼 수 있습니다.
+재수렴 성능 지표, 연결성, 핵심 링크와 복구 우선순위 분석은 [분석 계층 문서](docs/analysis/README.md)에 있습니다. `python -m backend.analysis.demo`로 실행해 볼 수 있습니다. 예산이 있는 다단계 복구 계획(정적 순위, 동적 탐욕, 완전 탐색) 비교는 [복구 계획 문서](docs/analysis/recovery-planning.md)를 보고 `python -m backend.analysis.recovery_planning_demo`로 실행합니다.
 
 ## 구성과 팀 기여
 
