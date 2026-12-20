@@ -13,9 +13,27 @@ Ping Pong 팀의 교육용 링크 상태 라우팅 시뮬레이터입니다. 브
 | 현재·과거 단계 Snapshot, Next/Play/Pause | 서버 이벤트와 연동 |
 | `POST /api/route` | 기존 물리 토폴로지 Dijkstra 계산 유지 |
 | Phase 3 분석 API | 재수렴, 물리 연결성·라우팅 일관성, 취약 링크, 단일 링크 복구 추천. [연동 계약](docs/api-contract.md#phase-3-분석-api) |
+| 순차 복구 최적화 | 복구 예산 기반 정적 순위·동적 탐욕·완전 탐색 비교. Python 모듈과 CLI로 실행 (HTTP API·UI는 제안 단계, [복구 계획 문서](docs/analysis/recovery-planning.md)) |
 | Kimi 진단 | 수동 웹 모드(관측 필터·프롬프트 복사·JSON 응답 검증·추가 조회·비교·결과 저장)와 Kimi Code 멤버십을 이용한 Method B/C 자동 수집 스크립트 |
 
 시뮬레이션은 단일 영역 OSPF의 교육용 모델입니다. 실제 OSPF 패킷, LSA age/checksum, 인접성 협상은 구현하지 않습니다. 시작 시 각 연결 요소의 LSDB는 수렴한 상태입니다. 자세한 규칙은 [엔진 설명](docs/ospf/README.md), 엔드포인트와 데이터 구조는 [API 계약](docs/api-contract.md)을 보세요.
+
+## 검증 빠른 가이드
+
+아래 [설치](#설치)를 마친 뒤 저장소 루트에서 실행합니다. **API Key 없이** 모두 실행되며, 오른쪽은 2026-12-21 기준 새로 clone한 저장소에서 확인한 결과입니다 (Windows·Python 3.13, Ubuntu·Python 3.14).
+
+| 확인 항목 | 명령 | 예상 결과 |
+| --- | --- | --- |
+| 전체 자동화 테스트 | `python -m pytest -q` | `246 passed` (실패 0). 경고는 외부 라이브러리의 DeprecationWarning이며 개수는 Python 버전에 따라 다름 |
+| 분석 계층 데모 | `python -m backend.analysis.demo` | 연결성·취약 링크·복구 우선순위 출력 (마지막 줄 `recover #1: BD ...`) |
+| 순차 복구 300개 시나리오 비교 | `python -m backend.analysis.recovery_planning_demo` | 출력 JSON의 `matches_optimal_score`가 정적 순위 **249**, 동적 탐욕 **282**, 완전 탐색 **300** |
+| 독립 QA 재실행 | `python -m scripts.replay_phase3_qa_scenarios --output-dir <임시 폴더>` | `P3-QA-01`~`P3-QA-08` 8개 시나리오, 총 40개 체크포인트 저장 |
+| Kimi 자동 수집 (키 없음) | `python -m scripts.run_kimi_agent_evaluation --check` | `Configuration error: KIMI_CODE_API_KEY is not set` 후 종료 코드 2 (정상 동작) |
+| 웹 UI | 아래 [실행](#실행)의 서버 두 개 → `http://127.0.0.1:5500/frontend/` | 우측 상단 서버 연결 표시, 링크 장애 후 점선 표시·재수렴 로그·분석 탭·진단 요청 생성 |
+
+PowerShell에서는 `python -m backend.analysis.recovery_planning_demo | Select-String matches_optimal_score`, macOS/Linux에서는 `| grep matches_optimal_score`로 벤치마크 수치만 볼 수 있습니다. QA 재실행 출력 폴더는 저장소 밖(예: `$env:TEMP\qa_replay`, `/tmp/qa_replay`)을 지정하면 작업 트리가 바뀌지 않습니다.
+
+**API Key가 필요한 부분:** 실제 Kimi 호출은 팀의 Kimi Code 멤버십 키와 Claude Code CLI가 있어야 재현됩니다. 키 없이 확인할 수 있는 것은 (1) 가짜 에이전트로 전체 수집 흐름을 검사하는 `tests/test_kimi_agent_eval.py`, (2) 2026-12-20에 수집한 **실제 Kimi 응답 원본**(`data/experiments/kimi_agent_runs/`의 `records.json`·`summary.json`), (3) 그 결과와 한계를 정리한 [Kimi 자동 진단 실험 결과](docs/diagnosis/kimi-agent-results.md)입니다. 수동 웹 방식으로 수집한 실제 Kimi 응답과 Mock 결과는 실험 수치에 포함하지 않았습니다.
 
 ## 설치
 
