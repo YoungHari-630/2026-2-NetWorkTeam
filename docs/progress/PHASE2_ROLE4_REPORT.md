@@ -14,7 +14,7 @@
 | --- | --- |
 | `SimulationService.diagnosis_capture()` | ROLE 1의 잠금 안에서 현재 실행 ID, Snapshot, 초기 기준, 라우터 LSA 관측 전이를 원자적으로 복사 |
 | `backend/diagnosis/observation.py` | ROLE 2 엔진 Snapshot을 3개 관측 수준으로 필터링하고 추가 읽기 전용 조회를 고정 시점에서 생성 |
-| `models.py`, `prompt_builder.py` | Pydantic 진단/요청 형식, 버전 `manual-v1`의 JSON 전용 Kimi 프롬프트 |
+| `models.py`, `prompt_builder.py` | Pydantic 진단/요청 형식, 버전 `manual-v1`의 JSON 전용 Kimi 프롬프트 (2026-12-20 `manual-v2`로 요청 제약 명시) |
 | `rule_based.py` | Kimi Method B와 동일한 최초 관측치를 쓰는 규칙 기반 Method A |
 | `service.py`, `evaluation.py`, `store.py` | 세션 고정, 응답·근거 검증, 물리 정답 평가, SQLite 기록과 방법·출처별 집계 |
 | `scenarios.py` | 독립 `SimulationService`를 활용한 4/8/12 라우터 개발 사례 10종 |

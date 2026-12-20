@@ -24,3 +24,6 @@ Thumbs.db
 
 # Local ROLE 4 experiment records (may contain pasted model responses)
 data/experiments/*.sqlite3*
+
+# Automated Kimi agent runs: local databases only (JSON results may be committed)
+data/experiments/**/*.sqlite3*

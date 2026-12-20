@@ -1,4 +1,4 @@
-"""Strict public JSON contracts for manual diagnosis."""
+"""Strict public JSON contracts for manual and agent-collected diagnosis."""
 
 from typing import Literal
 
@@ -71,7 +71,7 @@ class DiagnosisResponse(BaseModel):
 class ManualSubmission(BaseModel):
     model_config = ConfigDict(extra="forbid")
     method: Literal["B", "C"]
-    source: Literal["manual_kimi", "mock_test"] = "manual_kimi"
+    source: Literal["manual_kimi", "mock_test", "kimi_code_agent"] = "manual_kimi"
     raw_response: str = Field(min_length=2, max_length=100_000)
     model_name: str = Field(min_length=1, max_length=100)
     response_time_seconds: float | None = Field(default=None, ge=0)

@@ -1,8 +1,8 @@
-# ROLE 4 수동 Kimi 진단·비교 실험 가이드
+# ROLE 4 Kimi 진단·비교 실험 가이드 (수동 웹 + 자동 수집)
 
 ## 확정된 실행 방식
 
-Kimi 일반 웹 서비스 구독권만 사용한다. 공식 API Key·크레딧이 없으므로 자동 호출, Tool Calling, 웹 브라우저 우회 연동, 토큰/비용 측정은 없다. 프로그램은 관측치 추출, 프롬프트 작성, 응답 검증, 평가와 저장을 담당한다. **Kimi 웹사이트에 입력하고 응답을 가져오는 작업은 사용자가 수행한다.**
+수동 웹 방식은 Kimi 일반 웹 서비스 구독권을 사용한다. 이 방식에는 자동 호출, Tool Calling, 웹 브라우저 우회 연동, 토큰/비용 측정이 없다. 유료 Open Platform 크레딧 없이 실제 응답을 자동 수집하는 경로는 아래 [Kimi Code 에이전트 자동 수집](#kimi-code-에이전트-자동-수집)에 별도로 정리했다. 프로그램은 관측치 추출, 프롬프트 작성, 응답 검증, 평가와 저장을 담당한다. **Kimi 웹사이트에 입력하고 응답을 가져오는 작업은 사용자가 수행한다.**
 
 1. 백엔드와 프론트엔드를 실행하고 네트워크 장애·비용 변경 등을 발생시킨다. 재수렴 중 또는 완료 후 원하는 시점에 멈춘다.
 2. 진단 패널에서 관측 수준(1 충분, 2 제한, 3 불완전)을 고르고 **진단 요청 생성**을 누른다. 서버는 실행 ID, 단계, 가상 시간, 관측치, 프롬프트 버전을 고정한다.
@@ -12,7 +12,7 @@ Kimi 일반 웹 서비스 구독권만 사용한다. 공식 API Key·크레딧�
 6. 추가 정보가 필요한 경우 Kimi가 낸 `requested_observations`를 입력 칸에 붙여넣거나 전체 응답을 붙여넣고 **허용된 관측 정보 추출**을 누른다. 응답은 그 세션의 **고정 시점**에서만 생성된다. **추가 정보 복사**로 같은 Kimi 대화에 전달한다.
 7. Kimi의 최종 JSON을 붙여넣고 Method C로 검증한다. **결과 JSON/CSV 저장** 버튼은 Method A/B/C와 오류 기록을 내려받는다. 전체 완료 실험은 `/api/diagnosis/experiments/export`로 내보낼 수 있다.
 
-개발자가 만든 JSON은 반드시 **Mock · 개발 테스트 전용** 출처를 선택한다. Mock 데이터는 실제 Kimi 실험의 정확도·속도를 주장하는 데 쓰지 않는다. 현재 저장소에는 실제 Kimi 응답이 없고 실제 모델 성능 수치도 없다.
+개발자가 만든 JSON은 반드시 **Mock · 개발 테스트 전용** 출처를 선택한다. Mock 데이터는 실제 Kimi 실험의 정확도·속도를 주장하는 데 쓰지 않는다. 수동 웹 방식으로 수집한 실제 Kimi 응답은 아직 없다. 자동 수집 결과는 [Kimi 자동 진단 실험 결과](diagnosis/kimi-agent-results.md)에 있다.
 
 ## 관측 정보 정책
 
@@ -50,7 +50,19 @@ ROLE 1의 `/api/simulation/observations`는 원본 기록과 LSA가 정답을 �
 | Response Time | 사용자가 별도로 기록한 모델 응답 시간의 평균; 미입력은 N/A |
 | Total Manual Time | 사용자가 기록한 전체 복사·대화·입력 시간의 평균; 미입력은 N/A |
 
-오류 제출은 성능 정확도 분모에서 제외하고 오류 유형과 환각률에 남긴다. 집계는 Method A, B/C의 `manual_web_unverified`, B/C의 `mock_test`를 **각각 별도 그룹**으로 계산한다. 모델의 `uncertainty`는 보정된 확률이 아니다. 실제 시뮬레이터에 복구 조치를 적용해 성공을 확인하지 않았으므로 복구 성공률은 계산하지 않는다.
+오류 제출은 성능 정확도 분모에서 제외하고 오류 유형과 환각률에 남긴다. 집계는 Method A, B/C의 `manual_web_unverified`, B/C의 `kimi_code_agent`, B/C의 `mock_test`를 **각각 별도 그룹**으로 계산한다. 모델의 `uncertainty`는 보정된 확률이 아니다. 실제 시뮬레이터에 복구 조치를 적용해 성공을 확인하지 않았으므로 복구 성공률은 계산하지 않는다.
+
+## Kimi Code 에이전트 자동 수집
+
+팀이 보유한 **Kimi Code 멤버십 키**로 결제 없이 실제 Kimi 응답을 자동 수집한다. Kimi 문서는 이 키를 Claude Code 등 코딩 에이전트에서 사용하도록 안내하고, 자체 제품에서 직접 호출할 때는 Open Platform을 쓰도록 안내한다. 따라서 백엔드에 Kimi Provider를 추가하지 않고, `scripts/run_kimi_agent_evaluation.py`가 **Claude Code CLI(`claude -p`)를 Kimi Code 엔드포인트(`ANTHROPIC_BASE_URL`)로 연결**해 호출한다. 클라이언트 식별자는 변경하지 않는다.
+
+- **블라인드 격리:** 각 호출은 빈 임시 폴더에서 `--tools ""`, `--strict-mcp-config`, `--setting-sources ""`, `--disable-slash-commands`, `--no-session-persistence`로 실행한다. 에이전트는 파일·저장소·정답을 읽을 수 없고 프롬프트 텍스트만 받는다. 코딩 도우미 기본 시스템 프롬프트 대신 짧은 중립 지시문을 사용한다.
+- **동일 파이프라인:** 프롬프트, 관측 필터, 응답 검증, 평가 지표는 수동 방식과 동일한 `DiagnosisService`를 사용한다. 사례는 `scenarios.py`의 10개 개발 사례이며 각 사례마다 A(규칙)·B(최초 관측)·C(추가 관측 1회)를 기록한다.
+- **Method C 추가 조회:** B가 유효한 `requested_observations`를 냈으면 그것을 사용(`model_requested`)하고, 없거나 형식 오류이면 `recent_events`·`snapshot` 기본 요청(`fallback_default`)을 사용한다. 어떤 경로였는지 `run_log.json`에 남긴다. 호출은 상태가 없으므로 C 프롬프트에는 원래 프롬프트, B의 원문 응답, 추가 관측을 함께 넣는다.
+- **기록:** 출처는 `kimi_code_agent`로 저장한다. 에이전트 호출 자체가 실패하면 가짜 기록을 만들지 않고 `run_log.json`의 `agent_error`와 `summary.json`의 `agent_errors`에 남긴다. 응답 시간은 CLI 호출 전체의 실측 시간이다.
+- **설정:** `.env`(Git 제외)에 `KIMI_CODE_API_KEY`를 넣는다. 선택 항목은 `KIMI_CODE_BASE_URL`(기본 `https://api.kimi.ai/coding/`), `KIMI_CODE_MODEL`(기본 `kimi-for-coding`, 멤버십 등급에 따라 `k3.1-pro` 등)이다. `--check`로 키·엔드포인트·모델을 먼저 확인한다.
+
+한계: 응답은 Claude Code 하네스를 거친 Kimi 응답이므로 Kimi 웹 대화나 Open Platform 직접 호출과 완전히 같은 조건은 아니다. 개발 사례 수가 작아 통계적 일반화는 할 수 없다. 멤버십 빈도 제한 때문에 사례 사이에 지연(`--delay`)을 둔다. 자연어 근거의 타당성은 여전히 수동 검토 대상이다.
 
 ## 개발 사례와 최종 평가
 

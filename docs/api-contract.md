@@ -176,7 +176,7 @@ Snapshot은 `time`, `topology`, `lsdbs`, `routing_tables`, `pending_events`, `ev
 
 ## ROLE 4 수동 진단 API
 
-Kimi API 호출 엔드포인트는 없다. 모든 Kimi 입력·출력은 사용자가 웹사이트와 시뮬레이터 사이에서 직접 복사한다. `GET /api/simulation/observations`의 원본은 설명·LSA 세부 정보로 정답이 드러날 수 있으므로 프롬프트에 직접 넣지 않는다.
+Kimi API 호출 엔드포인트는 없다. 자동 수집은 서버 API가 아니라 `scripts/run_kimi_agent_evaluation.py`에서 수행한다([진단 실험 가이드](diagnosis-evaluation.md#kimi-code-에이전트-자동-수집)). 모든 Kimi 입력·출력은 사용자가 웹사이트와 시뮬레이터 사이에서 직접 복사한다. `GET /api/simulation/observations`의 원본은 설명·LSA 세부 정보로 정답이 드러날 수 있으므로 프롬프트에 직접 넣지 않는다.
 
 | Method | Path | 요청 | 응답 |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ Kimi API 호출 엔드포인트는 없다. 모든 Kimi 입력·출력은 사용�
 {"method":"B","source":"manual_kimi","model_name":"웹 UI에 표시된 모델명","raw_response":"{...}","response_time_seconds":null,"total_time_seconds":null}
 ```
 
-`source`는 `manual_kimi`(기본값) 또는 개발 검증 전용 `mock_test`다. 저장 기록의 `provider_mode`는 각각 `manual_web_unverified`, `mock_test`다. 프로그램은 사용자가 붙여넣은 문장의 실제 Kimi 출처를 인증할 수 없다. 시간을 입력하지 않으면 N/A로 저장하며 자동으로 추정하지 않는다. Method B는 추가 조회 전에, Method C는 추가 조회 후 제출한다. 한 세션에서 추가 조회는 **3회, 총 10개 요청**, 응답 제출은 오류 시도를 포함해 **4회**까지 허용한다. 한 요청 묶음은 최대 5개다.
+`source`는 `manual_kimi`(기본값), 개발 검증 전용 `mock_test`, 자동 수집 스크립트 전용 `kimi_code_agent`다. 저장 기록의 `provider_mode`는 각각 `manual_web_unverified`, `mock_test`, `kimi_code_agent`다. 프로그램은 사용자가 붙여넣은 문장의 실제 Kimi 출처를 인증할 수 없다. 시간을 입력하지 않으면 N/A로 저장하며 자동으로 추정하지 않는다. Method B는 추가 조회 전에, Method C는 추가 조회 후 제출한다. 한 세션에서 추가 조회는 **3회, 총 10개 요청**, 응답 제출은 오류 시도를 포함해 **4회**까지 허용한다. 한 요청 묶음은 최대 5개다.
 
 표준 응답 JSON의 필수 필드는 `case_id`(진단 세션 ID), `diagnosis_status`(`FAULT_DETECTED`·`NO_FAULT`·`INSUFFICIENT_EVIDENCE`), `fault_type`, `suspected_router_ids`, `suspected_link_ids`, `alternative_hypotheses`, `evidence_references`, `explanation`, `uncertainty`, `missing_information`, `requested_observations`, `recommended_actions`다. `fault_type`은 `NO_FAULT`, `LINK_FAILURE`, `MULTIPLE_LINK_FAILURES`, `LINK_COST_CHANGE`, `LINK_RECOVERY`, `NETWORK_PARTITION`, `LSDB_INCONSISTENCY`, `UNKNOWN` 중 하나다. `INSUFFICIENT_EVIDENCE`는 `UNKNOWN`을 사용한다. `requested_observations` 항목은 `lsdb`, `routing_table`, `link_status`, `path_cost`, `reachability`, `recent_events`, `snapshot` 중 읽기 전용 종류와 필요한 ID만 허용한다.
 
