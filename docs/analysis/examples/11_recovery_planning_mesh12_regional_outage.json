@@ -1,0 +1,1312 @@
+{
+  "scenario": "mesh12_regional_outage",
+  "description": "mesh12 with six failed links around DJN/DGU/GWJ",
+  "input": {
+    "routers": [
+      {
+        "id": "Seoul"
+      },
+      {
+        "id": "Incheon"
+      },
+      {
+        "id": "Suwon"
+      },
+      {
+        "id": "Chuncheon"
+      },
+      {
+        "id": "Daejeon"
+      },
+      {
+        "id": "Cheongju"
+      },
+      {
+        "id": "Jeonju"
+      },
+      {
+        "id": "Gwangju"
+      },
+      {
+        "id": "Daegu"
+      },
+      {
+        "id": "Ulsan"
+      },
+      {
+        "id": "Busan"
+      },
+      {
+        "id": "Jeju"
+      }
+    ],
+    "links": [
+      {
+        "id": "SEL-ICN",
+        "source": "Seoul",
+        "target": "Incheon",
+        "cost": 1,
+        "active": true
+      },
+      {
+        "id": "SEL-SUW",
+        "source": "Seoul",
+        "target": "Suwon",
+        "cost": 1,
+        "active": true
+      },
+      {
+        "id": "SEL-CHC",
+        "source": "Seoul",
+        "target": "Chuncheon",
+        "cost": 3,
+        "active": true
+      },
+      {
+        "id": "ICN-SUW",
+        "source": "Incheon",
+        "target": "Suwon",
+        "cost": 2,
+        "active": true
+      },
+      {
+        "id": "SUW-DJN",
+        "source": "Suwon",
+        "target": "Daejeon",
+        "cost": 4,
+        "active": false
+      },
+      {
+        "id": "SUW-CJU",
+        "source": "Suwon",
+        "target": "Cheongju",
+        "cost": 3,
+        "active": true
+      },
+      {
+        "id": "CHC-CJU",
+        "source": "Chuncheon",
+        "target": "Cheongju",
+        "cost": 5,
+        "active": true
+      },
+      {
+        "id": "CJU-DJN",
+        "source": "Cheongju",
+        "target": "Daejeon",
+        "cost": 1,
+        "active": false
+      },
+      {
+        "id": "DJN-JJU",
+        "source": "Daejeon",
+        "target": "Jeonju",
+        "cost": 2,
+        "active": false
+      },
+      {
+        "id": "DJN-DGU",
+        "source": "Daejeon",
+        "target": "Daegu",
+        "cost": 3,
+        "active": false
+      },
+      {
+        "id": "JJU-GWJ",
+        "source": "Jeonju",
+        "target": "Gwangju",
+        "cost": 2,
+        "active": true
+      },
+      {
+        "id": "GWJ-BSN",
+        "source": "Gwangju",
+        "target": "Busan",
+        "cost": 6,
+        "active": true
+      },
+      {
+        "id": "DGU-ULS",
+        "source": "Daegu",
+        "target": "Ulsan",
+        "cost": 2,
+        "active": true
+      },
+      {
+        "id": "DGU-BSN",
+        "source": "Daegu",
+        "target": "Busan",
+        "cost": 2,
+        "active": false
+      },
+      {
+        "id": "ULS-BSN",
+        "source": "Ulsan",
+        "target": "Busan",
+        "cost": 1,
+        "active": true
+      },
+      {
+        "id": "GWJ-JEJ",
+        "source": "Gwangju",
+        "target": "Jeju",
+        "cost": 7,
+        "active": false
+      }
+    ]
+  },
+  "results_by_budget": {
+    "1": {
+      "analysis": "recovery_planning",
+      "budget": 1,
+      "candidate_links": [
+        "CJU-DJN",
+        "DGU-BSN",
+        "DJN-DGU",
+        "DJN-JJU",
+        "GWJ-JEJ",
+        "SUW-DJN"
+      ],
+      "initial": {
+        "router_count": 12,
+        "active_link_count": 10,
+        "inactive_link_count": 6,
+        "component_count": 4,
+        "components": [
+          {
+            "component_id": 1,
+            "size": 5,
+            "router_ids": [
+              "Seoul",
+              "Incheon",
+              "Suwon",
+              "Chuncheon",
+              "Cheongju"
+            ]
+          },
+          {
+            "component_id": 2,
+            "size": 1,
+            "router_ids": [
+              "Daejeon"
+            ]
+          },
+          {
+            "component_id": 3,
+            "size": 5,
+            "router_ids": [
+              "Jeonju",
+              "Gwangju",
+              "Daegu",
+              "Ulsan",
+              "Busan"
+            ]
+          },
+          {
+            "component_id": 4,
+            "size": 1,
+            "router_ids": [
+              "Jeju"
+            ]
+          }
+        ],
+        "partitioned": true,
+        "isolated_routers": [
+          "Daejeon",
+          "Jeju"
+        ],
+        "total_pairs": 66,
+        "reachable_pairs": 20,
+        "unreachable_pairs": 46,
+        "connectivity_ratio": 0.30303030303030304
+      },
+      "objective": {
+        "maximize": [
+          "newly_reachable_pairs (vs. the initial topology)",
+          "total_path_cost_reduction (pairs reachable initially and finally, initial cost - final cost)"
+        ],
+        "tie_breaks": [
+          "earlier connectivity recovery: higher reachable_pairs after step 1, then step 2, ... (a shorter plan keeps its final value)",
+          "fewer recovered links",
+          "lexicographically smaller link-ID sequence"
+        ],
+        "recovery_cost": "1 per recovered link"
+      },
+      "limitations": [
+        "Static ranking and dynamic greedy are heuristics; dynamic greedy is not always optimal (see the documented counterexample).",
+        "Exhaustive search is exponential and is only run when the number of candidate sets is within max_exhaustive_evaluations; otherwise it is skipped and reported as such, never truncated silently.",
+        "Links are undirected with fixed positive costs; costs do not change during the plan and no new failure happens during recovery.",
+        "Every recovery has the same unit cost; real repair time, crew or geography are not modeled.",
+        "Benefits are measured on the physical topology (Dijkstra); OSPF reconvergence time after each recovery is not part of the objective.",
+        "computation_time_ms is measured wall-clock time on the machine running the analysis and varies between runs."
+      ],
+      "comparison": [
+        {
+          "strategy": "dynamic_greedy",
+          "plan": [
+            "CJU-DJN"
+          ],
+          "recovered_link_count": 1,
+          "newly_reachable_pairs": 5,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 25,
+          "final_connectivity_ratio": 0.3787878787878788,
+          "reachable_pairs_by_step": [
+            25
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 11.328,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 1
+        },
+        {
+          "strategy": "exhaustive_search",
+          "plan": [
+            "CJU-DJN"
+          ],
+          "recovered_link_count": 1,
+          "newly_reachable_pairs": 5,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 25,
+          "final_connectivity_ratio": 0.3787878787878788,
+          "reachable_pairs_by_step": [
+            25
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 21.98,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 2
+        },
+        {
+          "strategy": "static_ranking",
+          "plan": [
+            "CJU-DJN"
+          ],
+          "recovered_link_count": 1,
+          "newly_reachable_pairs": 5,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 25,
+          "final_connectivity_ratio": 0.3787878787878788,
+          "reachable_pairs_by_step": [
+            25
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 11.518,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 3
+        }
+      ],
+      "best_strategy": "dynamic_greedy",
+      "strategies": {
+        "static_ranking": {
+          "plan": [
+            "CJU-DJN"
+          ],
+          "recovered_link_count": 1,
+          "initial": {
+            "reachable_pairs": 20,
+            "connectivity_ratio": 0.30303030303030304,
+            "component_count": 4
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "CJU-DJN",
+              "source_router": "Cheongju",
+              "target_router": "Daejeon",
+              "reachable_pairs": 25,
+              "connectivity_ratio": 0.3787878787878788,
+              "component_count": 3,
+              "marginal_newly_reachable_pairs": 5,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 5,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 25,
+            "connectivity_ratio": 0.3787878787878788,
+            "component_count": 3,
+            "newly_reachable_pairs": 5,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "static_ranking",
+          "budget": 1,
+          "initial_ranking": [
+            {
+              "link_id": "CJU-DJN",
+              "rank": 1,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "DJN-DGU",
+              "rank": 2,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "DJN-JJU",
+              "rank": 3,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "GWJ-JEJ",
+              "rank": 4,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "SUW-DJN",
+              "rank": 5,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "DGU-BSN",
+              "rank": 6,
+              "newly_reachable_pairs": 0,
+              "total_path_cost_reduction": 3,
+              "has_immediate_benefit": true
+            }
+          ],
+          "stop_reason": "budget_reached",
+          "computation_time_ms": 11.518
+        },
+        "dynamic_greedy": {
+          "plan": [
+            "CJU-DJN"
+          ],
+          "recovered_link_count": 1,
+          "initial": {
+            "reachable_pairs": 20,
+            "connectivity_ratio": 0.30303030303030304,
+            "component_count": 4
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "CJU-DJN",
+              "source_router": "Cheongju",
+              "target_router": "Daejeon",
+              "reachable_pairs": 25,
+              "connectivity_ratio": 0.3787878787878788,
+              "component_count": 3,
+              "marginal_newly_reachable_pairs": 5,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 5,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 25,
+            "connectivity_ratio": 0.3787878787878788,
+            "component_count": 3,
+            "newly_reachable_pairs": 5,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "dynamic_greedy",
+          "budget": 1,
+          "decisions": [
+            {
+              "step": 1,
+              "selected_link": "CJU-DJN",
+              "candidates_evaluated": 6,
+              "expected_newly_reachable_pairs": 5,
+              "expected_path_cost_reduction": 0
+            }
+          ],
+          "stop_reason": "budget_reached",
+          "computation_time_ms": 11.328
+        },
+        "exhaustive_search": {
+          "plan": [
+            "CJU-DJN"
+          ],
+          "recovered_link_count": 1,
+          "initial": {
+            "reachable_pairs": 20,
+            "connectivity_ratio": 0.30303030303030304,
+            "component_count": 4
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "CJU-DJN",
+              "source_router": "Cheongju",
+              "target_router": "Daejeon",
+              "reachable_pairs": 25,
+              "connectivity_ratio": 0.3787878787878788,
+              "component_count": 3,
+              "marginal_newly_reachable_pairs": 5,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 5,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 25,
+            "connectivity_ratio": 0.3787878787878788,
+            "component_count": 3,
+            "newly_reachable_pairs": 5,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "exhaustive_search",
+          "budget": 1,
+          "candidate_link_count": 6,
+          "search_space_sets": 7,
+          "max_evaluations": 2000,
+          "status": "completed",
+          "optimal_set_count": 5,
+          "orderings_tried": 5,
+          "order_exact": true,
+          "computation_time_ms": 21.98
+        }
+      }
+    },
+    "2": {
+      "analysis": "recovery_planning",
+      "budget": 2,
+      "candidate_links": [
+        "CJU-DJN",
+        "DGU-BSN",
+        "DJN-DGU",
+        "DJN-JJU",
+        "GWJ-JEJ",
+        "SUW-DJN"
+      ],
+      "initial": {
+        "router_count": 12,
+        "active_link_count": 10,
+        "inactive_link_count": 6,
+        "component_count": 4,
+        "components": [
+          {
+            "component_id": 1,
+            "size": 5,
+            "router_ids": [
+              "Seoul",
+              "Incheon",
+              "Suwon",
+              "Chuncheon",
+              "Cheongju"
+            ]
+          },
+          {
+            "component_id": 2,
+            "size": 1,
+            "router_ids": [
+              "Daejeon"
+            ]
+          },
+          {
+            "component_id": 3,
+            "size": 5,
+            "router_ids": [
+              "Jeonju",
+              "Gwangju",
+              "Daegu",
+              "Ulsan",
+              "Busan"
+            ]
+          },
+          {
+            "component_id": 4,
+            "size": 1,
+            "router_ids": [
+              "Jeju"
+            ]
+          }
+        ],
+        "partitioned": true,
+        "isolated_routers": [
+          "Daejeon",
+          "Jeju"
+        ],
+        "total_pairs": 66,
+        "reachable_pairs": 20,
+        "unreachable_pairs": 46,
+        "connectivity_ratio": 0.30303030303030304
+      },
+      "objective": {
+        "maximize": [
+          "newly_reachable_pairs (vs. the initial topology)",
+          "total_path_cost_reduction (pairs reachable initially and finally, initial cost - final cost)"
+        ],
+        "tie_breaks": [
+          "earlier connectivity recovery: higher reachable_pairs after step 1, then step 2, ... (a shorter plan keeps its final value)",
+          "fewer recovered links",
+          "lexicographically smaller link-ID sequence"
+        ],
+        "recovery_cost": "1 per recovered link"
+      },
+      "limitations": [
+        "Static ranking and dynamic greedy are heuristics; dynamic greedy is not always optimal (see the documented counterexample).",
+        "Exhaustive search is exponential and is only run when the number of candidate sets is within max_exhaustive_evaluations; otherwise it is skipped and reported as such, never truncated silently.",
+        "Links are undirected with fixed positive costs; costs do not change during the plan and no new failure happens during recovery.",
+        "Every recovery has the same unit cost; real repair time, crew or geography are not modeled.",
+        "Benefits are measured on the physical topology (Dijkstra); OSPF reconvergence time after each recovery is not part of the objective.",
+        "computation_time_ms is measured wall-clock time on the machine running the analysis and varies between runs."
+      ],
+      "comparison": [
+        {
+          "strategy": "dynamic_greedy",
+          "plan": [
+            "CJU-DJN",
+            "DJN-DGU"
+          ],
+          "recovered_link_count": 2,
+          "newly_reachable_pairs": 35,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 55,
+          "final_connectivity_ratio": 0.8333333333333334,
+          "reachable_pairs_by_step": [
+            25,
+            55
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 21.267,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 1
+        },
+        {
+          "strategy": "exhaustive_search",
+          "plan": [
+            "CJU-DJN",
+            "DJN-DGU"
+          ],
+          "recovered_link_count": 2,
+          "newly_reachable_pairs": 35,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 55,
+          "final_connectivity_ratio": 0.8333333333333334,
+          "reachable_pairs_by_step": [
+            25,
+            55
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 47.266,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 2
+        },
+        {
+          "strategy": "static_ranking",
+          "plan": [
+            "CJU-DJN",
+            "DJN-DGU"
+          ],
+          "recovered_link_count": 2,
+          "newly_reachable_pairs": 35,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 55,
+          "final_connectivity_ratio": 0.8333333333333334,
+          "reachable_pairs_by_step": [
+            25,
+            55
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 12.674,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 3
+        }
+      ],
+      "best_strategy": "dynamic_greedy",
+      "strategies": {
+        "static_ranking": {
+          "plan": [
+            "CJU-DJN",
+            "DJN-DGU"
+          ],
+          "recovered_link_count": 2,
+          "initial": {
+            "reachable_pairs": 20,
+            "connectivity_ratio": 0.30303030303030304,
+            "component_count": 4
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "CJU-DJN",
+              "source_router": "Cheongju",
+              "target_router": "Daejeon",
+              "reachable_pairs": 25,
+              "connectivity_ratio": 0.3787878787878788,
+              "component_count": 3,
+              "marginal_newly_reachable_pairs": 5,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 5,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            },
+            {
+              "step": 2,
+              "link_id": "DJN-DGU",
+              "source_router": "Daejeon",
+              "target_router": "Daegu",
+              "reachable_pairs": 55,
+              "connectivity_ratio": 0.8333333333333334,
+              "component_count": 2,
+              "marginal_newly_reachable_pairs": 30,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 35,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 55,
+            "connectivity_ratio": 0.8333333333333334,
+            "component_count": 2,
+            "newly_reachable_pairs": 35,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "static_ranking",
+          "budget": 2,
+          "initial_ranking": [
+            {
+              "link_id": "CJU-DJN",
+              "rank": 1,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "DJN-DGU",
+              "rank": 2,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "DJN-JJU",
+              "rank": 3,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "GWJ-JEJ",
+              "rank": 4,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "SUW-DJN",
+              "rank": 5,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "DGU-BSN",
+              "rank": 6,
+              "newly_reachable_pairs": 0,
+              "total_path_cost_reduction": 3,
+              "has_immediate_benefit": true
+            }
+          ],
+          "stop_reason": "budget_reached",
+          "computation_time_ms": 12.674
+        },
+        "dynamic_greedy": {
+          "plan": [
+            "CJU-DJN",
+            "DJN-DGU"
+          ],
+          "recovered_link_count": 2,
+          "initial": {
+            "reachable_pairs": 20,
+            "connectivity_ratio": 0.30303030303030304,
+            "component_count": 4
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "CJU-DJN",
+              "source_router": "Cheongju",
+              "target_router": "Daejeon",
+              "reachable_pairs": 25,
+              "connectivity_ratio": 0.3787878787878788,
+              "component_count": 3,
+              "marginal_newly_reachable_pairs": 5,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 5,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            },
+            {
+              "step": 2,
+              "link_id": "DJN-DGU",
+              "source_router": "Daejeon",
+              "target_router": "Daegu",
+              "reachable_pairs": 55,
+              "connectivity_ratio": 0.8333333333333334,
+              "component_count": 2,
+              "marginal_newly_reachable_pairs": 30,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 35,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 55,
+            "connectivity_ratio": 0.8333333333333334,
+            "component_count": 2,
+            "newly_reachable_pairs": 35,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "dynamic_greedy",
+          "budget": 2,
+          "decisions": [
+            {
+              "step": 1,
+              "selected_link": "CJU-DJN",
+              "candidates_evaluated": 6,
+              "expected_newly_reachable_pairs": 5,
+              "expected_path_cost_reduction": 0
+            },
+            {
+              "step": 2,
+              "selected_link": "DJN-DGU",
+              "candidates_evaluated": 5,
+              "expected_newly_reachable_pairs": 30,
+              "expected_path_cost_reduction": 0
+            }
+          ],
+          "stop_reason": "budget_reached",
+          "computation_time_ms": 21.267
+        },
+        "exhaustive_search": {
+          "plan": [
+            "CJU-DJN",
+            "DJN-DGU"
+          ],
+          "recovered_link_count": 2,
+          "initial": {
+            "reachable_pairs": 20,
+            "connectivity_ratio": 0.30303030303030304,
+            "component_count": 4
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "CJU-DJN",
+              "source_router": "Cheongju",
+              "target_router": "Daejeon",
+              "reachable_pairs": 25,
+              "connectivity_ratio": 0.3787878787878788,
+              "component_count": 3,
+              "marginal_newly_reachable_pairs": 5,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 5,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            },
+            {
+              "step": 2,
+              "link_id": "DJN-DGU",
+              "source_router": "Daejeon",
+              "target_router": "Daegu",
+              "reachable_pairs": 55,
+              "connectivity_ratio": 0.8333333333333334,
+              "component_count": 2,
+              "marginal_newly_reachable_pairs": 30,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 35,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 55,
+            "connectivity_ratio": 0.8333333333333334,
+            "component_count": 2,
+            "newly_reachable_pairs": 35,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "exhaustive_search",
+          "budget": 2,
+          "candidate_link_count": 6,
+          "search_space_sets": 22,
+          "max_evaluations": 2000,
+          "status": "completed",
+          "optimal_set_count": 4,
+          "orderings_tried": 8,
+          "order_exact": true,
+          "computation_time_ms": 47.266
+        }
+      }
+    },
+    "3": {
+      "analysis": "recovery_planning",
+      "budget": 3,
+      "candidate_links": [
+        "CJU-DJN",
+        "DGU-BSN",
+        "DJN-DGU",
+        "DJN-JJU",
+        "GWJ-JEJ",
+        "SUW-DJN"
+      ],
+      "initial": {
+        "router_count": 12,
+        "active_link_count": 10,
+        "inactive_link_count": 6,
+        "component_count": 4,
+        "components": [
+          {
+            "component_id": 1,
+            "size": 5,
+            "router_ids": [
+              "Seoul",
+              "Incheon",
+              "Suwon",
+              "Chuncheon",
+              "Cheongju"
+            ]
+          },
+          {
+            "component_id": 2,
+            "size": 1,
+            "router_ids": [
+              "Daejeon"
+            ]
+          },
+          {
+            "component_id": 3,
+            "size": 5,
+            "router_ids": [
+              "Jeonju",
+              "Gwangju",
+              "Daegu",
+              "Ulsan",
+              "Busan"
+            ]
+          },
+          {
+            "component_id": 4,
+            "size": 1,
+            "router_ids": [
+              "Jeju"
+            ]
+          }
+        ],
+        "partitioned": true,
+        "isolated_routers": [
+          "Daejeon",
+          "Jeju"
+        ],
+        "total_pairs": 66,
+        "reachable_pairs": 20,
+        "unreachable_pairs": 46,
+        "connectivity_ratio": 0.30303030303030304
+      },
+      "objective": {
+        "maximize": [
+          "newly_reachable_pairs (vs. the initial topology)",
+          "total_path_cost_reduction (pairs reachable initially and finally, initial cost - final cost)"
+        ],
+        "tie_breaks": [
+          "earlier connectivity recovery: higher reachable_pairs after step 1, then step 2, ... (a shorter plan keeps its final value)",
+          "fewer recovered links",
+          "lexicographically smaller link-ID sequence"
+        ],
+        "recovery_cost": "1 per recovered link"
+      },
+      "limitations": [
+        "Static ranking and dynamic greedy are heuristics; dynamic greedy is not always optimal (see the documented counterexample).",
+        "Exhaustive search is exponential and is only run when the number of candidate sets is within max_exhaustive_evaluations; otherwise it is skipped and reported as such, never truncated silently.",
+        "Links are undirected with fixed positive costs; costs do not change during the plan and no new failure happens during recovery.",
+        "Every recovery has the same unit cost; real repair time, crew or geography are not modeled.",
+        "Benefits are measured on the physical topology (Dijkstra); OSPF reconvergence time after each recovery is not part of the objective.",
+        "computation_time_ms is measured wall-clock time on the machine running the analysis and varies between runs."
+      ],
+      "comparison": [
+        {
+          "strategy": "dynamic_greedy",
+          "plan": [
+            "CJU-DJN",
+            "DJN-DGU",
+            "GWJ-JEJ"
+          ],
+          "recovered_link_count": 3,
+          "newly_reachable_pairs": 46,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 66,
+          "final_connectivity_ratio": 1.0,
+          "reachable_pairs_by_step": [
+            25,
+            55,
+            66
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 28.571,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 1
+        },
+        {
+          "strategy": "exhaustive_search",
+          "plan": [
+            "CJU-DJN",
+            "DJN-DGU",
+            "GWJ-JEJ"
+          ],
+          "recovered_link_count": 3,
+          "newly_reachable_pairs": 46,
+          "total_path_cost_reduction": 0,
+          "final_reachable_pairs": 66,
+          "final_connectivity_ratio": 1.0,
+          "reachable_pairs_by_step": [
+            25,
+            55,
+            66
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 81.076,
+          "matches_optimal_score": true,
+          "reachability_gap_to_optimal": 0,
+          "cost_reduction_gap_to_optimal": 0,
+          "rank": 2
+        },
+        {
+          "strategy": "static_ranking",
+          "plan": [
+            "CJU-DJN",
+            "DJN-DGU",
+            "DJN-JJU"
+          ],
+          "recovered_link_count": 3,
+          "newly_reachable_pairs": 35,
+          "total_path_cost_reduction": 10,
+          "final_reachable_pairs": 55,
+          "final_connectivity_ratio": 0.8333333333333334,
+          "reachable_pairs_by_step": [
+            25,
+            55,
+            55
+          ],
+          "unnecessary_recoveries": [],
+          "computation_time_ms": 13.993,
+          "matches_optimal_score": false,
+          "reachability_gap_to_optimal": 11,
+          "cost_reduction_gap_to_optimal": -10,
+          "rank": 3
+        }
+      ],
+      "best_strategy": "dynamic_greedy",
+      "strategies": {
+        "static_ranking": {
+          "plan": [
+            "CJU-DJN",
+            "DJN-DGU",
+            "DJN-JJU"
+          ],
+          "recovered_link_count": 3,
+          "initial": {
+            "reachable_pairs": 20,
+            "connectivity_ratio": 0.30303030303030304,
+            "component_count": 4
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "CJU-DJN",
+              "source_router": "Cheongju",
+              "target_router": "Daejeon",
+              "reachable_pairs": 25,
+              "connectivity_ratio": 0.3787878787878788,
+              "component_count": 3,
+              "marginal_newly_reachable_pairs": 5,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 5,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            },
+            {
+              "step": 2,
+              "link_id": "DJN-DGU",
+              "source_router": "Daejeon",
+              "target_router": "Daegu",
+              "reachable_pairs": 55,
+              "connectivity_ratio": 0.8333333333333334,
+              "component_count": 2,
+              "marginal_newly_reachable_pairs": 30,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 35,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            },
+            {
+              "step": 3,
+              "link_id": "DJN-JJU",
+              "source_router": "Daejeon",
+              "target_router": "Jeonju",
+              "reachable_pairs": 55,
+              "connectivity_ratio": 0.8333333333333334,
+              "component_count": 2,
+              "marginal_newly_reachable_pairs": 0,
+              "marginal_path_cost_reduction": 130,
+              "cumulative_newly_reachable_pairs": 35,
+              "cumulative_path_cost_reduction": 10,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 55,
+            "connectivity_ratio": 0.8333333333333334,
+            "component_count": 2,
+            "newly_reachable_pairs": 35,
+            "total_path_cost_reduction": 10
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "static_ranking",
+          "budget": 3,
+          "initial_ranking": [
+            {
+              "link_id": "CJU-DJN",
+              "rank": 1,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "DJN-DGU",
+              "rank": 2,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "DJN-JJU",
+              "rank": 3,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "GWJ-JEJ",
+              "rank": 4,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "SUW-DJN",
+              "rank": 5,
+              "newly_reachable_pairs": 5,
+              "total_path_cost_reduction": 0,
+              "has_immediate_benefit": true
+            },
+            {
+              "link_id": "DGU-BSN",
+              "rank": 6,
+              "newly_reachable_pairs": 0,
+              "total_path_cost_reduction": 3,
+              "has_immediate_benefit": true
+            }
+          ],
+          "stop_reason": "budget_reached",
+          "computation_time_ms": 13.993
+        },
+        "dynamic_greedy": {
+          "plan": [
+            "CJU-DJN",
+            "DJN-DGU",
+            "GWJ-JEJ"
+          ],
+          "recovered_link_count": 3,
+          "initial": {
+            "reachable_pairs": 20,
+            "connectivity_ratio": 0.30303030303030304,
+            "component_count": 4
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "CJU-DJN",
+              "source_router": "Cheongju",
+              "target_router": "Daejeon",
+              "reachable_pairs": 25,
+              "connectivity_ratio": 0.3787878787878788,
+              "component_count": 3,
+              "marginal_newly_reachable_pairs": 5,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 5,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            },
+            {
+              "step": 2,
+              "link_id": "DJN-DGU",
+              "source_router": "Daejeon",
+              "target_router": "Daegu",
+              "reachable_pairs": 55,
+              "connectivity_ratio": 0.8333333333333334,
+              "component_count": 2,
+              "marginal_newly_reachable_pairs": 30,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 35,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            },
+            {
+              "step": 3,
+              "link_id": "GWJ-JEJ",
+              "source_router": "Gwangju",
+              "target_router": "Jeju",
+              "reachable_pairs": 66,
+              "connectivity_ratio": 1.0,
+              "component_count": 1,
+              "marginal_newly_reachable_pairs": 11,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 46,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 66,
+            "connectivity_ratio": 1.0,
+            "component_count": 1,
+            "newly_reachable_pairs": 46,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "dynamic_greedy",
+          "budget": 3,
+          "decisions": [
+            {
+              "step": 1,
+              "selected_link": "CJU-DJN",
+              "candidates_evaluated": 6,
+              "expected_newly_reachable_pairs": 5,
+              "expected_path_cost_reduction": 0
+            },
+            {
+              "step": 2,
+              "selected_link": "DJN-DGU",
+              "candidates_evaluated": 5,
+              "expected_newly_reachable_pairs": 30,
+              "expected_path_cost_reduction": 0
+            },
+            {
+              "step": 3,
+              "selected_link": "GWJ-JEJ",
+              "candidates_evaluated": 4,
+              "expected_newly_reachable_pairs": 11,
+              "expected_path_cost_reduction": 0
+            }
+          ],
+          "stop_reason": "budget_reached",
+          "computation_time_ms": 28.571
+        },
+        "exhaustive_search": {
+          "plan": [
+            "CJU-DJN",
+            "DJN-DGU",
+            "GWJ-JEJ"
+          ],
+          "recovered_link_count": 3,
+          "initial": {
+            "reachable_pairs": 20,
+            "connectivity_ratio": 0.30303030303030304,
+            "component_count": 4
+          },
+          "steps": [
+            {
+              "step": 1,
+              "link_id": "CJU-DJN",
+              "source_router": "Cheongju",
+              "target_router": "Daejeon",
+              "reachable_pairs": 25,
+              "connectivity_ratio": 0.3787878787878788,
+              "component_count": 3,
+              "marginal_newly_reachable_pairs": 5,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 5,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            },
+            {
+              "step": 2,
+              "link_id": "DJN-DGU",
+              "source_router": "Daejeon",
+              "target_router": "Daegu",
+              "reachable_pairs": 55,
+              "connectivity_ratio": 0.8333333333333334,
+              "component_count": 2,
+              "marginal_newly_reachable_pairs": 30,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 35,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            },
+            {
+              "step": 3,
+              "link_id": "GWJ-JEJ",
+              "source_router": "Gwangju",
+              "target_router": "Jeju",
+              "reachable_pairs": 66,
+              "connectivity_ratio": 1.0,
+              "component_count": 1,
+              "marginal_newly_reachable_pairs": 11,
+              "marginal_path_cost_reduction": 0,
+              "cumulative_newly_reachable_pairs": 46,
+              "cumulative_path_cost_reduction": 0,
+              "useful": true
+            }
+          ],
+          "final": {
+            "reachable_pairs": 66,
+            "connectivity_ratio": 1.0,
+            "component_count": 1,
+            "newly_reachable_pairs": 46,
+            "total_path_cost_reduction": 0
+          },
+          "unnecessary_recoveries": [],
+          "strategy": "exhaustive_search",
+          "budget": 3,
+          "candidate_link_count": 6,
+          "search_space_sets": 42,
+          "max_evaluations": 2000,
+          "status": "completed",
+          "optimal_set_count": 4,
+          "orderings_tried": 24,
+          "order_exact": true,
+          "computation_time_ms": 81.076
+        }
+      }
+    }
+  }
+}

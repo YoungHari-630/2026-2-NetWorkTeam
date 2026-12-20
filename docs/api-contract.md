@@ -57,6 +57,8 @@ Snapshot은 `time`, `topology`, `lsdbs`, `routing_tables`, `pending_events`, `ev
 
 ## Phase 3 분석 API
 
+순차 복구 전략은 Python 분석 모듈과 CLI에서 실행할 수 있다. `GET /api/analysis/recovery-plan`의 제안 형식은 별도 명세에 있다. 현재 HTTP 분석 계약은 아래 네 경로를 제공한다. [순차 복구 실행 및 제안 계약](analysis/recovery-planning.md)
+
 | Method | Endpoint | 요청 파라미터 | 성공 결과 |
 | --- | --- | --- | --- |
 | GET | `/api/analysis/reconvergence` | 없음 | 현재 실행의 OSPF 재수렴 에피소드와 통계 |

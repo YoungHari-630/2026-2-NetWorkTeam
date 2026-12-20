@@ -3,12 +3,13 @@
 
 const I18N = {
   ko: {
-    title: "라우팅 경로 시뮬레이터", brand: "라우팅 경로 시뮬레이터",
-    eyebrow: "OSPF 네트워크 실습", heading: "최단 경로를 확인해 보세요",
-    description: "출발지와 도착지를 고르고 경로를 계산하세요. 선을 선택하면 링크 장애와 복구도 시험할 수 있습니다.",
+    title: "라우팅 시뮬레이터", brand: "라우팅 시뮬레이터",
+    sectionNav: "섹션", navSimulator: "시뮬레이션", navAnalysis: "네트워크 분석", navTools: "고급 도구",
+    eyebrow: "OSPF 실습", heading: "라우팅 시뮬레이터",
+    description: "경로를 계산하고, 링크가 끊어졌을 때 네트워크가 어떻게 바뀌는지 살펴보세요.",
     topology: "기본 네트워크", routerCountChip: "라우터 4개", graphTitle: "네트워크 연결",
     graphHelp: "숫자는 각 링크의 비용입니다. 비용이 낮을수록 우선 경로가 됩니다.",
-    fit: "맞춤", graphAria: "라우터와 링크를 표시한 네트워크 그래프",
+    fit: "맞춤", zoomIn: "확대", zoomOut: "축소", graphAria: "라우터와 링크를 표시한 네트워크 그래프",
     loadingGraph: "네트워크를 불러오는 중입니다.", legendAria: "그래프 범례",
     legendConnected: "연결됨", legendFailed: "장애", legendRoute: "계산된 경로",
     routerMetric: "라우터", linksMetric: "사용 가능한 링크", selectLinkHint: "링크 선을 눌러 선택하세요.",
@@ -17,9 +18,9 @@ const I18N = {
     resultTitle: "계산 결과", costLabel: "총 비용", pathLabel: "최단 경로",
     initialPath: "계산 버튼을 누르면 경로가 여기에 표시됩니다.",
     initialResultNote: "예시 경로와 서버 계산 결과를 구분해 표시합니다.",
-    linkControlTitle: "링크 장애 및 복구", linkControlHelp: "그래프에서 선을 선택한 다음 상태를 바꾸세요.",
+    linkControlTitle: "링크 제어", linkControlHelp: "그래프에서 선을 선택한 다음 상태를 바꾸세요.",
     resetButton: "처음 상태로", selectedLinkLabel: "선택한 링크", noLinkSelected: "선택된 링크 없음",
-    noLinkButton: "링크를 선택하세요", controlHint: "장애가 난 링크는 회색 점선으로 표시됩니다.",
+    noLinkButton: "링크를 선택하세요", controlHint: "회색 점선은 장애 링크를 나타냅니다.",
     tableTitle: "라우팅 표", tableHelp: "라우터별 다음 경로와 비용을 표시할 영역입니다.",
     comingSoon: "추가 예정", tableIcon: "표", tablePlaceholder: "라우팅 표는 다음 단계에서 연결합니다.",
     statusTitle: "네트워크 상태", activeLinks: "활성 링크", failedLinks: "장애 링크",
@@ -33,7 +34,7 @@ const I18N = {
     graphErrorStatus: "그래프 오류", graphLibraryError: "그래프 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.",
     routerOption: "라우터 {id}", active: "활성", failed: "장애",
     selectedLinkValue: "{source} — {target} · 비용 {cost}",
-    failSelectedLink: "선택한 링크 장애 처리", restoreSelectedLink: "선택한 링크 복구",
+    failSelectedLink: "링크 장애 처리", restoreSelectedLink: "링크 복구",
     selectedLinkInstruction: "{link} 링크를 선택했습니다. 아래 버튼으로 상태를 바꿀 수 있습니다.",
     noLinkInstruction: "링크를 선택한 뒤 장애 또는 복구를 적용할 수 있습니다.",
     idle: "대기 중", waitingPath: "계산 버튼을 누르면 경로가 여기에 표시됩니다.",
@@ -57,12 +58,13 @@ const I18N = {
     resetDone: "기본 네트워크로 초기화했습니다."
   },
   en: {
-    title: "Routing Path Simulator", brand: "Routing Path Simulator",
-    eyebrow: "OSPF NETWORK LAB", heading: "Find the shortest path",
-    description: "Choose a source and destination, then calculate the route. Select a link to try a failure or recovery.",
+    title: "Routing Simulator", brand: "Routing Simulator",
+    sectionNav: "Sections", navSimulator: "Simulation", navAnalysis: "Analysis", navTools: "Advanced tools",
+    eyebrow: "OSPF Lab", heading: "Routing Simulator",
+    description: "Calculate routes and see what happens when a network link goes down.",
     topology: "Sample network", routerCountChip: "4 routers", graphTitle: "Network connections",
     graphHelp: "Numbers show link costs. Lower cost links are preferred.",
-    fit: "Fit view", graphAria: "Network graph showing routers and links",
+    fit: "Fit view", zoomIn: "Zoom in", zoomOut: "Zoom out", graphAria: "Network graph showing routers and links",
     loadingGraph: "Loading network…", legendAria: "Graph legend",
     legendConnected: "Active", legendFailed: "Failed", legendRoute: "Calculated route",
     routerMetric: "Routers", linksMetric: "Active links", selectLinkHint: "Select a link on the graph.",
@@ -71,9 +73,9 @@ const I18N = {
     resultTitle: "Result", costLabel: "Total cost", pathLabel: "Shortest path",
     initialPath: "Press the button to see the route here.",
     initialResultNote: "Example paths are labelled separately from server results.",
-    linkControlTitle: "Link failure and recovery", linkControlHelp: "Select a line on the graph, then change its state.",
+    linkControlTitle: "Link controls", linkControlHelp: "Select a line on the graph, then change its state.",
     resetButton: "Reset", selectedLinkLabel: "Selected link", noLinkSelected: "No link selected",
-    noLinkButton: "Select a link first", controlHint: "Failed links appear as gray dashed lines.",
+    noLinkButton: "Select a link first", controlHint: "Gray dashed lines mark failed links.",
     tableTitle: "Routing table", tableHelp: "Next hop and cost for each router will appear here.",
     comingSoon: "Coming soon", tableIcon: "Table", tablePlaceholder: "The routing table will be added in a later step.",
     statusTitle: "Network status", activeLinks: "Active links", failedLinks: "Failed links",
@@ -87,7 +89,7 @@ const I18N = {
     graphErrorStatus: "Graph error", graphLibraryError: "Could not load the graph library. Check your internet connection.",
     routerOption: "Router {id}", active: "Active", failed: "Failed",
     selectedLinkValue: "{source} — {target} · Cost {cost}",
-    failSelectedLink: "Fail selected link", restoreSelectedLink: "Restore selected link",
+    failSelectedLink: "Fail link", restoreSelectedLink: "Restore link",
     selectedLinkInstruction: "Selected link {link}. Use the button below to change its state.",
     noLinkInstruction: "Select a link, then choose failure or recovery.",
     idle: "Ready", waitingPath: "Press the button to see the route here.",
@@ -283,51 +285,67 @@ function createGraph() {
     container: $("cy"),
     elements: graphElements(state.topology),
     layout: { name: "preset", fit: true, padding: 54 },
-    minZoom: 0.65,
+    minZoom: 0.22,
     maxZoom: 2.1,
     style: [
       { selector: "node", style: {
-        label: "data(label)", width: 58, height: 58, "background-color": "#e8f2ee",
-        "border-width": 2, "border-color": "#177a5b", color: "#263530",
-        "font-size": 16, "font-family": "Malgun Gothic, 맑은 고딕, sans-serif", "font-weight": 500,
+        label: "data(label)", width: 60, height: 60, "background-color": "#ffffff",
+        "border-width": 1.5, "border-color": "#555555", color: "#141414",
+        "font-size": 19, "font-family": "Inter, system-ui, sans-serif", "font-weight": 700,
         "text-valign": "center", "text-halign": "center", "overlay-opacity": 0,
-        "shadow-blur": 3, "shadow-color": "#177a5b", "shadow-opacity": 0.12,
+      } },
+      { selector: "node.selected-router", style: {
+        "background-color": "#f8eaf0", "border-width": 3, "border-color": "#8a1538",
       } },
       { selector: "edge", style: {
-        width: 2, "line-color": "#788981", "curve-style": "bezier", label: "data(label)",
-        color: "#263530", "font-size": 12, "font-family": "Malgun Gothic, 맑은 고딕, sans-serif",
-        "font-weight": 500, "text-background-color": "#ffffff", "text-background-opacity": 1,
-        "text-background-padding": 5, "text-border-color": "#dce5e1", "text-border-width": 1,
-        "text-border-opacity": 1, "overlay-opacity": 0, "target-arrow-shape": "none",
+        width: 2.5, "line-color": "#666666", "curve-style": "bezier", label: "data(label)",
+        color: "#212121", "font-size": 15, "font-family": "Inter, system-ui, sans-serif",
+        "font-weight": 700, "text-background-color": "#ffffff", "text-background-opacity": 1,
+        "text-background-padding": 5, "text-background-shape": "roundrectangle",
+        "overlay-opacity": 0, "target-arrow-shape": "none",
       } },
-      { selector: "edge.inactive", style: { "line-color": "#a4ada9", "line-style": "dashed", color: "#69746f", opacity: 0.7 } },
-      { selector: "edge.selected-link", style: { "line-color": "#d78424", width: 3, "z-index": 5, color: "#7a4a14" } },
+      { selector: "edge.inactive", style: {
+        "line-color": "#676767", "line-style": "dashed", color: "#424242",
+      } },
+      { selector: "edge.selected-link", style: {
+        "line-color": "#303030", width: 4, "z-index": 5,
+      } },
+      { selector: "edge.inactive.selected-link", style: { "line-color": "#3f3f3f" } },
       { selector: "edge.route", style: {
-        "line-color": "#177a5b", width: 5, "z-index": 10, color: "#174b39",
-        "text-background-color": "#e8f4ed", "text-border-color": "#177a5b",
-        "shadow-blur": 3, "shadow-color": "#177a5b", "shadow-opacity": 0.2,
+        "line-color": "#8a1538", width: 4.5, "z-index": 10, color: "#70112e",
+        "text-background-color": "#f8eaf0",
       } },
       { selector: "node.route-node", style: {
-        "border-color": "#0f654b", "border-width": 3, "shadow-color": "#177a5b",
-        "shadow-opacity": 0.18, "shadow-blur": 4,
+        "background-color": "#f8eaf0", "border-color": "#8a1538", "border-width": 2.5,
       } },
       { selector: "edge.phase2-focus-link", style: {
-        "line-color": "#8054bd", "line-style": "dashed", width: 5, "z-index": 12,
+        "line-color": "#6737a0", "line-style": "dashed", width: 5, "z-index": 12,
       } },
       { selector: "node.phase2-focus-router", style: {
-        "border-color": "#8054bd", "border-width": 5, "shadow-color": "#8054bd",
+        "border-color": "#6737a0", "border-width": 5, "shadow-color": "#6737a0",
         "shadow-opacity": 0.4, "shadow-blur": 8,
       } },
       { selector: "edge.diagnosis-link", style: {
-        "line-color": "#c33f4c", "line-style": "solid", opacity: 1, width: 7, "z-index": 15,
+        "line-color": "#8d351b", "line-style": "solid", opacity: 1, width: 7, "z-index": 15,
       } },
       { selector: "node.diagnosis-router", style: {
-        "border-color": "#c33f4c", "border-width": 5, "shadow-color": "#c33f4c",
+        "border-color": "#8d351b", "border-width": 5, "shadow-color": "#8d351b",
         "shadow-opacity": 0.4, "shadow-blur": 8,
       } },
     ],
   });
   state.cy.on("tap", "edge", (event) => selectLink(event.target.id()));
+  const resizeObserver = new ResizeObserver(() => {
+    state.cy.resize();
+    fitGraph();
+  });
+  resizeObserver.observe($("cy"));
+}
+
+function fitGraph() {
+  if (!state.cy?.elements().length) return;
+  const padding = $("cy").clientWidth < 500 ? 32 : 54;
+  state.cy.fit(undefined, padding);
 }
 
 function renderGraph() {
@@ -335,7 +353,7 @@ function renderGraph() {
   state.cy.elements().remove();
   state.cy.add(graphElements(state.topology));
   state.cy.layout({ name: "preset", fit: false, padding: 54 }).run();
-  state.cy.fit(undefined, 54);
+  fitGraph();
   if (state.selectedLinkId && state.cy.getElementById(state.selectedLinkId).length) {
     state.cy.getElementById(state.selectedLinkId).addClass("selected-link");
   } else {
@@ -368,21 +386,23 @@ function renderCounts() {
   const total = state.topology.links.length;
   $("router-count").textContent = state.topology.routers.length;
   $("active-link-count").textContent = active + " / " + total;
-  $("summary-active").textContent = active;
   $("summary-failed").textContent = total - active;
 }
 
 function renderSelectedLink() {
   const link = state.topology.links.find((item) => item.id === state.selectedLinkId);
   const button = $("toggle-link-button");
+  $("inspect-link").value = link?.id || "";
   if (!link) {
     $("selected-link-name").textContent = t("noLinkSelected");
     $("selected-link-state").textContent = "—";
     $("selected-link-state").removeAttribute("data-active");
     $("toggle-button-label").textContent = t("noLinkButton");
+    delete button.dataset.action;
     button.disabled = true;
     return;
   }
+  button.dataset.action = link.active ? "fail" : "recover";
   $("selected-link-name").textContent = t("selectedLinkValue", { source: link.source, target: link.target, cost: link.cost });
   $("selected-link-state").textContent = link.active ? t("active") : t("failed");
   $("selected-link-state").dataset.active = String(link.active);
@@ -566,7 +586,7 @@ function bindEvents() {
     state.route = null;
     renderRoute();
   });
-  $("fit-button").addEventListener("click", () => state.cy?.fit(undefined, 54));
+  $("fit-button").addEventListener("click", fitGraph);
 }
 
 bindEvents();

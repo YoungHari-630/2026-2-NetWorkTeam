@@ -10,8 +10,11 @@ existing `connected_components()` and Dijkstra / `build_routing_table()` code.
 | `metrics.py` | Feature A: reconvergence performance metrics from the event history |
 | `connectivity.py` | Feature B: physical connectivity; routing-view consistency |
 | `resilience.py` | Feature C: critical-link ranking; Feature D (optional): one-step recovery priority |
-| `demo.py` | CLI demo; regenerates [`examples/`](examples/) |
+| `recovery_planning.py` | Extension: multi-step recovery plans (static ranking, dynamic greedy, exhaustive search) — see [`recovery-planning.md`](recovery-planning.md) |
+| `demo.py` | CLI demo; regenerates [`examples/`](examples/) 01–05 |
+| `recovery_planning_demo.py` | Recovery-planning scenarios and benchmark; regenerates examples 07–12 |
 | `tests/test_analysis.py` | 42 tests |
+| `tests/test_recovery_planning.py` | 33 tests |
 
 All functions are pure: they never modify their input, never touch a running
 `OSPFSimulator` or `SimulationService`, do not import FastAPI, and return
@@ -245,6 +248,9 @@ immediate benefit. **No link is ever recovered automatically.**
   cost benefit from further recoveries alone, because restoring links only
   shortens paths. It can still add redundancy against future failures, or
   become useful after a cost change; this analysis does not measure that.
+
+Multi-step plans under a recovery budget (static ranking, dynamic greedy,
+exhaustive search) are covered in [`recovery-planning.md`](recovery-planning.md).
 
 ## 6. Examples
 
