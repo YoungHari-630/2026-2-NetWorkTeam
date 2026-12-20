@@ -18,6 +18,16 @@ from .rule_based import diagnose
 from .store import ExperimentStore
 
 
+# Stored provenance label for each submission source. Only "kimi_code_agent"
+# records were returned programmatically by Kimi; manual records are pasted by
+# a person and cannot be authenticated by the program.
+PROVIDER_MODES = {
+    "manual_kimi": "manual_web_unverified",
+    "mock_test": "mock_test",
+    "kimi_code_agent": "kimi_code_agent",
+}
+
+
 class DiagnosisError(ValueError):
     def __init__(self, category: str, detail: str):
         super().__init__(detail)
@@ -141,7 +151,7 @@ class DiagnosisService:
                     len(session["additional"]), submission.response_time_seconds,
                     submission.total_time_seconds,
                 )
-                provider_mode = "mock_test" if submission.source == "mock_test" else "manual_web_unverified"
+                provider_mode = PROVIDER_MODES[submission.source]
                 record = self._record(session, submission.method, provider_mode,
                                       submission.model_name, raw, parsed.model_dump(), assessment, None)
                 self.store.save(record)
@@ -151,7 +161,7 @@ class DiagnosisService:
                     "ground_truth": session["ground_truth"],
                 })
             except DiagnosisError as error:
-                provider_mode = "mock_test" if submission.source == "mock_test" else "manual_web_unverified"
+                provider_mode = PROVIDER_MODES[submission.source]
                 self.store.save(self._record(session, submission.method, provider_mode,
                                              submission.model_name, raw, None, None, error.category))
                 raise

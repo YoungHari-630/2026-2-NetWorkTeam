@@ -1,0 +1,206 @@
+{
+  "meta": {
+    "run_id": "20261220T144903Z",
+    "source": "kimi_code_agent",
+    "provider_mode": "kimi_code_agent",
+    "model": "kimi-for-coding",
+    "access_path": "Claude Code CLI (tools disabled, empty workdir) -> Kimi Code endpoint",
+    "cases": [
+      "normal",
+      "single_link",
+      "multiple_links",
+      "cost_change",
+      "recovery",
+      "partition",
+      "transient_lsdb",
+      "false_report",
+      "incomplete",
+      "conflicting"
+    ],
+    "case_set": "backend.diagnosis.scenarios.DEVELOPMENT_CASES",
+    "agent_errors": 0,
+    "note": "Real Kimi responses collected automatically. Method A is the rule baseline. Natural-language evidence still requires manual review."
+  },
+  "cases": [
+    {
+      "case": "normal",
+      "session_id": "9b78c25a686542ab8116e1dddb29292b",
+      "steps": [
+        {
+          "method": "B",
+          "seconds": 14.753,
+          "validation_error": null
+        },
+        {
+          "method": "C",
+          "seconds": 3.142,
+          "validation_error": null,
+          "additional_origin": "fallback_default",
+          "additional_count": 2
+        }
+      ]
+    },
+    {
+      "case": "single_link",
+      "session_id": "e98e7fd48c23444d915d390c1a4add61",
+      "steps": [
+        {
+          "method": "B",
+          "seconds": 20.133,
+          "validation_error": null
+        },
+        {
+          "method": "C",
+          "seconds": 18.358,
+          "validation_error": null,
+          "additional_origin": "model_requested",
+          "additional_count": 2
+        }
+      ]
+    },
+    {
+      "case": "multiple_links",
+      "session_id": "39c3a30667df4fd9a6bf27cc2377b451",
+      "steps": [
+        {
+          "method": "B",
+          "seconds": 4.112,
+          "validation_error": null
+        },
+        {
+          "method": "C",
+          "seconds": 14.177,
+          "validation_error": null,
+          "additional_origin": "model_requested",
+          "additional_count": 2
+        }
+      ]
+    },
+    {
+      "case": "cost_change",
+      "session_id": "1985e95466c4476cbbb809672703c9cd",
+      "steps": [
+        {
+          "method": "B",
+          "seconds": 5.335,
+          "validation_error": null
+        },
+        {
+          "method": "C",
+          "seconds": 4.807,
+          "validation_error": null,
+          "additional_origin": "fallback_default",
+          "additional_count": 2
+        }
+      ]
+    },
+    {
+      "case": "recovery",
+      "session_id": "de0ee354d5124f2182e187f897dfc66d",
+      "steps": [
+        {
+          "method": "B",
+          "seconds": 8.22,
+          "validation_error": null
+        },
+        {
+          "method": "C",
+          "seconds": 4.015,
+          "validation_error": null,
+          "additional_origin": "fallback_default",
+          "additional_count": 2
+        }
+      ]
+    },
+    {
+      "case": "partition",
+      "session_id": "20e8cc9faefc42f58f9d9a1f126b9bcd",
+      "steps": [
+        {
+          "method": "B",
+          "seconds": 4.596,
+          "validation_error": null
+        },
+        {
+          "method": "C",
+          "seconds": 8.69,
+          "validation_error": null,
+          "additional_origin": "fallback_default",
+          "additional_count": 2
+        }
+      ]
+    },
+    {
+      "case": "transient_lsdb",
+      "session_id": "fc086884067548839e3eaf6f0e1fcf29",
+      "steps": [
+        {
+          "method": "B",
+          "seconds": 39.187,
+          "validation_error": "invalid_request"
+        },
+        {
+          "method": "C",
+          "seconds": 17.869,
+          "validation_error": "invalid_request",
+          "additional_origin": "fallback_default",
+          "additional_count": 2
+        }
+      ]
+    },
+    {
+      "case": "false_report",
+      "session_id": "e2107fbfa1924bafb204eb28235b8a38",
+      "steps": [
+        {
+          "method": "B",
+          "seconds": 9.955,
+          "validation_error": null
+        },
+        {
+          "method": "C",
+          "seconds": 6.828,
+          "validation_error": null,
+          "additional_origin": "fallback_default",
+          "additional_count": 2
+        }
+      ]
+    },
+    {
+      "case": "incomplete",
+      "session_id": "1de37b60b91c43aa85cd4f565b144948",
+      "steps": [
+        {
+          "method": "B",
+          "seconds": 11.2,
+          "validation_error": "format_error"
+        },
+        {
+          "method": "C",
+          "seconds": 6.685,
+          "validation_error": "invalid_request",
+          "additional_origin": "fallback_default",
+          "additional_count": 2
+        }
+      ]
+    },
+    {
+      "case": "conflicting",
+      "session_id": "0a73c9e4683a4dfeb0363b26e25e7d15",
+      "steps": [
+        {
+          "method": "B",
+          "seconds": 85.893,
+          "validation_error": "invalid_request"
+        },
+        {
+          "method": "C",
+          "seconds": 24.366,
+          "validation_error": "invalid_request",
+          "additional_origin": "fallback_default",
+          "additional_count": 2
+        }
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@ Ping Pong 팀의 교육용 링크 상태 라우팅 시뮬레이터입니다. 브
 | 현재·과거 단계 Snapshot, Next/Play/Pause | 서버 이벤트와 연동 |
 | `POST /api/route` | 기존 물리 토폴로지 Dijkstra 계산 유지 |
 | Phase 3 분석 API | 재수렴, 물리 연결성·라우팅 일관성, 취약 링크, 단일 링크 복구 추천. [연동 계약](docs/api-contract.md#phase-3-분석-api) |
-| Kimi 진단 | 수동 웹 모드: 관측 필터·프롬프트 복사·JSON 응답 검증·추가 조회·비교·결과 저장 |
+| Kimi 진단 | 수동 웹 모드(관측 필터·프롬프트 복사·JSON 응답 검증·추가 조회·비교·결과 저장)와 Kimi Code 멤버십을 이용한 Method B/C 자동 수집 스크립트 |
 
 시뮬레이션은 단일 영역 OSPF의 교육용 모델입니다. 실제 OSPF 패킷, LSA age/checksum, 인접성 협상은 구현하지 않습니다. 시작 시 각 연결 요소의 LSDB는 수렴한 상태입니다. 자세한 규칙은 [엔진 설명](docs/ospf/README.md), 엔드포인트와 데이터 구조는 [API 계약](docs/api-contract.md)을 보세요.
 
@@ -49,7 +49,20 @@ python -m http.server 5500
 
 Kimi 일반 웹 서비스 구독권을 사용합니다. **API Key, Kimi API 호출, 브라우저 자동 입력은 없습니다.** 웹 UI에서 링크 장애 등을 발생시킨 뒤 **관측 수준 1/2/3**을 고르고 **진단 요청 생성**을 누릅니다. 생성된 프롬프트는 그 시점의 서버 관측 정보를 고정합니다. **프롬프트 복사 → [Kimi 웹사이트](https://www.kimi.com/)에 직접 입력 → JSON 응답을 시뮬레이터에 붙여넣기 → 검증 및 비교** 순서로 진행합니다. Kimi가 추가 정보를 요청하면 JSON을 추가 관측 입력 칸에 넣어 허용된 정보를 추출하고, **추가 정보 복사**로 같은 Kimi 대화에 전달합니다.
 
-Method A는 같은 최초 관측치만 쓰는 규칙 진단, Method B는 최초 관측치를 받은 Kimi 수동 응답, Method C는 추가 관측치를 받은 Kimi 수동 응답입니다. B를 먼저 제출하고 추가 조회 후 C를 제출합니다. 응답 출처는 **Kimi 웹 수동**과 **Mock 개발 테스트 전용**으로 구분됩니다. Mock 결과는 실제 Kimi 연구 결과로 취급하지 않습니다. 제출 결과는 Git에서 제외된 로컬 SQLite에 저장되고 JSON/CSV로 내려받을 수 있습니다. 실제 Kimi 응답을 아직 수집하지 않았으므로 모델 성능 수치는 제시하지 않습니다. 자세한 절차·지표는 [진단 실험 가이드](docs/diagnosis-evaluation.md)와 [ROLE 4 보고서](docs/progress/PHASE2_ROLE4_REPORT.md)에 있습니다.
+Method A는 같은 최초 관측치만 쓰는 규칙 진단, Method B는 최초 관측치를 받은 Kimi 수동 응답, Method C는 추가 관측치를 받은 Kimi 수동 응답입니다. B를 먼저 제출하고 추가 조회 후 C를 제출합니다. 응답 출처는 **Kimi 웹 수동**과 **Mock 개발 테스트 전용**으로 구분됩니다. Mock 결과는 실제 Kimi 연구 결과로 취급하지 않습니다. 제출 결과는 Git에서 제외된 로컬 SQLite에 저장되고 JSON/CSV로 내려받을 수 있습니다. 수동 웹 방식으로 수집한 실제 Kimi 응답은 아직 없습니다. 자동 수집으로 얻은 실제 Kimi 결과는 아래 [Kimi 자동 수집](#kimi-자동-수집-kimi-code-멤버십) 절을 보세요. 자세한 절차·지표는 [진단 실험 가이드](docs/diagnosis-evaluation.md)와 [ROLE 4 보고서](docs/progress/PHASE2_ROLE4_REPORT.md)에 있습니다.
+
+## Kimi 자동 수집 (Kimi Code 멤버십)
+
+수동 웹 방식과 같은 블라인드 프롬프트·검증·평가 코드를 사용해 Method B/C 응답을 자동으로 수집합니다. Kimi Code 멤버십 키는 코딩 에이전트용이므로 백엔드가 Kimi를 직접 호출하지 않고, Kimi가 안내하는 방식대로 **Claude Code CLI를 Kimi Code 엔드포인트에 연결**해 호출합니다. 각 호출은 빈 임시 폴더에서 도구·MCP·설정 파일을 모두 끈 상태로 실행되어 저장소나 정답에 접근할 수 없습니다.
+
+```powershell
+npm install -g @anthropic-ai/claude-code
+Copy-Item .env.example .env   # .env에 KIMI_CODE_API_KEY를 직접 입력 (Git 제외)
+python -m scripts.run_kimi_agent_evaluation --check
+python -m scripts.run_kimi_agent_evaluation
+```
+
+결과는 `data/experiments/kimi_agent_runs/<UTC 시각>/`의 `summary.json`, `records.json`, `run_log.json`에 저장되며 출처는 `kimi_code_agent`로 수동(`manual_web_unverified`)·Mock(`mock_test`)과 분리 집계됩니다. 키는 출력·결과에 기록하지 않습니다. 2026-12-20 실행 결과(10개 사례, 프롬프트 v2)는 [Kimi 자동 진단 실험 결과](docs/diagnosis/kimi-agent-results.md)에 정리했습니다. 사용 범위와 한계는 [진단 실험 가이드](docs/diagnosis-evaluation.md#kimi-code-에이전트-자동-수집)를 보세요.
 
 ## 테스트
 

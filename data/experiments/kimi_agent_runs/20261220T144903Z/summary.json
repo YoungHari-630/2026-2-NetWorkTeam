@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "run_id": "20261220T144903Z",
+    "source": "kimi_code_agent",
+    "provider_mode": "kimi_code_agent",
+    "model": "kimi-for-coding",
+    "access_path": "Claude Code CLI (tools disabled, empty workdir) -> Kimi Code endpoint",
+    "cases": [
+      "normal",
+      "single_link",
+      "multiple_links",
+      "cost_change",
+      "recovery",
+      "partition",
+      "transient_lsdb",
+      "false_report",
+      "incomplete",
+      "conflicting"
+    ],
+    "case_set": "backend.diagnosis.scenarios.DEVELOPMENT_CASES",
+    "agent_errors": 0,
+    "note": "Real Kimi responses collected automatically. Method A is the rule baseline. Natural-language evidence still requires manual review."
+  },
+  "methods": {
+    "A": {
+      "trials": 10,
+      "valid_trials": 10,
+      "error_counts": {},
+      "metrics": {
+        "fault_detection_accuracy": {
+          "value": 0.7777777777777778,
+          "denominator": 9
+        },
+        "fault_type_accuracy": {
+          "value": 0.7142857142857143,
+          "denominator": 7
+        },
+        "fault_localization_accuracy": {
+          "value": 0.6666666666666666,
+          "denominator": 6
+        },
+        "localization_precision": {
+          "value": 0.5,
+          "denominator": 8
+        },
+        "localization_recall": {
+          "value": 0.5714285714285714,
+          "denominator": 7
+        },
+        "localization_f1": {
+          "value": 0.5714285714285714,
+          "denominator": 7
+        },
+        "evidence_validity": {
+          "value": 1.0,
+          "denominator": 7
+        },
+        "abstention_appropriateness": {
+          "value": 0.8,
+          "denominator": 10
+        },
+        "additional_observation_count": {
+          "value": 0.0,
+          "denominator": 10
+        },
+        "response_time_seconds": {
+          "value": null,
+          "denominator": 0
+        },
+        "total_time_seconds": {
+          "value": null,
+          "denominator": 0
+        },
+        "false_positive_rate": {
+          "value": 0.0,
+          "denominator": 3
+        },
+        "hallucination_rate": {
+          "value": 0.0,
+          "denominator": 10
+        }
+      }
+    },
+    "B:kimi_code_agent": {
+      "trials": 10,
+      "valid_trials": 7,
+      "error_counts": {
+        "format_error": 1,
+        "invalid_request": 2
+      },
+      "metrics": {
+        "fault_detection_accuracy": {
+          "value": 1.0,
+          "denominator": 7
+        },
+        "fault_type_accuracy": {
+          "value": 0.8,
+          "denominator": 5
+        },
+        "fault_localization_accuracy": {
+          "value": 1.0,
+          "denominator": 4
+        },
+        "localization_precision": {
+          "value": 0.8,
+          "denominator": 5
+        },
+        "localization_recall": {
+          "value": 1.0,
+          "denominator": 4
+        },
+        "localization_f1": {
+          "value": 1.0,
+          "denominator": 4
+        },
+        "evidence_validity": {
+          "value": 1.0,
+          "denominator": 7
+        },
+        "abstention_appropriateness": {
+          "value": 1.0,
+          "denominator": 7
+        },
+        "additional_observation_count": {
+          "value": 0.0,
+          "denominator": 7
+        },
+        "response_time_seconds": {
+          "value": 9.586285714285713,
+          "denominator": 7
+        },
+        "total_time_seconds": {
+          "value": 9.586285714285713,
+          "denominator": 7
+        },
+        "false_positive_rate": {
+          "value": 0.0,
+          "denominator": 3
+        },
+        "hallucination_rate": {
+          "value": 0.0,
+          "denominator": 10
+        }
+      }
+    },
+    "C:kimi_code_agent": {
+      "trials": 10,
+      "valid_trials": 7,
+      "error_counts": {
+        "invalid_request": 3
+      },
+      "metrics": {
+        "fault_detection_accuracy": {
+          "value": 1.0,
+          "denominator": 7
+        },
+        "fault_type_accuracy": {
+          "value": 0.8,
+          "denominator": 5
+        },
+        "fault_localization_accuracy": {
+          "value": 1.0,
+          "denominator": 4
+        },
+        "localization_precision": {
+          "value": 0.8,
+          "denominator": 5
+        },
+        "localization_recall": {
+          "value": 1.0,
+          "denominator": 4
+        },
+        "localization_f1": {
+          "value": 1.0,
+          "denominator": 4
+        },
+        "evidence_validity": {
+          "value": 1.0,
+          "denominator": 7
+        },
+        "abstention_appropriateness": {
+          "value": 1.0,
+          "denominator": 7
+        },
+        "additional_observation_count": {
+          "value": 2.0,
+          "denominator": 7
+        },
+        "response_time_seconds": {
+          "value": 8.573857142857143,
+          "denominator": 7
+        },
+        "total_time_seconds": {
+          "value": 18.179,
+          "denominator": 7
+        },
+        "false_positive_rate": {
+          "value": 0.0,
+          "denominator": 3
+        },
+        "hallucination_rate": {
+          "value": 0.0,
+          "denominator": 10
+        }
+      }
+    }
+  }
+}

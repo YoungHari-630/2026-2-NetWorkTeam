@@ -3,7 +3,16 @@
 import json
 
 
-PROMPT_VERSION = "manual-v1"
+# v2 (2026-12-20): states the server-side request constraints that v1 omitted.
+# In the first automated Kimi run, 5 of 6 rejected responses requested more
+# than five observations and 1 omitted router_id for a reachability request.
+PROMPT_VERSION = "manual-v2"
+REQUEST_RULES = (
+    "requested_observations may contain at most 5 items (use [] when none are needed).\n"
+    "lsdb and routing_table require router_id; path_cost and reachability require\n"
+    "both router_id and destination; link_status requires link_id; recent_events and\n"
+    "snapshot need no identifiers. A response that breaks these rules is rejected."
+)
 
 
 def build_prompt(case_id: str, observation: dict) -> str:
@@ -32,8 +41,9 @@ Return exactly one JSON object with these required keys:
   "recommended_actions": []
 }}
 Each requested_observations item must have a kind from lsdb, routing_table,
-link_status, path_cost, reachability, recent_events, snapshot; add router_id,
-link_id, or destination where needed. Do not request physical topology or ground truth.
+link_status, path_cost, reachability, recent_events, snapshot.
+{REQUEST_RULES}
+Do not request physical topology or ground truth.
 Use NO_FAULT with NO_FAULT (or LINK_RECOVERY when supported), and
 INSUFFICIENT_EVIDENCE with UNKNOWN.
 
@@ -47,5 +57,6 @@ def build_followup(case_id: str, additional: list[dict]) -> str:
         f"Additional read-only observations for the same diagnosis case {case_id}. "
         "Use these with the original prompt and return the required final JSON. "
         "Do not treat them as physical ground truth.\n"
+        + REQUEST_RULES + "\n"
         + json.dumps({"additional_evidence": additional}, ensure_ascii=False, indent=2)
     )
