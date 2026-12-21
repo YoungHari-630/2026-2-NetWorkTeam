@@ -97,6 +97,10 @@ node --check frontend/diagnosis.js
 
 독립 QA의 8개 시나리오는 `python -m scripts.replay_phase3_qa_scenarios --output-dir <출력 폴더>`로 재생합니다. 재생 JSON에는 장애를 드러내는 정보가 있어 QA와 운영자 검증에 사용합니다. 실제 LLM 블라인드 평가의 모델 입력은 기존 진단 관측 필터에서 생성합니다. [QA 재현 및 입력 범위](docs/qa/PHASE3_FINAL_QA_REPORT.md#실제-시뮬레이터-재생)
 
+## LLM 활용
+
+LLM은 두 가지로 썼습니다. **연구 대상**으로는 Kimi에게 네트워크 장애 진단을 맡겨 규칙 기반 진단과 비교했습니다. **개발 도구**로는 Codex와 Claude Code를 코딩 보조로 썼습니다. 개발용 LLM은 실험 결과를 만들거나 고치지 않았고, LLM이 쓴 코드는 테스트와 실제 실행으로 확인한 뒤 반영했습니다. 도구별 사용 내용, 사람이 결정한 것과 LLM이 한 것의 구분, 지킨 원칙은 [LLM 활용 정리](docs/LLM_USAGE.md)에 있습니다.
+
 ## 구성과 팀 기여
 
 팀 역할 기록: ROLE 1은 백엔드·API·통합, ROLE 2는 Dijkstra와 OSPF 엔진, ROLE 3은 브라우저 UI·시각화, ROLE 4는 수동 Kimi 진단·비교 평가를 담당합니다. 역할별 구현·검증 경위는 아래 보고서에 보존했습니다.
