@@ -24,7 +24,7 @@ Ping Pong 팀의 교육용 링크 상태 라우팅 시뮬레이터입니다. 브
 
 | 확인 항목 | 명령 | 예상 결과 |
 | --- | --- | --- |
-| 전체 자동화 테스트 | `python -m pytest -q` | `246 passed` (실패 0). 경고는 외부 라이브러리의 DeprecationWarning이며 개수는 Python 버전에 따라 다름 |
+| 전체 자동화 테스트 | `python -m pytest -q` (또는 `pytest -q`) | `246 passed` (실패 0). 경고는 외부 라이브러리의 DeprecationWarning이며 개수는 Python 버전에 따라 다름 |
 | 분석 계층 데모 | `python -m backend.analysis.demo` | 연결성·취약 링크·복구 우선순위 출력 (마지막 줄 `recover #1: BD ...`) |
 | 순차 복구 300개 시나리오 비교 | `python -m backend.analysis.recovery_planning_demo` | 출력 JSON의 `matches_optimal_score`가 정적 순위 **249**, 동적 탐욕 **282**, 완전 탐색 **300** |
 | 독립 QA 재실행 | `python -m scripts.replay_phase3_qa_scenarios --output-dir <임시 폴더>` | `P3-QA-01`~`P3-QA-08` 8개 시나리오, 총 40개 체크포인트 저장 |
@@ -59,7 +59,7 @@ python -m uvicorn backend.main:app --reload
 python -m http.server 5500
 ```
 
-브라우저에서 `http://127.0.0.1:5500/frontend/`를 엽니다. API 문서는 `http://127.0.0.1:8000/docs`입니다. 로컬 프론트엔드는 같은 호스트의 8000 포트 API를 사용합니다. 다른 환경에서는 `frontend/api-adapter.js`보다 먼저 `window.ROUTE_LAB_API_BASE_URL`을 설정하거나 프론트와 API를 같은 origin에서 제공합니다. 추가 CORS origin은 `ROUTE_LAB_CORS_ORIGINS`에 쉼표로 구분해 지정합니다.
+브라우저에서 `http://127.0.0.1:5500/frontend/`를 엽니다. `index.html`을 더블클릭해 `file://`로 열면 API에 연결되지 않으므로 반드시 위 정적 서버 주소로 엽니다. API 문서는 `http://127.0.0.1:8000/docs`입니다. 로컬 프론트엔드는 같은 호스트의 8000 포트 API를 사용합니다. 다른 환경에서는 `frontend/api-adapter.js`보다 먼저 `window.ROUTE_LAB_API_BASE_URL`을 설정하거나 프론트와 API를 같은 origin에서 제공합니다. 추가 CORS origin은 `ROUTE_LAB_CORS_ORIGINS`에 쉼표로 구분해 지정합니다.
 
 초기화의 차이: UI의 **Reset**은 현재 선택한 토폴로지의 실행을 초기화하고, **Basic topology**는 기본 4개 토폴로지를 선택합니다. 기존 `POST /api/reset`은 호환성을 위해 항상 기본 4개 네트워크로 돌아갑니다. 라우터·링크 구조 변경 및 JSON import는 새 실행을 시작하므로 이전 이벤트가 지워집니다.
 
